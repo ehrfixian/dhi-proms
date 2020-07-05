@@ -1,0 +1,3 @@
+curl --location --request DELETE 'https://cdr.code4health.org/rest/v1/composition/cabb9b4b-fd86-47d0-bacd-037a5cb945cb::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
