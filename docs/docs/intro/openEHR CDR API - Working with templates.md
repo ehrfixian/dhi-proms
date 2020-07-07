@@ -1,6 +1,6 @@
 # Working with openEHR Templates
 
-openEHR templates are aggregations of logical archetype models that along with the basic Referene model, act as the validation schema for any patient data submitted to the CDR.
+openEHR templates are aggregations of logical archetype models that along with the basic Reference model, act as the validation schema for any patient data submitted to the CDR.
 
 This section will test our connection the CDR by running a `List ADL 1.4 templates` call, then upload a new template to the CDR via an `Upload an ADL 1.4 template` call
 
