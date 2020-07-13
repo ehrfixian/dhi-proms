@@ -1,7 +1,5 @@
 {
-    "prostate_cancer_proms_report/_feeder_audit/originating_system_audit|system_id": "FormRenderer",
-    "prostate_cancer_proms_report/_feeder_audit/original_content": "{}",
-    "prostate_cancer_proms_report/_feeder_audit/original_content|formalism": "application/json",
+    "prostate_cancer_proms_report/_feeder_audit/originating_system_audit|system_id": "cohesion",
     "prostate_cancer_proms_report/language|code": "en",
     "prostate_cancer_proms_report/language|terminology": "ISO_639-1",
     "prostate_cancer_proms_report/territory|code": "EN",
