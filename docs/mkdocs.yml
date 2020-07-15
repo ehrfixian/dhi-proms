@@ -1,20 +1,27 @@
-site_name: openEHR client-side development
+site_name: openEHR CDR API for client-side developers
 docs_dir: mkdocs
 nav:
     - Overview: 'README.md'
-    - Working with an openEHR CDR:
-        - 'cdr/CDR - Authentication.md'
-        - 'cdr/CDR - Working with openEHR templates.md'
-        - 'cdr/CDR - Committing patient data.md'
     - Introduction to openEHR:
-        - 'intro/ES0-overview-openehr-ehrscape.md'
-        - 'intro/ES1-archetypes-template.md'
-        - 'intro/ES2-reference-model.md'
+        - 'intro/INT1-overview-openehr.md'
+        - 'intro/INT2-overview-rest-apis.md'
+        - 'intro/INT3-archetypes-template.md'
+        - 'intro/INT4-reference-model.md'
     - Using Postman:
-        - 'postman/PM1-postman-ehrscape-getting-ready.md'
+        - 'postman/PM1-postman-getting-ready.md'
         - 'postman/PM2-navigate-postman.md'
         - 'postman/PM3-using-postman.md'
-        
+    - Working with an openEHR CDR (Better Ehrscape):
+        - 'cdr/ehrscape/ECDR1-authentication.md'
+        - 'cdr/ehrscape/ECDR2-openehr-templates.md'
+        - 'cdr/ehrscape/ECDR3-committing-a-composition.md'
+        - 'cdr/ehrscape/ECDR4-retrieving-a-composition.md'
+    - Working with an openEHR CDR (Better Ehrscape):
+        - 'cdr/openehr/OCDR1-authentication.md'
+        - 'cdr/openehr/OCDR2-openehr-templates.md'
+        - 'cdr/openehr/OCDR3-committing-a-composition.md'
+        - 'cdr/openehr/OCDR4-retrieving-a-composition.md' 
+          
 theme:
     name: 'material'
     palette:

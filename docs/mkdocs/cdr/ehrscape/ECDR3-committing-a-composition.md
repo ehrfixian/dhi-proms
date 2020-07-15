@@ -475,7 +475,7 @@ Similarly when a composition is deleted, this is a logical delete and the compos
 
 We will go through the process of updating a composition later.
 
-For now let's just retrieve the composition we just committed, via the GET /composition call.
+For now let's just [retrieve the composition](ECDR4-retrieving-a-composition.md) we just committed, via the GET /composition call.
 
 
 

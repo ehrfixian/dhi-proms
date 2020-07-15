@@ -178,6 +178,6 @@ Although formally aligned with the in-momory AOM, the operational template can b
 
 For this purpose, you may find it helpful to gnerate a 'Web template' - this is a much simpler JSON format, itself based on the operational template, and which can be exported from the openEHR Archetype Designer via the Export menu.
 
-Now that we have a valid template uploaded, we can [Commit a Composition](OCDR3-committing-patient-data.md) of patient data to the CDR.
+Now that we have a valid template uploaded, we can [Commit a Composition](OCDR3-committing-a-composition.md) of patient data to the CDR.
 
 

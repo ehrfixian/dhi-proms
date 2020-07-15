@@ -1,4 +1,4 @@
-# Getting started
+# Getting started - Authentication
 
 Let's get started by hooking up to an openEHR CDR via the Better Ehrscape API. 
 

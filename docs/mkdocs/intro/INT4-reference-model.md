@@ -1,7 +1,6 @@
 ---
 title: "openEHR Reference Model" 
-summary: This section provides a basic overview of the openEHR reference
-model 
+summary: This section provides a basic overview of the openEHR reference model 
 ---
 
 The openEHR Reference model defines a relatively small set of
