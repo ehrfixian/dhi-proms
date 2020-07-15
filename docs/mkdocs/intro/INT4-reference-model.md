@@ -1,6 +1,5 @@
 ---
 title: "openEHR Reference Model" 
-permalink: ES2-reference-model.html
 summary: This section provides a basic overview of the openEHR reference
 model 
 ---
@@ -11,7 +10,8 @@ includes a number of generic classes and datatypes.
 
 The Reference model contains virtually no clinical content e.g concepts
 for Medication, or Diagnosis. These are defined and managed separately
-as `archetypes`
+as `archetypes`.
+
 
 # Key openEHR datatypes
 

@@ -5,6 +5,7 @@ nav:
     - Working with an openEHR CDR:
         - 'cdr/CDR - Authentication.md'
         - 'cdr/CDR - Working with openEHR templates.md'
+        - 'cdr/CDR - Committing patient data.md'
     - Introduction to openEHR:
         - 'intro/ES0-overview-openehr-ehrscape.md'
         - 'intro/ES1-archetypes-template.md'
@@ -18,8 +19,9 @@ theme:
     name: 'material'
     palette:
       primary: 'teal'
-      accent: 'indigo'
+      accent: 'indigo' 
 markdown_extensions:
+  - admonition
   - pymdownx.arithmatex
   - pymdownx.betterem:
       smart_enable: all
@@ -37,5 +39,5 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde 
-  - codehilite:
-      linenums: none
+  - codehilite
+      

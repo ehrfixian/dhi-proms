@@ -9,55 +9,59 @@ This section will test our connection the CDR by running a `List ADL 1.4 templat
 
 
 === "cURL"
-```bash
-curl --location --request GET '{{openehrBaseUrl}}/definition/template/adl1.4' \
---header 'Accept: application/json' \
---header 'Prefer: return=minimal' \
---header 'Authorization: Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ=='
-```
+  ```bash
+      curl 
+      --location 
+      --request GET '{{openehrBaseUrl}}/definition/template/adl1.4' \
+      --header 'Accept: application/json' \
+      --header 'Prefer: return=minimal' \
+      --header 'Authorization: {{authToken}}'
+  ```
+
+=== "NodeJS + Axios"
+  ```js
+  var axios = require('axios');
+
+  var config = {
+    method: 'get',
+    url: '{{openehrBaseUrl}}/definition/template/adl1.4',
+    headers: { 
+      'Accept': 'application/json', 
+      'Prefer': 'return=minimal', 
+      'Authorization': '{{authToken}}'
+    }
+  };
+
+  axios(config)
+  .then(function (response) {
+    console.log(JSON.stringify(response.data));
+  })
+  .catch(function (error) {
+    console.log(error);
+  });
+  ```
+
+=== "Python + requests"
+  ```python 
+    
+    import requests
+
+    url = "{{openehrBaseUrl}}/definition/template/adl1.4"
+
+    payload = {}
+    headers = {
+      'Accept': 'application/json',
+      'Prefer': 'return=minimal',
+      'Authorization': '{{authToken}}'
+    }
+
+    response = requests.request("GET", url, headers=headers, data = payload)
+
+    print(response.text.encode('utf8'))
+  ```
 
 
-=== "NodeJS Axios"
-```js
-var axios = require('axios');
 
-var config = {
-  method: 'get',
-  url: '{{openehrBaseUrl}}/definition/template/adl1.4',
-  headers: { 
-    'Accept': 'application/json', 
-    'Prefer': 'return=minimal', 
-    'Authorization': 'Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ=='
-  }
-};
-
-axios(config)
-.then(function (response) {
-  console.log(JSON.stringify(response.data));
-})
-.catch(function (error) {
-  console.log(error);
-});
-```
-
-=== "Python requests"
-```python
-import requests
-
-url = "{{openehrBaseUrl}}/definition/template/adl1.4"
-
-payload = {}
-headers = {
-  'Accept': 'application/json',
-  'Prefer': 'return=minimal',
-  'Authorization': 'Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ=='
-}
-
-response = requests.request("GET", url, headers=headers, data = payload)
-
-print(response.text.encode('utf8'))
-
-```
 ### Response for Upload template
 
 If your CDR is already provisioned with some templates, you will a 200 code and some output like this.
@@ -99,11 +103,13 @@ Don't worry for now about the format of the file itself. It follows the Archetyp
 
 === "cURL"
 ```bash
-curl --location --request POST '{{openehrBaseUrl}}/definition/template/adl1.4' \
+curl 
+--location 
+--request POST '{{openehrBaseUrl}}/definition/template/adl1.4' \
 --header 'Accept: application/xml' \
 --header 'Content-Type: application/xml' \
 --header 'Prefer: return=minimal' \
---header 'Authorization: Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ==' \
+--header 'Authorization: {{authToken}}' \
 --data-raw '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <template xmlns="http://schemas.openehr.org/v1">
     <language>
@@ -131,7 +137,7 @@ var config = {
     'Accept': 'application/json', 
     'Content-Type': 'application/xml', 
     'PREFER': 'return=minimal', 
-    'Authorization': 'Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ=='
+    'Authorization': '{{authToken}}'
   },
   data : data
 };
@@ -164,10 +170,6 @@ The current REST specification prohibits overwriting an existing template - issu
 2. ehrBase prohibits template over-writing by default but does allow a server configuration to be set which loosens this restriction.
 
 
-
-
-
-
 ## More on templates
 
 As well as being used to validate patient records when they arecommited to the CDR, templates are used as the basis for many other types of technical artefact, such as automatic forms builders, class library generation, and for client-side validation in UI.
@@ -176,5 +178,6 @@ Although formally aligned with the in-momory AOM, the operational template can b
 
 For this purpose, you may find it helpful to gnerate a 'Web template' - this is a much simpler JSON format, itself based on the operational template, and which can be exported from the openEHR Archetype Designer via the Export menu.
 
+Now that we have a valid template uploaded, we can [Commit a Composition](OCDR3-committing-patient-data.md) of patient data to the CDR.
 
 

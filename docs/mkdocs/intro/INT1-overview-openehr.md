@@ -1,6 +1,5 @@
 ---
 title: Overview of openEHR
-permalink: ES0-overview-openehr.html
 summary: This section provides an overview of the basic concepts of openEHR.
 ---
 
@@ -25,7 +24,7 @@ Critically the specification is completely agnostic with respect to the physical
 openEHR systems can be built on any programming language, OS platform and with any persistence solution - examples of SQL Server, Oracle, PostgreSQL, mongoDB and MumpsDB solutions exist. It is the responsibility of the back-end developer to map their chosen persistence solution to the openEHR logical information model and querying system.
 
 
-## Splitting the logical information model  'two-level modelling'
+## Splitting the logical information model ... 'two-level modelling'
 
 One of the critical innovations in openEHR is the separation of the logical model into two parts.
 
