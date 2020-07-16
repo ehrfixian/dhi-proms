@@ -1,3 +1,0 @@
-curl --location --request GET 'https://cdr.code4health.org/rest/openehr/v1/definition/template/adl1.4' \
---header 'Accept: application/json' \
---header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \

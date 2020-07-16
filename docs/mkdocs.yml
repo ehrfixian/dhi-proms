@@ -1,4 +1,4 @@
-site_name: openEHR CDR API for client-side developers
+site_name: openEHR CDR API for client-side developers (DHI-Scotland)
 docs_dir: mkdocs
 nav:
     - Overview: 'README.md'
