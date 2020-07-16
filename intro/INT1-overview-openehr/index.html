@@ -1,0 +1,755 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="shortcut icon" href="../../images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-5.4.0">
+    
+    
+      
+        <title>Overview of openEHR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.fe0cca5b.min.css">
+      
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.a46bcfb3.min.css">
+      
+      
+        
+        
+        <meta name="theme-color" content="#03a9f4">
+      
+    
+    
+    
+      
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="light-blue" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduction" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="../.." title="openEHR CDR API for client-side developers" class="md-header-nav__button md-logo" aria-label="openEHR CDR API for client-side developers">
+      
+  <img src="../../images/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            openEHR CDR API for client-side developers
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              Overview of openEHR
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+        
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="openEHR CDR API for client-side developers" class="md-nav__button md-logo" aria-label="openEHR CDR API for client-side developers">
+      
+  <img src="../../images/favicon.png" alt="logo">
+
+    </a>
+    openEHR CDR API for client-side developers
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../.." title="Overview" class="md-nav__link">
+      Overview
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-2" type="checkbox" id="nav-2" checked>
+    
+    <label class="md-nav__link" for="nav-2">
+      Introduction to openEHR
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Introduction to openEHR" data-md-level="1">
+      <label class="md-nav__title" for="nav-2">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Introduction to openEHR
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    
+      
+    
+    
+    <a href="./" title="Overview of openEHR" class="md-nav__link md-nav__link--active">
+      Overview of openEHR
+    </a>
+    
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../INT2-overview-rest-apis/" title="Overview of openEHR REST APIs" class="md-nav__link">
+      Overview of openEHR REST APIs
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../INT3-archetypes-template/" title="openEHR archetypes and templates" class="md-nav__link">
+      openEHR archetypes and templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../INT4-reference-model/" title="openEHR Reference Model" class="md-nav__link">
+      openEHR Reference Model
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-3" type="checkbox" id="nav-3">
+    
+    <label class="md-nav__link" for="nav-3">
+      Using Postman
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Using Postman" data-md-level="1">
+      <label class="md-nav__title" for="nav-3">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Using Postman
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../postman/PM1-postman-getting-ready/" title="Getting ready with Postman" class="md-nav__link">
+      Getting ready with Postman
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../postman/PM2-navigate-postman/" title="Navigate Postman" class="md-nav__link">
+      Navigate Postman
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../postman/PM3-using-postman/" title="Using Postman with Ehrscape" class="md-nav__link">
+      Using Postman with Ehrscape
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Better Ehrscape API
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Better Ehrscape API" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Better Ehrscape API
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/ehrscape/ECDR1-authentication/" title="Getting started - Authentication" class="md-nav__link">
+      Getting started - Authentication
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/ehrscape/ECDR2-openehr-templates/" title="Working with openEHR Templates" class="md-nav__link">
+      Working with openEHR Templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/ehrscape/ECDR3-committing-a-composition/" title="Committing openEHR data" class="md-nav__link">
+      Committing openEHR data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/ehrscape/ECDR4-retrieving-a-composition/" title="Retrieving an openEHR Composition" class="md-nav__link">
+      Retrieving an openEHR Composition
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5">
+    
+    <label class="md-nav__link" for="nav-5">
+      openEHR REST API
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="openEHR REST API" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        openEHR REST API
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/openehr/OCDR1-authentication/" title="Getting started - Authentication" class="md-nav__link">
+      Getting started - Authentication
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/openehr/OCDR2-openehr-templates/" title="Working with openEHR Templates" class="md-nav__link">
+      Working with openEHR Templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/openehr/OCDR3-committing-a-composition/" title="Committing openEHR data" class="md-nav__link">
+      Committing openEHR data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../cdr/openehr/OCDR4-retrieving-a-composition/" title="Retrieving an openEHR Composition" class="md-nav__link">
+      Retrieving an openEHR Composition
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  
+                
+                
+                <h1 id="introduction">Introduction</h1>
+<p><a href="https://openehr.org">openEHR</a> is a non-profit collaborative which promotes an open standards-based person-centric health and care records ecosystem, sometimes referred to as the 'open Platform' approach.</p>
+<p>It envisages a world where patient/person health and care information is mangaed coherently in person-centric information stores, independent of the applications that read, write and query the at information. </p>
+<p>This is quite different from the current norm in healthcare, where thousands of individual applications hold siloed parts of the person's record, in siloed, normally proprietary, logical and physical data formats. Decades of effort have gone into trying to make this 'best-of-breed' approach interoperate, and whilst some positive progress is being made with HL7 FHIR, the limits of 'traditional interoperability are increasingly evident, as the complexity scales-up.</p>
+<p>The openEHR community believes that traditional interoperability between siloed systems, whilst a necessary part of the story,  will not, by itself, deliver the kind of seamless and coherent integration between apps that otherwise has only been possible by acquiring a single, large-scale vendor system, with all of the disadvantages of technical and commercial lock-in that follow.</p>
+<h2>The openEHR Clinical Data Repository (CDR)</h2>
+<p>openEHR offers an alternative 'third-way' where apps are increasingly built to work with person-centric, standards-based <strong>'Clinical Data Repository'</strong> (CDR) datastores instead of siloed, proprietary datastores. As well as helping promote much tighter integration, this should substantially reduce the barriers to new market entrants by allowing complex services to be provided on top of theCDR e.g integrations with national services such as national medicaiton management.</p>
+<p>openEHR does not itself create and publish CDR solutions or related applications, rather it provides a specification for the logical infomation model that underpins this key part of the technology stack. </p>
+<p>Critically the specification is completely agnostic with respect to the physical database or progamming language, used by the CDR. From the perspective of the third-party app developer, they interact almost entirely with the CDR via a relatively small API, standarised data formats and a query language which is based on the logical models, not on the physical database/ schems employed. This allows competing internal CDR designs and technology choices to emerge without disturbing the application's interactions.</p>
+<p>openEHR systems can be built on any programming language, OS platform and with any persistence solution - examples of SQL Server, Oracle, PostgreSQL, mongoDB and MumpsDB solutions exist. It is the responsibility of the back-end developer to map their chosen persistence solution to the openEHR logical information model and querying system.</p>
+<h2>Splitting the logical information model ... 'two-level modelling'</h2>
+<p>One of the critical innovations in openEHR is the separation of the logical model into two parts.</p>
+<h3>1. The Reference Model (RM)</h3>
+<p>The RM is a typical technical logical model, published as a set of specifications and UML diagrams. It covers basic engineering requirements for a person-centric health and care record e.g datatypes, generic structures, data commit behaviours, versioning rules.</p>
+<p>However, the RM, unlike most attempts to build healthcare logical models, has virtually no healthcare domain content - there are no Allergies, Medication or Diagnosis models. </p>
+<p>The definition and governance of those health and care concepts are left to the Domain modelling layer, however any domain models must be fully compliant with the RM, which is designed so that new and updated models can be incorporated without any re-engineering of the CDR.</p>
+<p>This is a very critical part of the openEHR ecosystem, and sometimes hard to grasp both conceptually and practically, but it allows CDRs to be be able to handle <em>any</em> new healthcare concepts supplied by the domain modellers without requiring any database re-factoring. </p>
+<p>It also crucially changes the relationship between the CDR vendor and their customer, since the customer can control/update the data and data definitions within the CDR without any recourse to the vendor.</p>
+<p>In essence this is not dissimilar to the kind of abstraction provided by Django or Ruby Active Objects, but is designed to work with the health domain, is much more extensible, and is designed to work in a completely language and
+technology-neutral manner.</p>
+<h3>2. Domain Modeling (Archetypes and templates)</h3>
+<p>in openEHR, domain concepts like Allergy, Medicaiton order, Procedure, Device are all defined and governed quite separately from the RM, primarily as shareable components known as Archetypes. </p>
+<p>In practice apps developers will normally work with aggregations of archetypes known as Templates, which repesent a specific use-case e.g an application dialog to store a typical nursing 'vital signs' record , including checking the patient's blood pressure, pulse , temperature etc.</p>
+<p>In order for a CDR to understand these infomation models, know how to persist and retrieve the information, the requisite templates and archetypes need simply to be registered with th cdr (normally via the CDR API). </p>
+<p>A thriving community exists to develop, publish and share internationally valid archetypes (which cover 70% of most projects) but there is no complulsion to use those archetypes. In that sense, openEHR as a modelling ecosystem more closely resembles the way that the open-source, distributed development community operates. At national, regional and implementer level there is much tighter governance, defining exactly which archetypes should be used.</p>
+<h3>Confused!!</h3>
+<p>These ideas can seem like a stretch to technologists used to tight coupling of app-level information to underyling database products, and to modellers unfamiliar with the 2-level approach.</p>
+<p>Possibly the best analogy is to the way that HTML/javascript is handled within browsers.</p>
+<p>Essentially browser manufacturers implement the Domain Object Model (DOM) standard, which at very generic levels defines how to handle HTML, CSS and javascript but says nothing about specific content or theming. That is left to the web designer. In the openEHR world, the RM is equivalent to the HTML DOM.</p>
+<p>openEHR archetypes can be thought of as being like CSS framweorks or React components, which 'graft' on to the DOM/RM at run-time, but are fully accessible to the programmer via the DOM/RM. </p>
+<p>If web developers use shared React components or CSS frameworks like Bootstrap or Material, they will achive some standardisation of behaviour'. </p>
+<p>Similarly if openEHR developers use the international blood pressure archetype their systems will be interoperable for blood pressure, even if the underlying CDRs have a different vendor or technology.</p>
+<h2>What does an openEHR-based system look like?</h2>
+<p>Logically the overall structure of an openEHR-based system is …</p>
+<div class="codehilite"><pre><span></span><code><span class="err">Physical CDR</span>
+<span class="err"> Virtual CDR (optional)</span>
+<span class="err">  EHR </span>
+<span class="err">   FOLDER</span>
+<span class="err">    COMPOSITION</span>
+<span class="err">     SECTION</span>
+<span class="err">      ENTRY</span>
+<span class="err">       CLUSTER</span>
+<span class="err">        ELEMENT</span>
+<span class="err">            name</span>
+<span class="err">            value</span>
+</code></pre></div>
+
+
+<p>Every single piece of information recorded in an openEHR system follows this generic pattern ....</p>
+<div class="codehilite"><pre><span></span><code><span class="err">Physical CDR   {Code4Health CDR}</span>
+<span class="err"> Virtual CDR     { My CDR Domain }</span>
+<span class="err">  EHR              { John Smith }</span>
+<span class="err">   FOLDER               { Cardiology pathway }</span>
+<span class="err">    COMPOSITION            { Outpatient review letter }</span>
+<span class="err">     SECTION                  { Investigations }</span>
+<span class="err">      ENTRY                      { Lab Test - U and E&#39;s }</span>
+<span class="err">       CLUSTER                      { Lab analyte }</span>
+<span class="err">        ELEMENT</span>
+<span class="err">            name                      { Urea }</span>
+<span class="err">            value                      { 4.3 mmols/l}</span>
+</code></pre></div>
+
+
+<h2>CDR - Care Data Repository</h2>
+<p>All of the records within a single namespaced patient data repository.
+In some environments, a single physical repository may be represented
+as a number of independent virtual ‘domains’ each of which can be
+regarded as a separate CDR.</p>
+<h2>EHR - Electronic Health Record</h2>
+<p>An EHR is the top-level container of all clinical records for a single patient. All of those records are created as Compositions. When a new person/patient is registered with a CDR, a new EHR object is created, generally keyed on some kind of external identifier such as an NHS number, CHI number or other Medical Record identifier (MRI). </p>
+<h2>Folder (optional)</h2>
+<p>A high-level grouping of references to Compositions. A Composition may exist in multiple Folders. For example a patient with Diabetes who is admitted to hospital with a related problem may have any related Compositions tagged as being in both a 'Diabetes Folder' and a Folder specific to that admission.</p>
+<h2>Composition</h2>
+<p>A Composition is a 'document-style' container for all clinical records. This equates to an Encounter, a Lab Report, a Discharge summary, a set of Nursing
+Observations. </p>
+<p>All openEHR data is stored within the context of a Composition and always includes standard clinical/medico-legal context information such as clinical author details, encounter times etc.</p>
+<p>Compositions are versioned and fully-audit trailed, so that previous
+versions can always be retrieved, if they need to be updated or deleted.</p>
+<p>The Composition is the container for structured/ coded data with
+granular clinical statements such as procedure, blood pressure, allergy
+expressed as an Entry, within which the leaf data is contained in
+Elements e.g Systolic, Diastolic, Cuff size.</p>
+<p>Although openEHR information is always stored in the context of a particular Composition, it can always be queried indpendently of that context.</p>
+<h3>Composition versioning</h3>
+<p>openEHR systems handle versioning automatically. Any time a new version
+of an existing document is committed to the system, its unique
+compositionId identifier ‘version suffix’ is updated e.g</p>
+<div class="codehilite"><pre><span></span><code><span class="c">798e27b1-f2e8-48c3-8ced-42d4d27d1db3::c4h.hopd.com::1</span>
+</code></pre></div>
+
+
+<p>→</p>
+<div class="codehilite"><pre><span></span><code><span class="c">798e27b1-f2e8-48c3-8ced-42d4d27d1db3::c4h.hopd.com::2</span>
+</code></pre></div>
+
+
+<p>In normal operation only the most recent version of the composition is
+returned by querying or composition retrieval.</p>
+<h2>Section (optional)</h2>
+<p>Sections are optional structures which are used to break up complex
+openEHR Compositions, grouping the Entries into high-level headings e.g.
+in a Transfer of Care document, Sections might be represented as
+Allergies, Problems, Procedures, Lab tests etc. Sections are convenient
+for human consumption and navigation but should not be used to infer
+meaning.</p>
+<h2>Entry</h2>
+<p>In openEHR, all of key clinical content is carried within one of the 5
+ENTRY sub-classes:</p>
+<ul>
+<li>
+<p>Observation</p>
+</li>
+<li>
+<p>Evaluation</p>
+</li>
+<li>
+<p>Instruction</p>
+</li>
+<li>
+<p>Action</p>
+</li>
+<li>
+<p>Admin_entry</p>
+</li>
+</ul>
+<p>The Entry is the container for structured/ coded data via granular
+<code>clinical statements</code> such as Procedure, Blood pressure, Allergy, within
+which the leaf data is contained in Elements e.g Systolic, Diastolic,
+Cuff size.</p>
+<p>Entries are where most recognisable health and care concepts are modelled. THe sub-classses reflect slightly differnt gneric requirements e.g Intrictionds and Actions carry extra attributes to facilitate the tracking of requests and orders and the activities that follow, whereas Observations often require more complex handling of time and person state. </p>
+<h2>Cluster (optional)</h2>
+<p>A Cluster is a branch-like sub-structure of an ENTRY which allow
+ELEMENTS to be conveniently grouped and possibly repeated e.g in a Lab
+Test archetype, data related to a single lab analysis result is grouped
+within a Cluster to allow the whole pattern to be repeated</p>
+<ul>
+<li>
+<p>Lab Test</p>
+</li>
+<li>
+<p>Lab Result (Cluster) - multiple</p>
+<ul>
+<li>
+<p>Result</p>
+</li>
+<li>
+<p>Comment</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Datetime reported</p>
+</li>
+<li>
+<p>Status</p>
+</li>
+</ul>
+<p>In the construct above the cluster allows multiple Lab results to be
+captured within a single Lab Test.</p>
+<h2>Element</h2>
+<p>An Element is the leaf-node construct which is basically a name/value
+pair with a defined datatype. The nature of the datatype determines the
+exact structure of the Element.</p>
+                
+                  
+                
+              
+              
+                
+
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
+        
+          <a href="../.." title="Overview" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+            </div>
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          <a href="../INT2-overview-rest-apis/" title="Overview of openEHR REST APIs" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                Overview of openEHR REST APIs
+              </div>
+            </div>
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../../assets/javascripts/vendor.d710d30a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.b39636ac.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents"}</script>
+      
+      <script>
+        app = initialize({
+          base: "../..",
+          features: [],
+          search: Object.assign({
+            worker: "../../assets/javascripts/worker/search.a68abb33.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+    
+  </body>
+</html>
