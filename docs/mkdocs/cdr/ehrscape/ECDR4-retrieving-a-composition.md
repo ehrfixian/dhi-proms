@@ -26,42 +26,55 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 
 ## A. Retrieve an openEHR Composition (`STRUCTURED JSON`)
 
-=== "cURL"
-  
-  ```bash
-      curl --location --request GET '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED' \
-    --header 'Content-Type: application/json' \
-    --header 'Authorization: {{authToken}}'
-  ```
+=== "cURL" 
+    ```bash
+        curl --location --request GET '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED' \
+      --header 'Content-Type: application/json' \
+      --header 'Authorization: {{authToken}}'
+    ```
 
+=== "NodeJS/Axios"
+    ```js
 
-=== "NodeJS + Axios"
+      var axios = require('axios');
 
-```js
+      var config = {
+        method: 'get',
+        url: '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': '{{authToken}}'
+        }
+      };
 
-    var axios = require('axios');
+      axios(config)
+      .then(function (response) {
+        console.log(JSON.stringify(response.data));
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+    ```
+=== "Python/requests"
+    ```python
 
-  var config = {
-    method: 'get',
-    url: '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED',
-    headers: { 
-      'Content-Type': 'application/json', 
-      'Authorization': '{{authToken}}'
-    }
-  };
+      import requests
 
-  axios(config)
-  .then(function (response) {
-    console.log(JSON.stringify(response.data));
-  })
-  .catch(function (error) {
-    console.log(error);
-  });
+      url = "{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED"
 
-```
+      payload = {}
+      headers = {
+        'Content-Type': 'application/json',
+        'Authorization': '{{authToken}}'
+      }
 
+      response = requests.request("GET", url, headers=headers, data = payload)
 
-### Response for `GET /composition`
+      print(response.text.encode('utf8'))
+
+    ```
+
+#### Response
 
 If the composition is found a `200` code will be returned along with the composition object , which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.
 

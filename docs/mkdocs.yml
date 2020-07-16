@@ -11,12 +11,12 @@ nav:
         - 'postman/PM1-postman-getting-ready.md'
         - 'postman/PM2-navigate-postman.md'
         - 'postman/PM3-using-postman.md'
-    - Working with an openEHR CDR (Better Ehrscape):
+    - Better Ehrscape API:
         - 'cdr/ehrscape/ECDR1-authentication.md'
         - 'cdr/ehrscape/ECDR2-openehr-templates.md'
         - 'cdr/ehrscape/ECDR3-committing-a-composition.md'
         - 'cdr/ehrscape/ECDR4-retrieving-a-composition.md'
-    - Working with an openEHR CDR (Better Ehrscape):
+    - openEHR REST API:
         - 'cdr/openehr/OCDR1-authentication.md'
         - 'cdr/openehr/OCDR2-openehr-templates.md'
         - 'cdr/openehr/OCDR3-committing-a-composition.md'
@@ -24,23 +24,22 @@ nav:
           
 theme:
     name: 'material'
+    logo: images/favicon.png
+    favicon: images/favicon.png
     palette:
-      primary: 'teal'
+      primary: 'light blue'
       accent: 'indigo' 
 markdown_extensions:
+  - toc:
+      toc_depth : "1-1"
   - admonition
-  - pymdownx.arithmatex
   - pymdownx.betterem:
       smart_enable: all
   - pymdownx.caret
-  - pymdownx.critic
   - pymdownx.details
-  - pymdownx.emoji:
-      emoji_generator: !!python/name:pymdownx.emoji.to_svg
   - pymdownx.inlinehilite
   - pymdownx.magiclink
   - pymdownx.mark
-  - pymdownx.smartsymbols
   - pymdownx.superfences
   - pymdownx.tabbed
   - pymdownx.tasklist:
