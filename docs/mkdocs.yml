@@ -22,8 +22,14 @@ nav:
         - 'cdr/openehr/OCDR3-committing-a-composition.md'
         - 'cdr/openehr/OCDR4-retrieving-a-composition.md'
     - DHI-S Cancer pathway:
-        - 'dhis/openehr/DHIS1-cancer-pathway.md' 
-          
+        - 'dhis/DHIS1-cancer-pathway.md'
+        - 'dhis/DHIS2-retrieving-an-ehrId.md' 
+        - 'dhis/DHIS3-querying-ndp-respect.md' 
+        - 'dhis/DHIS4-retrieving-ndp-respect.md' 
+        - 'dhis/DHIS5-querying-proms-data.md' 
+        - 'dhis/DHIS6-committing-proms-data.md' 
+        - 'dhis/DHIS7-retrieving-proms-data.md' 
+                  
 theme:
     name: 'material'
     logo: images/favicon.png
