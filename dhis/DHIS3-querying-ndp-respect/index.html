@@ -15,7 +15,7 @@
     
     
       
-        <title>Querying the NDP-CDR for the ReSPECT form. - openEHR CDR API for client-side developers (DHI-Scotland)</title>
+        <title>Querying the ReSPECT form. - openEHR CDR API for client-side developers (DHI-Scotland)</title>
       
     
     
@@ -58,7 +58,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#querying-the-ndp-cdr-for-the-respect-form" class="md-skip">
+        <a href="#querying-the-respect-form" class="md-skip">
           Skip to content
         </a>
       
@@ -85,7 +85,7 @@
           </span>
           <span class="md-header-nav__topic md-ellipsis">
             
-              Querying the NDP-CDR for the ReSPECT form.
+              Querying the ReSPECT form.
             
           </span>
         </div>
@@ -476,17 +476,17 @@
       <input class="md-nav__toggle md-toggle" data-md-toggle="nav-6" type="checkbox" id="nav-6" checked>
     
     <label class="md-nav__link" for="nav-6">
-      DHI-S Cancer pathway
+      DHI-Scotland Cancer pathway docs
       <span class="md-nav__icon md-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
       </span>
     </label>
-    <nav class="md-nav" aria-label="DHI-S Cancer pathway" data-md-level="1">
+    <nav class="md-nav" aria-label="DHI-Scotland Cancer pathway docs" data-md-level="1">
       <label class="md-nav__title" for="nav-6">
         <span class="md-nav__icon md-icon">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
         </span>
-        DHI-S Cancer pathway
+        DHI-Scotland Cancer pathway docs
       </label>
       <ul class="md-nav__list" data-md-scrollfix>
         
@@ -497,8 +497,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS1-cancer-pathway/" title="DHI Scotland Cancer pathways" class="md-nav__link">
-      DHI Scotland Cancer pathways
+    <a href="../DHIS1-cancer-pathway/" title="Overview" class="md-nav__link">
+      Overview
     </a>
   </li>
 
@@ -529,8 +529,8 @@
       
     
     
-    <a href="./" title="Querying the NDP-CDR for the ReSPECT form." class="md-nav__link md-nav__link--active">
-      Querying the NDP-CDR for the ReSPECT form.
+    <a href="./" title="Querying the ReSPECT form." class="md-nav__link md-nav__link--active">
+      Querying the ReSPECT form.
     </a>
     
   </li>
@@ -620,14 +620,106 @@
                   
                 
                 
-                <h1 id="querying-the-ndp-cdr-for-the-respect-form">Querying the NDP-CDR for the ReSPECT form.</h1>
-<p>Access a patient record from an openEHR CDR that simulates the National Digital Platform (NDP-CDR), identify the current ReSPECT form, and query for some limited information for display in the PHR app (Cohesion).</p>
+                <h1 id="querying-the-respect-form">Querying the ReSPECT form.</h1>
+<p>Access a patient record from an openEHR CDR that simulates the National Digital Platform (NDP-CDR), identify the current ReSPECT form, and query for some limited information for display in the PHR app (Cohesion). It assumed that the original form has been submitted to the NDP-CDR by the <a href="https://nds.nes.digital/blog/digital-respect-what-s-in-an-interface/">NDP ReSPECT app</a></p>
+<p><img alt="ReSPECT 3.6.7 (in development)" src="../../images/dhi-respect.png" /></p>
 <p>The initial proposed dataset is
 - the uid of the ReSPECT composition
 - the date last committed and status and author name
 - the clinical leads responsible for the form.
 - The patient preferences.
 - the clinical recommendation, including the specific CPR (resuscitation) decision</p>
+<div class="admonition important">
+<p class="admonition-title">Exact query dataset to be finalised</p>
+<p>The exact dataset may change pending discussion with McMillan</p>
+</div>
+<h3>Querying an openEHR CDR - Archetype Query language (AQL)</h3>
+<p>a CDR can be best thought of in terms of a exposing a complex object tree with the <code>EHR</code> object at the top, <code>Compositions</code> objects handling commits, but whee **all* of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.</p>
+<p>AQL can be written by hand but is normally done using a tool like the Better Studio </p>
+<p>Understanding AQL is not gnerally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.</p>
+<h3>DHI Respect query</h3>
+<p>This example will retrieve the data requirement above. </p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span> <span class="n">t</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">cprDecision</span><span class="p">,</span>
+       <span class="n">t</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0002</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">cprDecisionDate</span><span class="p">,</span>
+       <span class="k">g</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0002</span><span class="p">,</span><span class="s1">&#39;What I most value&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">whatIMostValue</span><span class="p">,</span>
+       <span class="k">g</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0002</span><span class="p">,</span><span class="s1">&#39;What I most fear&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">whatIMostFear</span><span class="p">,</span>
+       <span class="k">g</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="k">CLUSTER</span><span class="p">.</span><span class="n">respect_care_priority_scale</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">myPriorityScale</span><span class="p">,</span>
+       <span class="n">r</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0002</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">clinicalFocus</span><span class="p">,</span>
+       <span class="n">r</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">clinicalGuidance</span><span class="p">,</span>
+       <span class="n">h</span><span class="o">/</span><span class="n">protocol</span><span class="p">[</span><span class="n">at0015</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="k">CLUSTER</span><span class="p">.</span><span class="n">practitioner_cc</span><span class="p">.</span><span class="n">v0</span><span class="p">,</span><span class="s1">&#39;Signing clinician&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="k">CLUSTER</span><span class="p">.</span><span class="n">practitioner_role_cc</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0007</span><span class="p">,</span><span class="s1">&#39;Designation&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0007</span><span class="p">,</span><span class="s1">&#39;Designation&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">signingClinicanRole</span><span class="p">,</span>
+       <span class="n">h</span><span class="o">/</span><span class="n">protocol</span><span class="p">[</span><span class="n">at0015</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="k">CLUSTER</span><span class="p">.</span><span class="n">practitioner_cc</span><span class="p">.</span><span class="n">v0</span><span class="p">,</span><span class="s1">&#39;Signing clinician&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="k">CLUSTER</span><span class="p">.</span><span class="n">name_cc</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0009</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0009</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">signingClinicanName</span><span class="p">,</span>
+       <span class="n">r</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">clinicalGuidance</span>
+<span class="k">FROM</span> <span class="n">EHR</span> <span class="n">e</span><span class="p">[</span><span class="n">ehr_id</span><span class="o">/</span><span class="n">value</span> <span class="o">=</span> <span class="s1">&#39;{{ehrId}}&#39;</span><span class="p">]</span>
+<span class="k">CONTAINS</span> 
+    <span class="n">COMPOSITION</span> <span class="k">c</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">COMPOSITION</span><span class="p">.</span><span class="n">report</span><span class="p">.</span><span class="n">v1</span><span class="p">]</span>
+<span class="k">CONTAINS</span> 
+    <span class="p">(</span><span class="n">EVALUATION</span> <span class="n">t</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">EVALUATION</span><span class="p">.</span><span class="n">cpr_decision_uk</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span> 
+    <span class="k">or</span> <span class="n">EVALUATION</span> <span class="k">g</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">EVALUATION</span><span class="p">.</span><span class="n">about_me</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span> 
+    <span class="k">or</span> <span class="n">ACTION</span> <span class="n">h</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">ACTION</span><span class="p">.</span><span class="n">service</span><span class="p">.</span><span class="n">v0</span><span class="p">]</span> 
+    <span class="k">or</span> <span class="n">EVALUATION</span> <span class="n">r</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">EVALUATION</span><span class="p">.</span><span class="n">recommendation</span><span class="p">.</span><span class="n">v1</span><span class="p">])</span>  
+<span class="k">WHERE</span> <span class="k">c</span><span class="o">/</span><span class="n">name</span><span class="o">/</span><span class="n">value</span><span class="o">=</span><span class="s1">&#39;ReSPECT_v3-6-7&#39;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">t</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0002</span><span class="p">]</span><span class="o">/</span><span class="n">value</span> <span class="k">DESC</span>
+<span class="k">OFFSET</span> <span class="mi">0</span> <span class="k">LIMIT</span> <span class="mi">1</span>
+</code></pre></div>
+
+<p>Don't worry about this seemingly odd format -it is essentially a mix of SQL and a path-based syntax, like SPARQL or XQuery.</p>
+<p>Running the query is easy- just call the <code>POST /query</code> call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' requesnt has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.</p>
+<div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
+<p><img alt="" src="../../images/dhi-respect-query-postman.png" /></p>
+</div>
+<input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">cURL</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>curl --location --request POST &#39;https://cdr.code4health.org/rest/v1/query&#39; \
+    --header &#39;Content-Type: application/json&#39; \
+    --header &#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39; \
+    --data-raw &#39;{
+        &quot;aql&quot;: &quot;{{queryString}}&quot;
+    }&#39;
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">NodeJs - Axios</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>  <span class="kd">var</span> <span class="nx">axios</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="s2">&quot;aql&quot;</span><span class="o">:</span><span class="s2">&quot;{{queryString}}&quot;</span><span class="p">});</span>
+
+    <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
+        <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/query&#39;</span><span class="p">,</span>
+        <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
+            <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
+            <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+        <span class="p">},</span>
+        <span class="nx">data</span> <span class="o">:</span> <span class="nx">data</span>
+     <span class="p">};</span>
+
+    <span class="nx">axios</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span>
+    <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">response</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+    <span class="p">})</span>
+    <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+    <span class="p">});</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><label for="__tabbed_1_4">Python/requests</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/query&quot;</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">    </span><span class="se">\&quot;</span><span class="s2">aql</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;</span><span class="s2">{{queryString}}</span><span class="se">\&quot;\n</span><span class="s2">}&quot;</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+<span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+<span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">))</span>
+</code></pre></div>
+
+</div>
+</div>
+<h4>Response</h4>
                 
               
               
