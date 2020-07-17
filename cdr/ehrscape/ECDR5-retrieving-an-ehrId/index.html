@@ -1,0 +1,830 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="shortcut icon" href="../../../images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-5.4.0">
+    
+    
+      
+        <title>Retrieving the patient's ehrId - openEHR CDR API for client-side developers (DHI-Scotland)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.fe0cca5b.min.css">
+      
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a46bcfb3.min.css">
+      
+      
+        
+        
+        <meta name="theme-color" content="#03a9f4">
+      
+    
+    
+    
+      
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="light-blue" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#retrieving-the-patients-ehrid" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="../../.." title="openEHR CDR API for client-side developers (DHI-Scotland)" class="md-header-nav__button md-logo" aria-label="openEHR CDR API for client-side developers (DHI-Scotland)">
+      
+  <img src="../../../images/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            openEHR CDR API for client-side developers (DHI-Scotland)
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              Retrieving the patient's ehrId
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+        
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="openEHR CDR API for client-side developers (DHI-Scotland)" class="md-nav__button md-logo" aria-label="openEHR CDR API for client-side developers (DHI-Scotland)">
+      
+  <img src="../../../images/favicon.png" alt="logo">
+
+    </a>
+    openEHR CDR API for client-side developers (DHI-Scotland)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../../.." title="Overview" class="md-nav__link">
+      Overview
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-2" type="checkbox" id="nav-2">
+    
+    <label class="md-nav__link" for="nav-2">
+      Introduction to openEHR
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Introduction to openEHR" data-md-level="1">
+      <label class="md-nav__title" for="nav-2">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Introduction to openEHR
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../intro/INT1-overview-openehr/" title="Overview of openEHR" class="md-nav__link">
+      Overview of openEHR
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../intro/INT2-overview-rest-apis/" title="Overview of openEHR REST APIs" class="md-nav__link">
+      Overview of openEHR REST APIs
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../intro/INT3-archetypes-template/" title="openEHR archetypes and templates" class="md-nav__link">
+      openEHR archetypes and templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../intro/INT4-reference-model/" title="openEHR Reference Model" class="md-nav__link">
+      openEHR Reference Model
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-3" type="checkbox" id="nav-3">
+    
+    <label class="md-nav__link" for="nav-3">
+      Using Postman
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Using Postman" data-md-level="1">
+      <label class="md-nav__title" for="nav-3">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Using Postman
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../postman/PM1-postman-getting-ready/" title="Getting ready with Postman" class="md-nav__link">
+      Getting ready with Postman
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../postman/PM2-navigate-postman/" title="Navigate Postman" class="md-nav__link">
+      Navigate Postman
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../postman/PM3-using-postman/" title="Using Postman with Ehrscape" class="md-nav__link">
+      Using Postman with Ehrscape
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Better Ehrscape API
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="Better Ehrscape API" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        Better Ehrscape API
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ECDR1-authentication/" title="Getting started - Authentication" class="md-nav__link">
+      Getting started - Authentication
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ECDR2-openehr-templates/" title="Working with openEHR Templates" class="md-nav__link">
+      Working with openEHR Templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ECDR3-committing-a-composition/" title="Committing openEHR data" class="md-nav__link">
+      Committing openEHR data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../ECDR4-retrieving-a-composition/" title="Retrieving an openEHR Composition" class="md-nav__link">
+      Retrieving an openEHR Composition
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5">
+    
+    <label class="md-nav__link" for="nav-5">
+      openEHR REST API
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="openEHR REST API" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        openEHR REST API
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../openehr/OCDR1-authentication/" title="Getting started - Authentication" class="md-nav__link">
+      Getting started - Authentication
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../openehr/OCDR2-openehr-templates/" title="Working with openEHR Templates" class="md-nav__link">
+      Working with openEHR Templates
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../openehr/OCDR3-committing-a-composition/" title="Committing openEHR data" class="md-nav__link">
+      Committing openEHR data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../openehr/OCDR4-retrieving-a-composition/" title="Retrieving an openEHR Composition" class="md-nav__link">
+      Retrieving an openEHR Composition
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-6" type="checkbox" id="nav-6">
+    
+    <label class="md-nav__link" for="nav-6">
+      DHI-S Cancer pathway
+      <span class="md-nav__icon md-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42z"/></svg>
+      </span>
+    </label>
+    <nav class="md-nav" aria-label="DHI-S Cancer pathway" data-md-level="1">
+      <label class="md-nav__title" for="nav-6">
+        <span class="md-nav__icon md-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+        </span>
+        DHI-S Cancer pathway
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS1-cancer-pathway/" title="DHI Scotland Cancer pathways" class="md-nav__link">
+      DHI Scotland Cancer pathways
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS2-retrieving-an-ehrId/" title="Retrieving the patient's ehrId" class="md-nav__link">
+      Retrieving the patient's ehrId
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS3-querying-ndp-respect/" title="Querying the NDP-CDR for the ReSPECT form." class="md-nav__link">
+      Querying the NDP-CDR for the ReSPECT form.
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS4-retrieving-ndp-respect/" title="DHIS4 retrieving ndp respect" class="md-nav__link">
+      DHIS4 retrieving ndp respect
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-nav__link">
+      DHIS5 querying proms data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS6-committing-proms-data/" title="DHIS6 committing proms data" class="md-nav__link">
+      DHIS6 committing proms data
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS7-retrieving-proms-data/" title="DHIS7 retrieving proms data" class="md-nav__link">
+      DHIS7 retrieving proms data
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  
+                
+                
+                <h1 id="retrieving-the-patients-ehrid">Retrieving the patient's ehrId</h1>
+<p>When a patient is registered with a CDR, by supplying their '<code>subjectId</code> (normally a real-word identoifoer like an NHS number, CHI number or hospital MRI), a top-level <code>EHR</code> object is created in the datastore along with a unique identifier for that patient.</p>
+<p>Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their <code>ehrId</code>.</p>
+<p>The call that you need for this is...  </p>
+<h3><code>GET /ehr - Get ehrStatus from SubjectId</code></h3>
+<h5>Parameters</h5>
+<h6><code>subjectId</code></h6>
+<p>This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hoptial 'MRI' number, and will have been supplied to the CDR when the patients' <code>EHR</code> object was created in the datastore.</p>
+<p>Example value : <code>9999999000</code></p>
+<h6><code>subjectNamespace</code></h6>
+<p>This is just a unique string used to identify the numbering scheme used for the 'subjectId'. It will commonly be some sort of URI such as <code>uk.nhs.nhs_number</code> and will have been agreed at national level.</p>
+<p>Example value : <code>uk.nhs.nhs_number</code></p>
+<h4>DHI example for <code>GET /ehr - Get ehrStatus from SubjectId</code></h4>
+<div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
+<p><img alt="" src="../images/dhi-ehrid-postman.png" /></p>
+</div>
+<input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">cURL</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>    curl --location <span class="se">\</span>
+    --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&amp;subjectNamespace=uk.nhs.nhs_number&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">NodeJs - Axios</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>  <span class="kd">var</span> <span class="nx">axios</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
+
+    <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span>
+    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&amp;subjectNamespace=uk.nhs.nhs_number&#39;</span><span class="p">,</span>
+    <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
+        <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
+        <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+    <span class="p">}</span>
+    <span class="p">};</span>
+
+    <span class="nx">axios</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span>
+    <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">response</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+    <span class="p">})</span>
+    <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+    <span class="p">});</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><label for="__tabbed_1_4">Python/requests</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&amp;subjectNamespace=uk.nhs.nhs_number&quot;</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+<span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">))</span>
+</code></pre></div>
+
+</div>
+</div>
+<h4>Response</h4>
+<p>Better CDR will give a <code>200</code> response code and this structure.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/ehr/3e674739-950c-4b8a-976b-5aef21c618c5&quot;</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;ehrStatus&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;subjectId&quot;</span><span class="p">:</span> <span class="s2">&quot;9999999000&quot;</span><span class="p">,</span>
+        <span class="nt">&quot;subjectNamespace&quot;</span><span class="p">:</span> <span class="s2">&quot;uk.nhs.nhs_number&quot;</span><span class="p">,</span>
+        <span class="nt">&quot;queryable&quot;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="nt">&quot;modifiable&quot;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="nt">&quot;otherDetails&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ITEM_TREE&quot;</span><span class="p">,</span>
+            <span class="nt">&quot;items&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;CLUSTER&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;archetype_details&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ARCHETYPED&quot;</span><span class="p">,</span>
+                        <span class="nt">&quot;archetype_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ARCHETYPE_ID&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;openEHR-EHR-CLUSTER.person_anonymised_parent.v1&quot;</span>
+                        <span class="p">},</span>
+                        <span class="nt">&quot;rm_version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0.1&quot;</span>
+                    <span class="p">},</span>
+                    <span class="nt">&quot;archetype_node_id&quot;</span><span class="p">:</span> <span class="s2">&quot;openEHR-EHR-CLUSTER.person_anonymised_parent.v1&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;items&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ELEMENT&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Administrative Gender&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;archetype_node_id&quot;</span><span class="p">:</span> <span class="s2">&quot;at0001&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_CODED_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Male&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;defining_code&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;CODE_PHRASE&quot;</span><span class="p">,</span>
+                                    <span class="nt">&quot;terminology_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                        <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;TERMINOLOGY_ID&quot;</span><span class="p">,</span>
+                                        <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                    <span class="p">},</span>
+                                    <span class="nt">&quot;code_string&quot;</span><span class="p">:</span> <span class="s2">&quot;at0009&quot;</span>
+                                <span class="p">}</span>
+                            <span class="p">}</span>
+                        <span class="p">},</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ELEMENT&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Birth Sex&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;archetype_node_id&quot;</span><span class="p">:</span> <span class="s2">&quot;at0002&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_CODED_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Male&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;defining_code&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;CODE_PHRASE&quot;</span><span class="p">,</span>
+                                    <span class="nt">&quot;terminology_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                        <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;TERMINOLOGY_ID&quot;</span><span class="p">,</span>
+                                        <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                    <span class="p">},</span>
+                                    <span class="nt">&quot;code_string&quot;</span><span class="p">:</span> <span class="s2">&quot;at0009&quot;</span>
+                                <span class="p">}</span>
+                            <span class="p">}</span>
+                        <span class="p">},</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ELEMENT&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Vital Status&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;archetype_node_id&quot;</span><span class="p">:</span> <span class="s2">&quot;at0003&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_CODED_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Alive&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;defining_code&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;CODE_PHRASE&quot;</span><span class="p">,</span>
+                                    <span class="nt">&quot;terminology_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                        <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;TERMINOLOGY_ID&quot;</span><span class="p">,</span>
+                                        <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                    <span class="p">},</span>
+                                    <span class="nt">&quot;code_string&quot;</span><span class="p">:</span> <span class="s2">&quot;at0004&quot;</span>
+                                <span class="p">}</span>
+                            <span class="p">}</span>
+                        <span class="p">},</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;ELEMENT&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_TEXT&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Birth Year&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;archetype_node_id&quot;</span><span class="p">:</span> <span class="s2">&quot;at0014&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_DATE&quot;</span><span class="p">,</span>
+                                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;1944&quot;</span>
+                            <span class="p">}</span>
+                        <span class="p">}</span>
+                    <span class="p">]</span>
+                <span class="p">}</span>
+            <span class="p">]</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;ehrId&quot;</span><span class="p">:</span> <span class="s2">&quot;3e674739-950c-4b8a-976b-5aef21c618c5&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The only datapoint you need to retrieve is <code>ehrId</code>. You want to consider caching this for the session, so that it can be used for a number of subsequent calls.</p>
+                
+              
+              
+                
+
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../../../assets/javascripts/vendor.d710d30a.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.b39636ac.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents"}</script>
+      
+      <script>
+        app = initialize({
+          base: "../../..",
+          features: [],
+          search: Object.assign({
+            worker: "../../../assets/javascripts/worker/search.a68abb33.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+    
+  </body>
+</html>
