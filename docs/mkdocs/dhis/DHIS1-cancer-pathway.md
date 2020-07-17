@@ -1,4 +1,4 @@
-# DHI Scotland Cancer pathways
+# Overview
 
 This section covers some exmaples that are very speific to the DHI-Scotland Cancer pathways project.
 
@@ -49,7 +49,7 @@ Allow patient to enter some cancer-specific PROMS information via their PHR app 
 
 !!! important "Better Ehrscape API vs. openEHR REST API"
 
-   For now, we suggest that we make use of the Better Ehrscape API, rather than the openEHR REST API, even though the later is what will be used by the actual NDP-CDR which use the eherBase CDR and not Better CDR. 
+   For now, we suggest that we make use of the Better Ehrscape API, rather than the openEHR REST API, even though the latter is what will be used by the actual NDP-CDR which use the eherBase CDR and not Better CDR. 
 
    The primary reason is that, right now, Better support some simplified data formats which are easier for third-party vendors to work with. We know that ehrBase is actively working on support for these formats, and an early release is imminent, so this advice may change.
 
