@@ -20,7 +20,9 @@ nav:
         - 'cdr/openehr/OCDR1-authentication.md'
         - 'cdr/openehr/OCDR2-openehr-templates.md'
         - 'cdr/openehr/OCDR3-committing-a-composition.md'
-        - 'cdr/openehr/OCDR4-retrieving-a-composition.md' 
+        - 'cdr/openehr/OCDR4-retrieving-a-composition.md'
+    - DHI-S Cancer pathway:
+        - 'dhis/openehr/DHIS1-cancer-pathway.md' 
           
 theme:
     name: 'material'

@@ -17,7 +17,7 @@ One significant difference is that Better Ehrscape API allows openEHR records to
 
 To be clear, these simplified formats are used for convenience only, and within the CDR the data is stored and can be retreived and queried in a completely standard fashion via the openEHR REST API.
 
-Differences between Ehrscape and openEHR REST APIs
+### Differences between Better Ehrscape and openEHR REST APIs
 
 Conceptually these APIS are very similar with almost identical REST resources.
 
