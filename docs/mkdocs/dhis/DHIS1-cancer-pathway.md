@@ -1,4 +1,4 @@
-# Documentation specific to DHI Scotland Cancer pathway project
+# DHI Scotland Cancer pathways
 
 This section covers some exmaples that are very speific to the DHI-Scotland Cancer pathways project.
 
@@ -21,7 +21,7 @@ The exact details to be discussed with McMillan  but the principles will not cha
 
 ##### For PHR (Cohesion)
 
- - Retrieve the patients NDP-CDR `ehrId` from their CHI Number - see [Retrieving an ehrID](DHIS2-retrieving-an-ehrId.md) 
+ - Retrieve the patients NDP-CDR `ehrId` from their CHI Number - see [Retrieving the patient's ehrID](DHIS2-retrieving-an-ehrId.md) 
  - run an AQL query to find the current ReSPECT form (if it exists) and display the queryed data (as above) - see [Querying NDP ReSPECT](DHIS3-querying-ndp-respect.md)
  - Pass an access token and compositionId to PDS, so that PDS can access the composition from NDP-CDR (or perhaps proxied through PHR).
 
@@ -41,7 +41,7 @@ Allow patient to enter some cancer-specific PROMS information via their PHR app 
 
 ##### For PHR (Cohesion) PROMS app (MCO)
 
- - Retrieve the patients NDP `ehrId` from their CHI Number - see [Retrieving an ehrID](DHIS2-retrieving-an-ehrId.md) 
+ - Retrieve the patients NDP `ehrId` from their CHI Number - see [Retrieving the patient's ehrId](DHIS2-retrieving-an-ehrId.md) 
  - run an AQL query to find recent PROMS records and display subset of results (table or graph) - see [Querying PROMS data](DHIS5-querying-proms-data.md)
  - Commit a composition to the NDP-CDR via a composition (STRUCTURED format) - see [Committing PROMS data](DHIS6-committing-proms-data.md)
  - Retrieve that composition - see [retrieving PROMS data](DHIS7-retrieving-proms-data.md)
