@@ -1,7 +1,5 @@
 # Querying the ReSPECT form.
 
-#### Tasks
-
 Access a patient record from an openEHR CDR that simulates the National Digital Platform (NDP-CDR), identify the current ReSPECT form, and query for some limited information for display in the PHR app (Cohesion). It assumed that the original form has been submitted to the NDP-CDR by the [NDP ReSPECT app](https://nds.nes.digital/blog/digital-respect-what-s-in-an-interface/)
 
 ![ReSPECT 3.6.7 (in development)](../images/dhi-respect.png)
@@ -15,44 +13,44 @@ The initial proposed dataset is
 
 !!! important "Exact query dataset to be finalised"
 
-    The exact dataset may change pending discussion with McMillan.
+    The exact dataset may change pending discussion with McMillan
 
 
 ### Querying an openEHR CDR - Archetype Query language (AQL)
 
-A CDR can be best thought of in terms of a exposing a complex object tree with the `EHR` object at the top, `Compositions` objects handling commits, but where **all* of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.
+a CDR can be best thought of in terms of a exposing a complex object tree with the `EHR` object at the top, `Compositions` objects handling commits, but whee **all* of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.
 
-AQL can be written by hand but is normally done using a tool like the Better Studio.
+AQL can be written by hand but is normally done using a tool like the Better Studio 
 
-![](../images/studio-aql_builder.png)
-
-Understanding AQL is not generally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
+Understanding AQL is not gnerally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
 
 ### DHI Respect query
 
 This example will retrieve the data requirement above. 
 
 ```sql
-SELECT 
-       e/ehr_id/value as ehrId,
-       c/uid/value as compositionUid,
-       c/name/value as compositionName,
-       c/archetype_details/template_id/value as templateId,
-       c/context/start_time/value as dateRecorded,
-       v/data[at0001]/events[at0002]/data[at0003]/items[at0160]/value/magnitude as c30Totalscore,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0013]/value as ipss1,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0020]/value as ipss2,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0028]/value as ipss3,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0035]/value as ipss4,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0042]/value as ipss5,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0049]/value as ipss6,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0056]/value as ipss7,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0063]/value/magnitude as ipssScore,
-       r/data[at0001]/events[at0002]/data[at0003]/items[at0076]/value as ipssGrade
-    FROM EHR e [ehr_id/value = '{{ehrId}}']
-        CONTAINS COMPOSITION c
-        CONTAINS (OBSERVATION v[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0] or OBSERVATION r[openEHR-EHR-OBSERVATION.i_pss_prostate_score.v0])
-ORDER BY c/context/start_time/value DESC
+SELECT c/uid/value as compositionUid,
+       t/data[at0001]/items[at0003]/value/value as cprDecision,
+       t/data[at0001]/items[at0002]/value/value as cprDecisionDate,
+       g/data[at0001]/items[at0002,'What I most value']/value/value as whatIMostValue,
+       g/data[at0001]/items[at0002,'What I most fear']/value/value as whatIMostFear,
+       g/data[at0001]/items[openEHR-EHR-CLUSTER.respect_care_priority_scale.v0]/items[at0001]/value/items[at0001]/value as myPriorityScale,
+       r/data[at0001]/items[at0002]/value/value as clinicalFocus,
+       r/data[at0001]/items[at0003]/value/value as clinicalGuidance,
+       h/protocol[at0015]/items[openEHR-EHR-CLUSTER.practitioner_cc.v0,'Signing clinician']/items[openEHR-EHR-CLUSTER.practitioner_role_cc.v0]/items[at0007,'Designation']/value/items[at0007,'Designation']/value/value as signingClinicanRole,
+       h/protocol[at0015]/items[openEHR-EHR-CLUSTER.practitioner_cc.v0,'Signing clinician']/items[openEHR-EHR-CLUSTER.name_cc.v0]/items[at0009]/value/items[at0009]/value/value as signingClinicanName,
+       r/data[at0001]/items[at0003]/value as clinicalGuidance
+FROM EHR e[ehr_id/value = '{{ehrId}}']
+CONTAINS 
+    COMPOSITION c[openEHR-EHR-COMPOSITION.report.v1]
+CONTAINS 
+    (EVALUATION t[openEHR-EHR-EVALUATION.cpr_decision_uk.v0] 
+    or EVALUATION g[openEHR-EHR-EVALUATION.about_me.v0] 
+    or ACTION h[openEHR-EHR-ACTION.service.v0] 
+    or EVALUATION r[openEHR-EHR-EVALUATION.recommendation.v1])  
+WHERE c/name/value='ReSPECT_v3-6-7'
+ORDER BY t/data[at0001]/items[at0002]/value DESC
+OFFSET 0 LIMIT 1
 ```
 
 Don't worry about this seemingly odd format -it is essentially a mix of SQL and a path-based syntax, like SPARQL or XQuery.
@@ -61,7 +59,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 
 
 === "Postman"
-    ![](../images/dhi-proms-query-postman.png)
+    ![](../images/dhi-respect-query-postman.png)
 
 === "cURL"
     ```
@@ -126,31 +124,38 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
     executedAql: "...  removed for brevity"
     "resultSet": [
         {
-            "ehrId": "3e674739-950c-4b8a-976b-5aef21c618c5",
-            "compositionUid": "9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1",
-            "dateRecorded": "2020-07-05T13:32:56.186Z",
-            "compositionName": "Prostate cancer PROMS report",
-            "templateId": "DHI - Urology_PROMs-v0",
-            "c30Totalscore": 61,
-            "ipss1": {
-                "@class": "DV_ORDINAL",
-                "value": 1,
-                "symbol": {
-                    "@class": "DV_CODED_TEXT",
-                    "value": "Less Than 1 Time In 5",
-                    "defining_code": {
-                        "@class": "CODE_PHRASE",
-                        "terminology_id": {
-                            "@class": "TERMINOLOGY_ID",
-                            "value": "local"
-                        },
-                        "code_string": "at0015"
-                    }
-                }
-            },
-            // Snipped ....
+            "compositionUid": "c194bf1c-82cc-41e6-83f6-21b77d7daf8b::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1",
+            "cprDecision": "CPR attempts recommended adult or child",
+            "cprDecisionDate": "2020-07-09T00:00:00+01:00",
+            "whatIMostValue": "Dignity",
+            "whatIMostFear": "A painful end and that my after-death wishes are not followed",
+            "myPriorityScale": 20,
+            "clinicalFocus": "Maintain comfort,
+            "clinicalGuidance": null,
+            "signingClinicanRole": "Lead consultant",
+            "signingClinicanName": "Dr Crooks"
         }
     ]
 }
 ```
+
+### ReSPECT - an example of a `persistent` Composition
+
+You may have noticed that the AQL statemt carries a LIMIT and ORDER BY clause which selcts the most recent ReSPECT composition.
+
+In fact this should not be necessary, as ReSPECT is an example of an openEHR  **`persistent`** Composition, that might be regarded as a 'singleton' in computer science terms.
+
+The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.
+
+In a normal **event** composition (such as the PROMS example), a composiotn is gnerally only updated via a `PUT /composition`, if something needed to be corrected. So gnerally each time a new PROMS score is recorded this will be a `POST /composition`. 
+
+In contrast, when a composition needs to be treated as `persistent`, a `POST /composiiton` is only required on the very first commit. After that, the same instance of the Composition should be updated via `PUT /composition`.
+
+
+
+
+
+
+
+
 
