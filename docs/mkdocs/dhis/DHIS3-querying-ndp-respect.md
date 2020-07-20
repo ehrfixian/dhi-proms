@@ -139,6 +139,20 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 }
 ```
 
+### ReSPECT - an example of a `persistent` Composition
+
+You may have noticed that the AQL statemt carries a LIMIT and ORDER BY clause which selcts the most recent ReSPECT composition.
+
+In fact this should not be necessary, as ReSPECT is an example of an openEHR  **`persistent`** Composition, that might be regarded as a 'singleton' in computer science terms.
+
+The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.
+
+In a normal **event** composition (such as the PROMS example), a composiotn is gnerally only updated via a `PUT /composition`, if something needed to be corrected. So gnerally each time a new PROMS score is recorded this will be a `POST /composition`. 
+
+In contrast, when a composition needs to be treated as `persistent`, a `POST /composiiton` is only required on the very first commit. After that, the same instance of the Composition should be updated via `PUT /composition`.
+
+
+
 
 
 
