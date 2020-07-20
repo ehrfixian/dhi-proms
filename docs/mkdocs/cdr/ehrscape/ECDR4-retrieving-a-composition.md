@@ -16,13 +16,9 @@ This is is the composition UID for the composition you wish to retrieve. Donlt w
 
 We will find out how to find compositionIds in a subsequent section.
 
-
 `format`:
 
 This defines the format of JSON or XML that you are requesting. Use `STRUCTURED` for this example.
-
-
-
 
 ## A. Retrieve an openEHR Composition (`STRUCTURED JSON`)
 

@@ -29,7 +29,8 @@ Understanding AQL is not gnerally important for third-party devs. Normally the c
 This example will retrieve the data requirement above. 
 
 ```sql
-SELECT t/data[at0001]/items[at0003]/value/value as cprDecision,
+SELECT c/uid/value as compositionUid,
+       t/data[at0001]/items[at0003]/value/value as cprDecision,
        t/data[at0001]/items[at0002]/value/value as cprDecisionDate,
        g/data[at0001]/items[at0002,'What I most value']/value/value as whatIMostValue,
        g/data[at0001]/items[at0002,'What I most fear']/value/value as whatIMostFear,
@@ -114,7 +115,29 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 
 #### Response
 
-
+```json
+{
+    "meta": {
+        "href": "https://cdr.code4health.org/rest/v1/query/"
+    },
+    "aql": ".... removed for brevity",
+    executedAql: "...  removed for brevity"
+    "resultSet": [
+        {
+            "compositionUid": "c194bf1c-82cc-41e6-83f6-21b77d7daf8b::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1",
+            "cprDecision": "CPR attempts recommended adult or child",
+            "cprDecisionDate": "2020-07-09T00:00:00+01:00",
+            "whatIMostValue": "Dignity",
+            "whatIMostFear": "A painful end and that my after-death wishes are not followed",
+            "myPriorityScale": 20,
+            "clinicalFocus": "Maintain comfort,
+            "clinicalGuidance": null,
+            "signingClinicanRole": "Lead consultant",
+            "signingClinicanName": "Dr Crooks"
+        }
+    ]
+}
+```
 
 
 
