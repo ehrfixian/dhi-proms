@@ -15,7 +15,7 @@
     
     
       
-        <title>DHIS7 retrieving proms data - openEHR CDR API for client-side developers (DHI-Scotland)</title>
+        <title>Retrieving a PROMS Composition - openEHR CDR API for client-side developers (DHI-Scotland)</title>
       
     
     
@@ -57,6 +57,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#retrieving-a-proms-composition" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -80,7 +85,7 @@
           </span>
           <span class="md-header-nav__topic md-ellipsis">
             
-              DHIS7 retrieving proms data
+              Retrieving a PROMS Composition
             
           </span>
         </div>
@@ -528,8 +533,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS4-retrieving-ndp-respect/" title="DHIS4 retrieving ndp respect" class="md-nav__link">
-      DHIS4 retrieving ndp respect
+    <a href="../DHIS4-retrieving-ndp-respect/" title="Retrieving a ReSPECT Composition" class="md-nav__link">
+      Retrieving a ReSPECT Composition
     </a>
   </li>
 
@@ -540,8 +545,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-nav__link">
-      DHIS5 querying proms data
+    <a href="../DHIS5-querying-proms-data/" title="Querying for PROMS data" class="md-nav__link">
+      Querying for PROMS data
     </a>
   </li>
 
@@ -552,8 +557,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS6-committing-proms-data/" title="DHIS6 committing proms data" class="md-nav__link">
-      DHIS6 committing proms data
+    <a href="../DHIS6-committing-proms-data/" title="Committing PROMS data" class="md-nav__link">
+      Committing PROMS data
     </a>
   </li>
 
@@ -569,9 +574,11 @@
     
     <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
     
+      
     
-    <a href="./" title="DHIS7 retrieving proms data" class="md-nav__link md-nav__link--active">
-      DHIS7 retrieving proms data
+    
+    <a href="./" title="Retrieving a PROMS Composition" class="md-nav__link md-nav__link--active">
+      Retrieving a PROMS Composition
     </a>
     
   </li>
@@ -589,6 +596,21 @@
               </div>
             
             
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           <div class="md-content">
             <article class="md-content__inner md-typeset">
@@ -598,9 +620,114 @@
                   
                 
                 
-                  <h1>DHIS7 retrieving proms data</h1>
-                
-                
+                <h1 id="retrieving-a-proms-composition">Retrieving a PROMS Composition</h1>
+<p>All data commited to an openEHR CDR is done so via a POST or PUT /composition call - as a JSON or XML 'blob'. </p>
+<p>This section will cover how to retrieve a previously stored Composition by running a <code>GET / composition</code> call.</p>
+<p>A number of data serialisation options, can be used on retrieval. In this case we will ask for the Better <code>STRUCTURED JSON</code> format, as this is what we used when committing the composition, but you can commit and retrieve using different formats if you wish.</p>
+<h4>Ehrscape GET /composition example</h4>
+<h5>Parameters</h5>
+<p><code>compositionId</code>: </p>
+<p>This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section </p>
+<p>We will find out how to find compositionIds in a subsequent section.</p>
+<p><code>format</code>:</p>
+<p>This defines the format of JSON or XML that you are requesting. Use <code>STRUCTURED</code> for this example.</p>
+<h2>A. Retrieve an openEHR Composition (<code>STRUCTURED JSON</code>)</h2>
+<div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
+<p><img alt="" src="../../images/dhi-proms-retrieve-postman.png" /></p>
+</div>
+<input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">cURL</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>   curl --location --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span> <span class="se">\</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">NodeJS/Axios</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>  <span class="kd">var</span> <span class="nx">axios</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
+
+    <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span>
+    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&#39;</span><span class="p">,</span>
+    <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
+        <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
+        <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span> 
+    <span class="p">}</span>
+    <span class="p">};</span>
+
+    <span class="nx">axios</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span>
+    <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">response</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+    <span class="p">})</span>
+    <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+    <span class="p">});</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><label for="__tabbed_1_4">Python/requests</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code> <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&quot;</span>
+
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span>
+  <span class="p">}</span>
+
+  <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
+
+  <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">))</span>
+</code></pre></div>
+
+</div>
+</div>
+<h4>Response</h4>
+<p>If the composition is found a <code>200</code> code will be returned along with the composition object , which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;compositionUid&quot;</span><span class="p">:</span> <span class="s2">&quot;e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;format&quot;</span><span class="p">:</span> <span class="s2">&quot;STRUCTURED&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;templateId&quot;</span><span class="p">:</span> <span class="s2">&quot;DHI - Urology_PROMs-v0&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;composition&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;prostate_cancer_proms_report&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="nt">&quot;_uid&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">&quot;e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+            <span class="p">]</span>
+            <span class="err">//</span> <span class="err">.....</span> <span class="err">Snipped</span> <span class="err">for</span> <span class="err">brevity</span>
+            <span class="s2">&quot;composer&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;|name&quot;</span><span class="p">:</span> <span class="s2">&quot;John Smith&quot;</span>
+                <span class="p">}</span>
+            <span class="p">]</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;deleted&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+    <span class="nt">&quot;lastVersion&quot;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="nt">&quot;ehrId&quot;</span><span class="p">:</span> <span class="s2">&quot;3e674739-950c-4b8a-976b-5aef21c618c5&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;lifecycleState&quot;</span><span class="p">:</span> <span class="s2">&quot;COMPLETE&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4>Other data formats</h4>
+<p>The Better Ehrscape API offers several other serialisation formats. You can have a look at these by simply changing the <code>format</code> parameter on the <code>GET / composition</code> call, and the call Header <code>Accept</code> to switch between JSON and XML.</p>
+<h5>'FLAT JSON'</h5>
+<p>This uses the same path-shortening mechanism as structured JSON but flattens all of the tree structure to a set of name-value pairs. Some developers prefer this to the STRUCTURED format.</p>
+<div class="highlight"><pre><span></span><code>format=FLAT
+Accept : `application/json&#39;
+</code></pre></div>
+
+<h5>'RAW JSON'</h5>
+<p>This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supercedes it. It very closely adheres tothe openEHR Refernece model specification but is pretty voluminous</p>
+<div class="highlight"><pre><span></span><code>format=RAW
+Accept : `application/json&#39;
+</code></pre></div>
+
+<h5>'RAW XML'</h5>
+<p>This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingu-franca for all openEHR CDRs, even thosewhich do not support the REST CDR API, will normally accept and expose data in this XML format. </p>
+<div class="highlight"><pre><span></span><code>format=RAW
+Accept : `application/xml&#39;
+</code></pre></div>
                 
               
               
@@ -619,7 +746,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
         
-          <a href="../DHIS6-committing-proms-data/" title="DHIS6 committing proms data" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+          <a href="../DHIS6-committing-proms-data/" title="Committing PROMS data" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
             <div class="md-footer-nav__button md-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
             </div>
@@ -628,7 +755,7 @@
                 <span class="md-footer-nav__direction">
                   Previous
                 </span>
-                DHIS6 committing proms data
+                Committing PROMS data
               </div>
             </div>
           </a>

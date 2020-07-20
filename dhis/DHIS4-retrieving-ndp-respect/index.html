@@ -15,7 +15,7 @@
     
     
       
-        <title>DHIS4 retrieving ndp respect - openEHR CDR API for client-side developers (DHI-Scotland)</title>
+        <title>Retrieving a ReSPECT Composition - openEHR CDR API for client-side developers (DHI-Scotland)</title>
       
     
     
@@ -57,6 +57,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#retrieving-a-respect-composition" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -80,7 +85,7 @@
           </span>
           <span class="md-header-nav__topic md-ellipsis">
             
-              DHIS4 retrieving ndp respect
+              Retrieving a ReSPECT Composition
             
           </span>
         </div>
@@ -533,9 +538,11 @@
     
     <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
     
+      
     
-    <a href="./" title="DHIS4 retrieving ndp respect" class="md-nav__link md-nav__link--active">
-      DHIS4 retrieving ndp respect
+    
+    <a href="./" title="Retrieving a ReSPECT Composition" class="md-nav__link md-nav__link--active">
+      Retrieving a ReSPECT Composition
     </a>
     
   </li>
@@ -547,8 +554,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-nav__link">
-      DHIS5 querying proms data
+    <a href="../DHIS5-querying-proms-data/" title="Querying for PROMS data" class="md-nav__link">
+      Querying for PROMS data
     </a>
   </li>
 
@@ -559,8 +566,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS6-committing-proms-data/" title="DHIS6 committing proms data" class="md-nav__link">
-      DHIS6 committing proms data
+    <a href="../DHIS6-committing-proms-data/" title="Committing PROMS data" class="md-nav__link">
+      Committing PROMS data
     </a>
   </li>
 
@@ -571,8 +578,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS7-retrieving-proms-data/" title="DHIS7 retrieving proms data" class="md-nav__link">
-      DHIS7 retrieving proms data
+    <a href="../DHIS7-retrieving-proms-data/" title="Retrieving a PROMS Composition" class="md-nav__link">
+      Retrieving a PROMS Composition
     </a>
   </li>
 
@@ -589,6 +596,21 @@
               </div>
             
             
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           <div class="md-content">
             <article class="md-content__inner md-typeset">
@@ -598,9 +620,311 @@
                   
                 
                 
-                  <h1>DHIS4 retrieving ndp respect</h1>
-                
-                
+                <h1 id="retrieving-a-respect-composition">Retrieving a ReSPECT Composition</h1>
+<p>All data committed to an openEHR CDR is done so via a POST or PUT /composition call - as a JSON or XML 'blob'. </p>
+<p>This section will cover how to retrieve the current ReSPECT Composition by running a <code>GET / composition</code> call.</p>
+<p>A number of data serialisation options, can be used on retrieval. In this case we will ask for the Better <code>STRUCTURED JSON</code> format, as this is what we used when committing the composition, but you can commit and retrieve using different formats if you wish.</p>
+<h4>Ehrscape GET /composition example</h4>
+<h5>Parameters</h5>
+<p><code>compositionId</code>: </p>
+<p>This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section </p>
+<p>We will find out how to find compositionIds in a subsequent section.</p>
+<p><code>format</code>:</p>
+<p>This defines the format of JSON or XML that you are requesting. Use <code>STRUCTURED</code> for this example.</p>
+<h2>A. Retrieve an openEHR Composition (<code>STRUCTURED JSON</code>)</h2>
+<div class="tabbed-set" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">cURL</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>   curl --location --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Authorization&#39;</span>: <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">NodeJS/Axios</label><div class="tabbed-content">
+<p>```js</p>
+<p>var axios = require('axios');</p>
+<p>var config = {
+    method: 'get',
+     url: '<a href="https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED">https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED</a>',
+     headers: { 
+        'Content-Type': 'application/json', 
+        'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+    }</p>
+</div>
+</div>
+<p>};</p>
+<div class="tabbed-set" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">Python/requests</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&quot;</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+<span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
+<span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">))</span>
+</code></pre></div>
+
+</div>
+</div>
+<h4>Response</h4>
+<p>If the composition is found a <code>200</code> code will be returned along with the composition object , which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+ <span class="err">{</span>
+    <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;compositionUid&quot;</span><span class="p">:</span> <span class="s2">&quot;12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;format&quot;</span><span class="p">:</span> <span class="s2">&quot;STRUCTURED&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;templateId&quot;</span><span class="p">:</span> <span class="s2">&quot;ReSPECT_v3-6-7&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;composition&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;respect_v3-6-7&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="nt">&quot;_uid&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">&quot;12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;territory&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;EN&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_3166-1&quot;</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;context&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;start_time&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="s2">&quot;2020-07-17T14:09:02.229Z&quot;</span>
+                    <span class="p">],</span>
+                    <span class="nt">&quot;setting&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;238&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;other care&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;openehr&quot;</span>
+                        <span class="p">}</span>
+                    <span class="p">]</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;respect_headings&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;a2._shared_understanding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;respect_summary&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;narrative_summary&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="s2">&quot;Something goes in here&quot;</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">],</span>
+                            <span class="nt">&quot;details_of_other_relevant_care_planning_documents_and_where_to_find_them&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;reference_to_advance_care_directives_composition&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;advance_planning_documentation&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                <span class="p">{</span>
+                                                    <span class="nt">&quot;summary&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                        <span class="s2">&quot;And in here&quot;</span>
+                                                    <span class="p">],</span>
+                                                    <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                        <span class="p">{</span>
+                                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                                        <span class="p">}</span>
+                                                    <span class="p">],</span>
+                                                    <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                        <span class="p">{</span>
+                                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                                        <span class="p">}</span>
+                                                    <span class="p">]</span>
+                                                <span class="p">}</span>
+                                            <span class="p">]</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">],</span>
+                            <span class="nt">&quot;reference_to_legal_welfare_proxies_composition&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;legal_welfare_proxy_in_place&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;status&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                <span class="p">{</span>
+                                                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;at0007&quot;</span><span class="p">,</span>
+                                                    <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;Unknown&quot;</span><span class="p">,</span>
+                                                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                                <span class="p">}</span>
+                                            <span class="p">],</span>
+                                            <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                <span class="p">{</span>
+                                                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                                <span class="p">}</span>
+                                            <span class="p">],</span>
+                                            <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                <span class="p">{</span>
+                                                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                                <span class="p">}</span>
+                                            <span class="p">]</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">],</span>
+                            <span class="nt">&quot;legal_welfare_proxy_in_place&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;status&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;at0005&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;Yes&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">]</span>
+                        <span class="p">}</span>
+                    <span class="p">],</span>
+                    <span class="nt">&quot;a3._what_matters_to_me&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;what_matters_to_me&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;what_i_most_value&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="s2">&quot;Beer&quot;</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;what_i_most_fear&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="s2">&quot;My wife&quot;</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;respect_care_priority_scale&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;care_priority_scale&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                                <span class="mi">99</span>
+                                            <span class="p">]</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">]</span>
+                        <span class="p">}</span>
+                    <span class="p">],</span>
+                    <span class="nt">&quot;a4._clinical_recommendations&quot;</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;cpr_decision&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;cpr_decision&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;at0004&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;CPR attempts recommended adult or child&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;date_of_cpr_decision&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="s2">&quot;2020-07-09T00:00+01:00&quot;</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;language&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;en&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;ISO_639-1&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">],</span>
+                                    <span class="nt">&quot;encoding&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;IANA_character-sets&quot;</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">]</span>
+                        <span class="p">}</span>
+                    <span class="p">]</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;category&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;433&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;event&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;|terminology&quot;</span><span class="p">:</span> <span class="s2">&quot;openehr&quot;</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="nt">&quot;composer&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="nt">&quot;|name&quot;</span><span class="p">:</span> <span class="s2">&quot;a81f47c6-a757-4e34-b644-3ccc62b4a01c&quot;</span>
+                <span class="p">}</span>
+            <span class="p">]</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;deleted&quot;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+    <span class="nt">&quot;lastVersion&quot;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="nt">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="nt">&quot;tag&quot;</span><span class="p">:</span> <span class="s2">&quot;formVersion&quot;</span><span class="p">,</span>
+            <span class="nt">&quot;aqlPath&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span>
+            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0.0&quot;</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+            <span class="nt">&quot;tag&quot;</span><span class="p">:</span> <span class="s2">&quot;formName&quot;</span><span class="p">,</span>
+            <span class="nt">&quot;aqlPath&quot;</span><span class="p">:</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span>
+            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;ReSPECT&quot;</span>
+        <span class="p">}</span>
+    <span class="p">],</span>
+    <span class="nt">&quot;ehrId&quot;</span><span class="p">:</span> <span class="s2">&quot;3e674739-950c-4b8a-976b-5aef21c618c5&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;lifecycleState&quot;</span><span class="p">:</span> <span class="s2">&quot;COMPLETE&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4>Other data formats</h4>
+<p>The Better Ehrscape API offers several other serialisation formats. You can have a look at these by simply changing the <code>format</code> parameter on the <code>GET / composition</code> call, and the call Header <code>Accept</code> to switch between JSON and XML.</p>
+<p>Right now , EhrBase only support the 'canonical formats but we understand they will be releasing support for the Better formats 'imminently'</p>
+<h5>'RAW JSON'</h5>
+<p>This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supercedes it. It very closely adheres tothe openEHR Reference model specification but is pretty voluminous</p>
+<div class="highlight"><pre><span></span><code>format=RAW
+Accept : `application/json&#39;
+</code></pre></div>
+
+<h5>'RAW XML'</h5>
+<p>This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingu-franca for all openEHR CDRs, even thosewhich do not support the REST CDR API, will normally accept and expose data in this XML format. </p>
+<div class="highlight"><pre><span></span><code>format=RAW
+Accept : `application/xml&#39;
+</code></pre></div>
                 
               
               
@@ -634,13 +958,13 @@
           </a>
         
         
-          <a href="../DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+          <a href="../DHIS5-querying-proms-data/" title="Querying for PROMS data" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
             <div class="md-footer-nav__title">
               <div class="md-ellipsis">
                 <span class="md-footer-nav__direction">
                   Next
                 </span>
-                DHIS5 querying proms data
+                Querying for PROMS data
               </div>
             </div>
             <div class="md-footer-nav__button md-icon">

@@ -15,7 +15,7 @@
     
     
       
-        <title>DHIS6 committing proms data - openEHR CDR API for client-side developers (DHI-Scotland)</title>
+        <title>Committing PROMS data - openEHR CDR API for client-side developers (DHI-Scotland)</title>
       
     
     
@@ -57,6 +57,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#committing-proms-data" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -80,7 +85,7 @@
           </span>
           <span class="md-header-nav__topic md-ellipsis">
             
-              DHIS6 committing proms data
+              Committing PROMS data
             
           </span>
         </div>
@@ -528,8 +533,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS4-retrieving-ndp-respect/" title="DHIS4 retrieving ndp respect" class="md-nav__link">
-      DHIS4 retrieving ndp respect
+    <a href="../DHIS4-retrieving-ndp-respect/" title="Retrieving a ReSPECT Composition" class="md-nav__link">
+      Retrieving a ReSPECT Composition
     </a>
   </li>
 
@@ -540,8 +545,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-nav__link">
-      DHIS5 querying proms data
+    <a href="../DHIS5-querying-proms-data/" title="Querying for PROMS data" class="md-nav__link">
+      Querying for PROMS data
     </a>
   </li>
 
@@ -557,9 +562,11 @@
     
     <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
     
+      
     
-    <a href="./" title="DHIS6 committing proms data" class="md-nav__link md-nav__link--active">
-      DHIS6 committing proms data
+    
+    <a href="./" title="Committing PROMS data" class="md-nav__link md-nav__link--active">
+      Committing PROMS data
     </a>
     
   </li>
@@ -571,8 +578,8 @@
 
 
   <li class="md-nav__item">
-    <a href="../DHIS7-retrieving-proms-data/" title="DHIS7 retrieving proms data" class="md-nav__link">
-      DHIS7 retrieving proms data
+    <a href="../DHIS7-retrieving-proms-data/" title="Retrieving a PROMS Composition" class="md-nav__link">
+      Retrieving a PROMS Composition
     </a>
   </li>
 
@@ -589,6 +596,21 @@
               </div>
             
             
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
           
           <div class="md-content">
             <article class="md-content__inner md-typeset">
@@ -598,9 +620,475 @@
                   
                 
                 
-                  <h1>DHIS6 committing proms data</h1>
-                
-                
+                <h1 id="committing-proms-data">Committing PROMS data</h1>
+<p>All data commited to an openEHR CDR is done so via a <code>POST /composition</code> call - as a JSON or XML 'blob'. </p>
+<p>As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference model schema.</p>
+<p>If the data is valid, it will be stored in the CDR and is allocated a unique <code>compositionID</code>, which is returned by the POST /composition call on a succesful call.</p>
+<p>This section will submit an example Composition to the CDR by running a <code>POST / composition</code> call.</p>
+<p>A number of data serialisation options can be used. In this case we will use the Better <code>STRUCTURED JSON</code> format, as it is somewhat easier to use than the current openEHR <code>CANONICAL JSON</code> format.</p>
+<h4>Commit Composition JSON STRUCTURED example</h4>
+<h5>Parameters</h5>
+<p><code>ehrId</code>: </p>
+<p>This is is the internal CDR identifier for a specific patient. When a patient is registered with the CDR,an EHR object is created with a unique <code>ehr_id</code> identifier, and is associated with an external <code>subjectId</code> and subjectNamespace e.g an NHS Number, CHI number, or a local hospital number.</p>
+<p>We will find out how to work out the correct ehrId for a patient in the next section.</p>
+<p>Generally when you first open a patient record session, you will retrieve their <code>ehrId</code> via their <code>subjectID</code> and <code>subjectNamespace</code>. We will explain how to do that in the next section.</p>
+<p>For testing purposes, you should use a known <code>ehrId</code>. If you have a Postman environment file, an example will be in there, otherwise you can find out how to identify valid ehrIds <a href="">here</a></p>
+<p><code>templateId</code>: </p>
+<p>This is the identifier of the openEHR template, against which you need to validate the composition. Use <code>DHI - Urology_PROMs-v0</code> for this example.  </p>
+<p><code>format</code>: </p>
+<p>This defines the format of JSON or XML that you are sending. Use <code>STRUCTURED</code> for this example.</p>
+<h5>Commit an openEHR Composition (<code>STRUCTURED JSON</code>)</h5>
+<div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
+<p><img alt="" src="../../images/dhi-commit-proms.png" /></p>
+</div>
+<input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">cURL</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>    curl 
+    curl --location --request POST <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI%20-%20Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span> <span class="se">\</span>
+    --data-raw <span class="s1">&#39;{</span>
+<span class="s1">    &quot;prostate_cancer_proms_report&quot;: {</span>
+<span class="s1">        &quot;language&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;|code&quot;: &quot;en&quot;,</span>
+<span class="s1">                &quot;|terminology&quot;: &quot;ISO_639-1&quot;</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;territory&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;|code&quot;: &quot;EN&quot;,</span>
+<span class="s1">                &quot;|terminology&quot;: &quot;ISO_3166-1&quot;</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;context&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;xds_metadata&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;document_type&quot;: [</span>
+<span class="s1">                            &quot;Patient recorded outcome measures&quot;</span>
+<span class="s1">                        ]</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;start_time&quot;: [</span>
+<span class="s1">                    &quot;2020-07-05T13:32:56.186Z&quot;</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;setting&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;238&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;other care&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;openehr&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ]</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;eortc_qlq-c30&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;any_event&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;trouble_doing_strenuous_activities&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0007&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;trouble_taking_a_long_walk&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0040&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;trouble_taking_a_short_walk_outside_of_the_house&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0044&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;need_to_stay_in_bed_or_a_chair_during_the_day&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0049&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Very much&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 4</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;need_help_with_eating_dressing_washing_yourself_or_using_the_toilet&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0051&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_were_limited_in_doing_either_work_or_other_daily_activities&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0056&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_were_limited_in_pursuing_hobbies_or_other_leisure_time_activities&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0060&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_short_of_breath&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0064&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_pain&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0067&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_need_to_rest&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0072&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_trouble_sleeping&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0076&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_felt_weak&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0078&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_lacked_appetite&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0084&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_felt_nauseated&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0086&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_vomited&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0090&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_have_been_constipated&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0097&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Very much&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 4</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_diarrhea&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0099&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_were_tired&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0102&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_pain_interfere_with_daily_activities&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0109&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Very much&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 4</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_difficulty_in_concentrating&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0110&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_felt_tense&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0115&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_were_worried&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0121&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Very much&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 4</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_felt_irritable&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0123&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_felt_depressed&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0128&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Quite a bit&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 3</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_had_difficulty_remembering_things&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0133&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Very much&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 4</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_physical_condition_or_medical_treatment_interfered_with_family_life&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0135&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_physical_condition_or_medical_treatment_interfered_with_social_activities&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0138&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;Not at all&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 1</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;during_the_past_week_physical_condition_or_medical_treatment_caused_financial_difficulties&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0143&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;A little&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;rate_overall_health_during_the_past_week&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0147&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;2&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 2</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;rate_overall_quality_of_life_during_the_past_week&quot;: [</span>
+<span class="s1">                            {</span>
+<span class="s1">                                &quot;|code&quot;: &quot;at0157&quot;,</span>
+<span class="s1">                                &quot;|value&quot;: &quot;5&quot;,</span>
+<span class="s1">                                &quot;|ordinal&quot;: 5</span>
+<span class="s1">                            }</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;total_score&quot;: [</span>
+<span class="s1">                            61</span>
+<span class="s1">                        ],</span>
+<span class="s1">                        &quot;time&quot;: [</span>
+<span class="s1">                            &quot;2020-07-15T16:47:06.320Z&quot;</span>
+<span class="s1">                        ]</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;scoring_method&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0164&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;Linear transformation&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;local&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;language&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;en&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;ISO_639-1&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;encoding&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;UTF-8&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;IANA_character-sets&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ]</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;i-pss_prostate_score&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;a1._incomplete_emptying&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0015&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;Less Than 1 Time In 5&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 1</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a2._frequency&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0016&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;Less Than Half The Time&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 2</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a3._intermittency&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0017&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;About Half The Time&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 3</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a4._urgency&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0017&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;About Half The Time&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 3</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a5._weak_stream&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0016&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;Less Than Half The Time&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 2</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a6._straining&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0018&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;More Than Half The Time&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 4</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;a7._nocturia&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0060&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;3 times&quot;,</span>
+<span class="s1">                        &quot;|ordinal&quot;: 3</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;total_i-pss_score&quot;: [</span>
+<span class="s1">                    18</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;i-pss_score_grade&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;at0087&quot;,</span>
+<span class="s1">                        &quot;|value&quot;: &quot;8-19 Moderate&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;local&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;time&quot;: [</span>
+<span class="s1">                    &quot;2020-07-05T13:32:56.186Z&quot;</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;language&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;en&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;ISO_639-1&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ],</span>
+<span class="s1">                &quot;encoding&quot;: [</span>
+<span class="s1">                    {</span>
+<span class="s1">                        &quot;|code&quot;: &quot;UTF-8&quot;,</span>
+<span class="s1">                        &quot;|terminology&quot;: &quot;IANA_character-sets&quot;</span>
+<span class="s1">                    }</span>
+<span class="s1">                ]</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;category&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;|code&quot;: &quot;433&quot;,</span>
+<span class="s1">                &quot;|value&quot;: &quot;event&quot;,</span>
+<span class="s1">                &quot;|terminology&quot;: &quot;openehr&quot;</span>
+<span class="s1">            }</span>
+<span class="s1">        ],</span>
+<span class="s1">        &quot;composer&quot;: [</span>
+<span class="s1">            {</span>
+<span class="s1">                &quot;|name&quot;: &quot;John Smith&quot;</span>
+<span class="s1">            }</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}&#39;</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">NodeJS/Axios</label><div class="tabbed-content">
+<div class="highlight"><pre><span></span><code>    <span class="kd">var</span> <span class="nx">axios</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
+
+    <span class="kd">var</span> <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="s2">&quot;prostate_cancer_proms_report&quot;</span><span class="o">:</span> <span class="c1">// trimmed for brevity}&quot;);</span>
+
+    <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
+     <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
+     <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span><span class="p">,</span>
+    <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
+        <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
+        <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span> 
+            <span class="nx">data</span> <span class="o">:</span> <span class="nx">data</span>
+            <span class="p">};</span>
+
+    <span class="nx">axios</span><span class="p">(</span><span class="nx">config</span><span class="p">)</span>
+    <span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">response</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+    <span class="p">})</span>
+    <span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="kd">function</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+    <span class="p">});</span>
+</code></pre></div>
+
+</div>
+<input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><label for="__tabbed_1_4">Python/requests</label><div class="tabbed-content">
+<div class="codehilite"><pre><span></span><code><span class="sb">``</span><span class="err">`</span><span class="n">python</span>
+<span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&quot;</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">    </span><span class="se">\&quot;</span><span class="s2">prostate_cancer_proms_report</span><span class="se">\&quot;</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">              </span><span class="se">\&quot;</span><span class="s2">composer</span><span class="se">\&quot;</span><span class="s2">: [</span><span class="se">\n</span><span class="s2">              {</span><span class="se">\n</span><span class="s2">                  </span><span class="se">\&quot;</span><span class="s2">|name</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;</span><span class="s2">John Smith</span><span class="se">\&quot;\n</span><span class="s2">              }</span><span class="se">\n</span><span class="s2">          ]</span><span class="se">\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2"> TRIMMED for BREVITY }&quot;</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+<span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
+
+<span class="k">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">))</span>
+</code></pre></div>
+
+
+<p>```</p>
+</div>
+</div>
+<h4>Response</h4>
+<p>A successful commit will give a <code>200</code> response code.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+    <span class="p">},</span>
+    <span class="nt">&quot;action&quot;</span><span class="p">:</span> <span class="s2">&quot;CREATE&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;compositionUid&quot;</span><span class="p">:</span> <span class="s2">&quot;59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4>The <code>Composition Id</code></h4>
+<p>The <code>compositionId</code> (sometimes <code>uid</code> or <code>compositionUid</code>) is the unique identifier allocated to (and held within) every composition stored within the CDR.</p>
+<p>You will see that it ends in <code>...::1</code>. The <code>1</code> is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if succesful the composition version number will clock up to <code>::2</code>.</p>
+<p>In essence every commit is versioned and retained for medico-legal reasons.</p>
+<p><strong>Initial version</strong><br />
+<code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9::fivium.ehrscape.com::1</code></p>
+<p><strong>Revised version</strong><br />
+<code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9::fivium.ehrscape.com::2</code></p>
+<p>If you need to retrieve a composition, it is normally ok to simply use
+the root part <code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9</code> which will return
+the latest revision in the current repository.</p>
+<p>Similarly, when a composition is deleted, this is a <em>logical delete</em> and the composition can always be retreived, though is not normally accessible via querying.</p>
+<p>We will go through the process of <a href="../DHIS8-updating-proms-data/">updating a composition</a>, via a <code>PUT /composition</code> call later.</p>
+<p>For now let's just <a href="../DHIS7-retrieving-proms-data/">retrieve the composition</a> we just committed, via the <code>GET /composition</code> call.</p>
                 
               
               
@@ -619,7 +1107,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
         
-          <a href="../DHIS5-querying-proms-data/" title="DHIS5 querying proms data" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+          <a href="../DHIS5-querying-proms-data/" title="Querying for PROMS data" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
             <div class="md-footer-nav__button md-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
             </div>
@@ -628,19 +1116,19 @@
                 <span class="md-footer-nav__direction">
                   Previous
                 </span>
-                DHIS5 querying proms data
+                Querying for PROMS data
               </div>
             </div>
           </a>
         
         
-          <a href="../DHIS7-retrieving-proms-data/" title="DHIS7 retrieving proms data" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+          <a href="../DHIS7-retrieving-proms-data/" title="Retrieving a PROMS Composition" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
             <div class="md-footer-nav__title">
               <div class="md-ellipsis">
                 <span class="md-footer-nav__direction">
                   Next
                 </span>
-                DHIS7 retrieving proms data
+                Retrieving a PROMS Composition
               </div>
             </div>
             <div class="md-footer-nav__button md-icon">
