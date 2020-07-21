@@ -41,6 +41,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
         --header 'Content-Type: application/json' \
         --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
         --data-raw '{
+       {
         "prostate_cancer_proms_report": {
             "language": [
                 {
@@ -75,9 +76,81 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
                     ]
                 }
             ],
+                  "howru_score": [ {
+                "pain_or_discomfort": [
+                    {
+                        "|code": "at0041",
+                        "|value": "slight",
+                        "|ordinal": 1
+                    }
+                ],
+                "feeling_low_or_worried": [
+                    {
+                        "|code": "at0042",
+                        "|value": "quite a lot",
+                        "|ordinal": 2
+                    }
+                ],
+                "limited_in_what_i_can_do": [
+                    {
+                        "|code": "at0041",
+                        "|value": "slight",
+                        "|ordinal": 1
+                    }
+                ],
+                "dependent_on_others": [
+                    {
+                        "|code": "at0043",
+                        "|value": "extreme",
+                        "|ordinal": 3
+                    }
+                ],
+                "summary_score": [
+                    4
+                ],
+                "time": [
+                    "2020-07-21T15:41:54.175Z"
+                ],
+                "language": [
+                    {
+                        "|code": "en",
+                        "|terminology": "ISO_639-1"
+                    }
+                ],
+                "encoding": [
+                    {
+                        "|code": "UTF-8",
+                        "|terminology": "IANA_character-sets"
+                    }
+                ]
+            }
+        ],
+        "what_matters_to_me": [
+            {
+            
+                "how_i_am_feeling": [
+                    "Not so great"
+                ],
+                "what_i_am_thinking": [
+                    "Thinking more positively"
+                ],
+                "language": [
+                    {
+                        "|code": "en",
+                        "|terminology": "ISO_639-1"
+                    }
+                ],
+                "encoding": [
+                    {
+                        "|code": "UTF-8",
+                        "|terminology": "IANA_character-sets"
+                    }
+                ]
+            }
+        ],
+  
             "eortc_qlq-c30": [
-                {
-                    "any_event": [
+             
                         {
                             "trouble_doing_strenuous_activities": [
                                 {
@@ -294,16 +367,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
                             ],
                             "time": [
                                 "2020-07-15T16:47:06.320Z"
-                            ]
-                        }
-                    ],
-                    "scoring_method": [
-                        {
-                            "|code": "at0164",
-                            "|value": "Linear transformation",
-                            "|terminology": "local"
-                        }
-                    ],
+                            ],
                     "language": [
                         {
                             "|code": "en",
