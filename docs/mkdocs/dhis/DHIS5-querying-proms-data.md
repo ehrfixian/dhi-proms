@@ -15,25 +15,11 @@ The initial proposed dataset is
 
 ### Querying an openEHR CDR - Archetype Query language (AQL)
 
-A CDR can be best thought of in terms of a exposing a complex object tree with the `EHR` object at the top, `Compositions` objects handling commits, but where **all* of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.
+A CDR can be best thought of in terms of a exposing a complex object tree with the `EHR` object at the top, `Compositions` objects handling commits, but where **all** of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.
 
 AQL can be written by hand but is normally done using a tool like the Better Studio 
 
-Understanding AQL is not gnerally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
-
-### DHI PROMS query
-
-This example will retrieve the data requirement above. 
-
-### Querying an openEHR CDR - Archetype Query language (AQL)
-
-A CDR can be best thought of in terms of a exposing a complex object tree with the `EHR` object at the top, `Compositions` objects handling commits, but where **all* of the information in the tree can be traversed and accessed. Conceptually this is a logical query/graph language like SPARQL, the key difference being that the exact paths to the objects you might need to access are defined in the archetypes and templates you use to define and validate the data.
-
-AQL can be written by hand but is normally done using a tool like the Better Studio.
-
-![](../images/studio-aql_builder.png)
-
-Understanding AQL is not generally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
+Understanding AQL is not generally important for third-party developers. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
 
 ### DHI PROMS query
 
@@ -103,7 +89,6 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
         });
 
     ```
-
 === "Python/requests"
     ```python
     import requests

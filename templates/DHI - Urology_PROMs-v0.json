@@ -440,6 +440,2152 @@
         }
       }
     }, {
+      "id" : "what_matters_to_me",
+      "name" : "What matters to me",
+      "localizedName" : "What matters to me",
+      "rmType" : "EVALUATION",
+      "nodeId" : "openEHR-EHR-EVALUATION.about_me.v0",
+      "min" : 0,
+      "max" : 1,
+      "localizedNames" : {
+        "en" : "What matters to me"
+      },
+      "localizedDescriptions" : {
+        "en" : "About me"
+      },
+      "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']",
+      "children" : [ {
+        "id" : "how_i_am_feeling",
+        "name" : "How I am feeling",
+        "localizedName" : "How I am feeling",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0002",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "How I am feeling"
+        },
+        "localizedDescriptions" : {
+          "en" : ""
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']/data[at0001]/items[at0002,'How I am feeling']/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "what_i_am_thinking",
+        "name" : "What I am thinking",
+        "localizedName" : "What I am thinking",
+        "rmType" : "DV_TEXT",
+        "nodeId" : "at0002",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "What I am thinking"
+        },
+        "localizedDescriptions" : {
+          "en" : ""
+        },
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']/data[at0001]/items[at0002,'What I am thinking']/value",
+        "inputs" : [ {
+          "type" : "TEXT"
+        } ]
+      }, {
+        "id" : "language",
+        "name" : "Language",
+        "rmType" : "CODE_PHRASE",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']/language",
+        "inContext" : true
+      }, {
+        "id" : "encoding",
+        "name" : "Encoding",
+        "rmType" : "CODE_PHRASE",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']/encoding",
+        "inContext" : true
+      }, {
+        "id" : "subject",
+        "name" : "Subject",
+        "rmType" : "PARTY_PROXY",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-EVALUATION.about_me.v0,'What matters to me']/subject",
+        "inContext" : true
+      } ]
+    }, {
+      "id" : "eortc_qlq-c30",
+      "name" : "EORTC QLQ-C30",
+      "localizedName" : "EORTC QLQ-C30",
+      "rmType" : "OBSERVATION",
+      "nodeId" : "openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0",
+      "min" : 0,
+      "max" : 1,
+      "localizedNames" : {
+        "en" : "EORTC QLQ-C30"
+      },
+      "localizedDescriptions" : {
+        "en" : "A 30-item measure of physical, role, emotional, and social functioning, as well as cognition, symptoms (for example fatigue, pain, and dyspnea), and global quality of life in patients with cancer. A core part of the EORTC  quality  of  life  questionnaire  (QLQ), an integrated  system  for  assessing  the  health-related quality of life (QoL) of cancer patients participating in international clinical trials."
+      },
+      "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]",
+      "children" : [ {
+        "id" : "trouble_doing_strenuous_activities",
+        "name" : "Trouble doing strenuous activities",
+        "localizedName" : "Trouble doing strenuous activities",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0004",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Trouble doing strenuous activities"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDo you have any trouble doing strenuous activities, like carrying a heavy shopping bag or a suitcase?"
+        },
+        "annotations" : {
+          "Question_number" : "1",
+          "Scale" : "PF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0005",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0006",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0007",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0008",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "trouble_taking_a_long_walk",
+        "name" : "Trouble taking a long walk",
+        "localizedName" : "Trouble taking a long walk",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0009",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Trouble taking a long walk"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDo you have any trouble taking a long walk?"
+        },
+        "annotations" : {
+          "Question_number" : "2",
+          "Scale" : "PF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0009]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0038",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0039",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0040",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0041",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "trouble_taking_a_short_walk_outside_of_the_house",
+        "name" : "Trouble taking a short walk outside of the house",
+        "localizedName" : "Trouble taking a short walk outside of the house",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0010",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Trouble taking a short walk outside of the house"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDo you have any trouble taking a short walk outside of the house?"
+        },
+        "annotations" : {
+          "Question_number" : "3",
+          "Scale" : "PF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0010]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0042",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0043",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0044",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0045",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "need_to_stay_in_bed_or_a_chair_during_the_day",
+        "name" : "Need to stay in bed or a chair during the day",
+        "localizedName" : "Need to stay in bed or a chair during the day",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0011",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Need to stay in bed or a chair during the day"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDo you need to stay in bed or a chair during the day?"
+        },
+        "annotations" : {
+          "Question_number" : "4",
+          "Scale" : "PF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0011]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0046",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0047",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0048",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0049",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "need_help_with_eating_dressing_washing_yourself_or_using_the_toilet",
+        "name" : "Need help with eating, dressing, washing yourself or using the toilet",
+        "localizedName" : "Need help with eating, dressing, washing yourself or using the toilet",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0012",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Need help with eating, dressing, washing yourself or using the toilet"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDo you need help with eating, dressing, washing yourself or using the toilet?"
+        },
+        "annotations" : {
+          "Question_number" : "5",
+          "Scale" : "PF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0012]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0050",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0051",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0052",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0053",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_were_limited_in_doing_either_work_or_other_daily_activities",
+        "name" : "During the past week were limited in doing either work or other daily activities",
+        "localizedName" : "During the past week were limited in doing either work or other daily activities",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0013",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week were limited in doing either work or other daily activities"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Were you limited in doing either your work or other daily activities?"
+        },
+        "annotations" : {
+          "Question_number" : "6",
+          "Scale" : "RF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0013]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0054",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0055",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0056",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0057",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_were_limited_in_pursuing_hobbies_or_other_leisure_time_activities",
+        "name" : "During the past week were limited in pursuing hobbies or other leisure time activities",
+        "localizedName" : "During the past week were limited in pursuing hobbies or other leisure time activities",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0014",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week were limited in pursuing hobbies or other leisure time activities"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Were you limited in pursuing your hobbies or other leisure time activities?"
+        },
+        "annotations" : {
+          "Question_number" : "7",
+          "Scale" : "RF2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0014]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0058",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0059",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0060",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0061",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_short_of_breath",
+        "name" : "During the past week had short of breath",
+        "localizedName" : "During the past week had short of breath",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0015",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had short of breath"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Were you short of breath?"
+        },
+        "annotations" : {
+          "Question_number" : "8",
+          "Scale" : "DY"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0015]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0062",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0063",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0064",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0065",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_pain",
+        "name" : "During the past week had pain",
+        "localizedName" : "During the past week had pain",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0016",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had pain"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you had pain?"
+        },
+        "annotations" : {
+          "Question_number" : "9",
+          "Scale" : "PA"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0016]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0066",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0067",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0068",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0069",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_need_to_rest",
+        "name" : "During the past week need to rest",
+        "localizedName" : "During the past week need to rest",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0017",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week need to rest"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did you need to rest?"
+        },
+        "annotations" : {
+          "Question_number" : "10",
+          "Scale" : "FA"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0017]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0070",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0071",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0072",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0073",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_trouble_sleeping",
+        "name" : "During the past week had trouble sleeping",
+        "localizedName" : "During the past week had trouble sleeping",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0018",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had trouble sleeping"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you had trouble sleeping?"
+        },
+        "annotations" : {
+          "Question_number" : "11",
+          "Scale" : "SL"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0018]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0074",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0075",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0076",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0077",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_felt_weak",
+        "name" : "During the past week felt weak",
+        "localizedName" : "During the past week felt weak",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0019",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week felt weak"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you felt weak?"
+        },
+        "annotations" : {
+          "Question_number" : "12",
+          "Scale" : "FA"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0019]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0078",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0079",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0080",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0081",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_lacked_appetite",
+        "name" : "During the past week lacked appetite",
+        "localizedName" : "During the past week lacked appetite",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0020",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week lacked appetite"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you lacked appetite?"
+        },
+        "annotations" : {
+          "Question_number" : "13",
+          "Scale" : "AP"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0020]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0082",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0083",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0084",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0085",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_felt_nauseated",
+        "name" : "During the past week felt nauseated",
+        "localizedName" : "During the past week felt nauseated",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0021",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week felt nauseated"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you felt nauseated?"
+        },
+        "annotations" : {
+          "Question_number" : "14",
+          "Scale" : "NV"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0021]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0086",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0087",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0088",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0089",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_vomited",
+        "name" : "During the past week had vomited",
+        "localizedName" : "During the past week had vomited",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0022",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had vomited"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you vomited?"
+        },
+        "annotations" : {
+          "Question_number" : "15",
+          "Scale" : "NV"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0022]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0090",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0091",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0092",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0093",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_have_been_constipated",
+        "name" : "During the past week have been constipated",
+        "localizedName" : "During the past week have been constipated",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0023",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week have been constipated"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you been constipated?"
+        },
+        "annotations" : {
+          "Question_number" : "16",
+          "Scale" : "CO"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0023]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0094",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0095",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0096",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0097",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_diarrhea",
+        "name" : "During the past week had diarrhea",
+        "localizedName" : "During the past week had diarrhea",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0024",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had diarrhea"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you had diarrhea?"
+        },
+        "annotations" : {
+          "Question_number" : "17",
+          "Scale" : "DI"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0024]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0098",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0099",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0100",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0101",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_were_tired",
+        "name" : "During the past week were tired",
+        "localizedName" : "During the past week were tired",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0025",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week were tired"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Were you tired?"
+        },
+        "annotations" : {
+          "Question_number" : "18",
+          "Scale" : "FA"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0025]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0102",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0103",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0104",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0105",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_pain_interfere_with_daily_activities",
+        "name" : "During the past week pain interfere with daily activities",
+        "localizedName" : "During the past week pain interfere with daily activities",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0026",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week pain interfere with daily activities"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did pain interfere with your daily activities?"
+        },
+        "annotations" : {
+          "Question_number" : "19",
+          "Scale" : "PA"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0026]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0106",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0107",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0108",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0109",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_difficulty_in_concentrating",
+        "name" : "During the past week had difficulty in concentrating",
+        "localizedName" : "During the past week had difficulty in concentrating",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0027",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had difficulty in concentrating"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you had difficulty in concentrating on things, like reading a newspaper or watching television?"
+        },
+        "annotations" : {
+          "Question_number" : "20",
+          "Scale" : "CF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0027]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0110",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0111",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0112",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0113",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_felt_tense",
+        "name" : "During the past week felt tense",
+        "localizedName" : "During the past week felt tense",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0028",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week felt tense"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did you feel tense?"
+        },
+        "annotations" : {
+          "Question_number" : "21",
+          "Scale" : "EF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0028]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0114",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0115",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0116",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0117",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_were_worried",
+        "name" : "During the past week were worried",
+        "localizedName" : "During the past week were worried",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0029",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week were worried"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did you worry?"
+        },
+        "annotations" : {
+          "Question_number" : "22",
+          "Scale" : "EF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0029]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0118",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0119",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0120",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0121",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_felt_irritable",
+        "name" : "During the past week felt irritable",
+        "localizedName" : "During the past week felt irritable",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0030",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week felt irritable"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did you feel irritable?"
+        },
+        "annotations" : {
+          "Question_number" : "23",
+          "Scale" : "EF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0030]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0122",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0123",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0124",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0125",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_felt_depressed",
+        "name" : "During the past week felt depressed",
+        "localizedName" : "During the past week felt depressed",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0031",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week felt depressed"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Did you feel depressed?"
+        },
+        "annotations" : {
+          "Question_number" : "24",
+          "Scale" : "EF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0031]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0126",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0127",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0128",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0129",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_had_difficulty_remembering_things",
+        "name" : "During the past week had difficulty remembering things",
+        "localizedName" : "During the past week had difficulty remembering things",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0032",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week had difficulty remembering things"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Have you had difficulty remembering things?"
+        },
+        "annotations" : {
+          "Question_number" : "25",
+          "Scale" : "CF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0032]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0130",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0131",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0132",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0133",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_physical_condition_or_medical_treatment_interfered_with_family_life",
+        "name" : "During the past week physical condition or medical treatment interfered with family life",
+        "localizedName" : "During the past week physical condition or medical treatment interfered with family life",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0033",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week physical condition or medical treatment interfered with family life"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Has your physical condition or medical treatment interfered with your family life?"
+        },
+        "annotations" : {
+          "Question_number" : "26",
+          "Scale" : "SF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0033]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0134",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0135",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0136",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0137",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_physical_condition_or_medical_treatment_interfered_with_social_activities",
+        "name" : "During the past week physical condition or medical treatment interfered with social activities",
+        "localizedName" : "During the past week physical condition or medical treatment interfered with social activities",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0034",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week physical condition or medical treatment interfered with social activities"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Has your physical condition or medical treatment interfered with your social activities?"
+        },
+        "annotations" : {
+          "Question_number" : "27",
+          "Scale" : "SF"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0034]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0138",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0139",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0140",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0141",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "during_the_past_week_physical_condition_or_medical_treatment_caused_financial_difficulties",
+        "name" : "During the past week physical condition or medical treatment caused financial difficulties",
+        "localizedName" : "During the past week physical condition or medical treatment caused financial difficulties",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0035",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "During the past week physical condition or medical treatment caused financial difficulties"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nDuring the past week: Has your physical condition or medical treatment caused you financial difficulties?"
+        },
+        "annotations" : {
+          "Question_number" : "28",
+          "Scale" : "FI"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0035]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0142",
+            "label" : "Not at all",
+            "localizedLabels" : {
+              "en" : "Not at all"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0143",
+            "label" : "A little",
+            "localizedLabels" : {
+              "en" : "A little"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0144",
+            "label" : "Quite a bit",
+            "localizedLabels" : {
+              "en" : "Quite a bit"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0145",
+            "label" : "Very much",
+            "localizedLabels" : {
+              "en" : "Very much"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          } ]
+        } ]
+      }, {
+        "id" : "rate_overall_health_during_the_past_week",
+        "name" : "Rate overall health during the past week",
+        "localizedName" : "Rate overall health during the past week",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0036",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Rate overall health during the past week"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nHow would you rate your overall health during the past week?"
+        },
+        "annotations" : {
+          "Question_number" : "29",
+          "Scale" : "QL2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0036]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0146",
+            "label" : "Very poor",
+            "localizedLabels" : {
+              "en" : "Very poor"
+            },
+            "localizedDescriptions" : {
+              "en" : "Very poor"
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0147",
+            "label" : "2",
+            "localizedLabels" : {
+              "en" : "2"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0148",
+            "label" : "3",
+            "localizedLabels" : {
+              "en" : "3"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0149",
+            "label" : "4",
+            "localizedLabels" : {
+              "en" : "4"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          }, {
+            "value" : "at0150",
+            "label" : "5",
+            "localizedLabels" : {
+              "en" : "5"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 5
+          }, {
+            "value" : "at0151",
+            "label" : "6",
+            "localizedLabels" : {
+              "en" : "6"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 6
+          }, {
+            "value" : "at0152",
+            "label" : "Excellent",
+            "localizedLabels" : {
+              "en" : "Excellent"
+            },
+            "localizedDescriptions" : {
+              "en" : "Excellent"
+            },
+            "ordinal" : 7
+          } ]
+        } ]
+      }, {
+        "id" : "rate_overall_quality_of_life_during_the_past_week",
+        "name" : "Rate overall quality of life during the past week",
+        "localizedName" : "Rate overall quality of life during the past week",
+        "rmType" : "DV_ORDINAL",
+        "nodeId" : "at0037",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Rate overall quality of life during the past week"
+        },
+        "localizedDescriptions" : {
+          "en" : "Original question:\r\nHow would you rate your overall quality of life during the past week?"
+        },
+        "annotations" : {
+          "Question_number" : "30",
+          "Scale" : "QL2"
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0037]/value",
+        "inputs" : [ {
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0153",
+            "label" : "Very poor",
+            "localizedLabels" : {
+              "en" : "Very poor"
+            },
+            "localizedDescriptions" : {
+              "en" : "Very poor"
+            },
+            "ordinal" : 1
+          }, {
+            "value" : "at0154",
+            "label" : "2",
+            "localizedLabels" : {
+              "en" : "2"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 2
+          }, {
+            "value" : "at0155",
+            "label" : "3",
+            "localizedLabels" : {
+              "en" : "3"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 3
+          }, {
+            "value" : "at0156",
+            "label" : "4",
+            "localizedLabels" : {
+              "en" : "4"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 4
+          }, {
+            "value" : "at0157",
+            "label" : "5",
+            "localizedLabels" : {
+              "en" : "5"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 5
+          }, {
+            "value" : "at0158",
+            "label" : "6",
+            "localizedLabels" : {
+              "en" : "6"
+            },
+            "localizedDescriptions" : {
+              "en" : ""
+            },
+            "ordinal" : 6
+          }, {
+            "value" : "at0159",
+            "label" : "Excellent",
+            "localizedLabels" : {
+              "en" : "Excellent"
+            },
+            "localizedDescriptions" : {
+              "en" : "Excellent"
+            },
+            "ordinal" : 7
+          } ]
+        } ]
+      }, {
+        "id" : "total_score",
+        "name" : "Total score",
+        "localizedName" : "Total score",
+        "rmType" : "DV_COUNT",
+        "nodeId" : "at0160",
+        "min" : 0,
+        "max" : 1,
+        "localizedNames" : {
+          "en" : "Total score"
+        },
+        "localizedDescriptions" : {
+          "en" : ""
+        },
+        "annotations" : {
+          "comment" : "The QLQ-C30 is composed of both multi-item scales and single-item measures.   These include five functional scales,  three  symptom  scales,  a  global  health  status  /  QoL  scale,  and  six  single  items.Each of the  multi-item scales includes a  different  set  of items -  no  item occurs  in  more  than  one scale. All of the scales and single-item measures range in score from 0 to 100.  A high scale score represents a higher response level.Thus a high score for a functional scale represents a high / healthy level of functioning, a high score for the global health status / QoL represents a high QoL, but a high score for a symptom scale / item represents a high level of symptomatology / problems."
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0160]/value",
+        "inputs" : [ {
+          "type" : "INTEGER",
+          "validation" : {
+            "range" : {
+              "minOp" : ">=",
+              "min" : 0,
+              "maxOp" : "<=",
+              "max" : 100
+            }
+          }
+        } ]
+      }, {
+        "id" : "time",
+        "name" : "Time",
+        "rmType" : "DV_DATE_TIME",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/data[at0001]/events[at0002]/time",
+        "inputs" : [ {
+          "type" : "DATETIME"
+        } ],
+        "inContext" : true
+      }, {
+        "id" : "scoring_method",
+        "name" : "Scoring method",
+        "localizedName" : "Scoring method",
+        "rmType" : "DV_CODED_TEXT",
+        "nodeId" : "at0162",
+        "min" : 0,
+        "max" : 1,
+        "dependsOn" : [ "during_the_past_week_felt_depressed", "during_the_past_week_felt_weak", "rate_overall_health_during_the_past_week", "during_the_past_week_physical_condition_or_medical_treatment_caused_financial_difficulties", "during_the_past_week_have_been_constipated", "during_the_past_week_physical_condition_or_medical_treatment_interfered_with_social_activities", "trouble_taking_a_short_walk_outside_of_the_house", "during_the_past_week_had_pain", "during_the_past_week_felt_tense", "during_the_past_week_had_vomited", "during_the_past_week_had_difficulty_in_concentrating", "during_the_past_week_felt_irritable", "during_the_past_week_pain_interfere_with_daily_activities", "trouble_taking_a_long_walk", "during_the_past_week_physical_condition_or_medical_treatment_interfered_with_family_life", "total_score", "during_the_past_week_had_difficulty_remembering_things", "during_the_past_week_need_to_rest", "during_the_past_week_had_trouble_sleeping", "during_the_past_week_had_diarrhea", "need_help_with_eating_dressing_washing_yourself_or_using_the_toilet", "during_the_past_week_were_worried", "rate_overall_quality_of_life_during_the_past_week", "need_to_stay_in_bed_or_a_chair_during_the_day", "during_the_past_week_were_limited_in_pursuing_hobbies_or_other_leisure_time_activities", "during_the_past_week_had_short_of_breath", "trouble_doing_strenuous_activities", "during_the_past_week_were_tired", "during_the_past_week_were_limited_in_doing_either_work_or_other_daily_activities", "during_the_past_week_lacked_appetite", "during_the_past_week_felt_nauseated" ],
+        "localizedNames" : {
+          "en" : "Scoring method"
+        },
+        "localizedDescriptions" : {
+          "en" : "Scoring method options."
+        },
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/protocol[at0161]/items[at0162]/value",
+        "inputs" : [ {
+          "suffix" : "code",
+          "type" : "CODED_TEXT",
+          "list" : [ {
+            "value" : "at0163",
+            "label" : "Raw score",
+            "localizedLabels" : {
+              "en" : "Raw score"
+            },
+            "localizedDescriptions" : {
+              "en" : "Estimate the average of the items that contribute to the scale. RawScore=(I1+I2+...+In)/N"
+            }
+          }, {
+            "value" : "at0164",
+            "label" : "Linear transformation",
+            "localizedLabels" : {
+              "en" : "Linear transformation"
+            },
+            "localizedDescriptions" : {
+              "en" : "Apply the linear transformation to 0-100 to obtain the score S,Functional scales, Symptom scales / items and Global health status / QoL. Range is the difference between the maximum possible value of RS and the minimum possible value.  Check archetype \"references\" information for full explanation."
+            }
+          } ],
+          "defaultValue" : "at0163"
+        } ]
+      }, {
+        "id" : "language",
+        "name" : "Language",
+        "rmType" : "CODE_PHRASE",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/language",
+        "inContext" : true
+      }, {
+        "id" : "encoding",
+        "name" : "Encoding",
+        "rmType" : "CODE_PHRASE",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/encoding",
+        "inContext" : true
+      }, {
+        "id" : "subject",
+        "name" : "Subject",
+        "rmType" : "PARTY_PROXY",
+        "min" : 0,
+        "max" : 1,
+        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.eortc_qlq_c30.v0]/subject",
+        "inContext" : true
+      } ]
+    }, {
       "id" : "i-pss_prostate_score",
       "name" : "I-PSS Prostate Score",
       "localizedName" : "I-PSS Prostate Score",
@@ -1123,483 +3269,6 @@
         "min" : 0,
         "max" : 1,
         "aqlPath" : "/content[openEHR-EHR-OBSERVATION.i_pss_prostate_score.v0]/subject",
-        "inContext" : true
-      } ]
-    }, {
-      "id" : "iief-5-score",
-      "name" : "IIEF-5-Score",
-      "localizedName" : "IIEF-5-Score",
-      "rmType" : "OBSERVATION",
-      "nodeId" : "openEHR-EHR-OBSERVATION.iief_5.v0",
-      "min" : 0,
-      "max" : 1,
-      "localizedNames" : {
-        "en" : "IIEF-5-Score"
-      },
-      "localizedDescriptions" : {
-        "en" : "International index of erectile dysfunction (IIEF-5)."
-      },
-      "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]",
-      "children" : [ {
-        "id" : "confidence",
-        "name" : "Confidence",
-        "localizedName" : "Confidence",
-        "rmType" : "DV_ORDINAL",
-        "nodeId" : "at0004",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "Confidence"
-        },
-        "localizedDescriptions" : {
-          "en" : "Confidence to get and keep erection."
-        },
-        "annotations" : {
-          "comment" : "Prompt: Over the past 6 months how did you rate your confidence that you could get and keep an erection?"
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0004]/value",
-        "inputs" : [ {
-          "type" : "CODED_TEXT",
-          "list" : [ {
-            "value" : "at0005",
-            "label" : "Very low",
-            "localizedLabels" : {
-              "en" : "Very low"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over past 6 months confidence of ability to get and keep erection is very low."
-            },
-            "ordinal" : 1
-          }, {
-            "value" : "at0006",
-            "label" : "Low",
-            "localizedLabels" : {
-              "en" : "Low"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over past 6 months confidence of ability to get and keep erection is low."
-            },
-            "ordinal" : 2
-          }, {
-            "value" : "at0007",
-            "label" : "Moderate",
-            "localizedLabels" : {
-              "en" : "Moderate"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months confidence of ability to get and keep erection is moderate."
-            },
-            "ordinal" : 3
-          }, {
-            "value" : "at0008",
-            "label" : "High",
-            "localizedLabels" : {
-              "en" : "High"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months confidence of ability to get and keep erection is high."
-            },
-            "ordinal" : 4
-          }, {
-            "value" : "at0009",
-            "label" : "Very high",
-            "localizedLabels" : {
-              "en" : "Very high"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months confidence of ability to get and keep erection is very high."
-            },
-            "ordinal" : 5
-          } ]
-        } ]
-      }, {
-        "id" : "hard_enough_for_penetration",
-        "name" : "Hard enough for penetration",
-        "localizedName" : "Hard enough for penetration",
-        "rmType" : "DV_ORDINAL",
-        "nodeId" : "at0010",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "Hard enough for penetration"
-        },
-        "localizedDescriptions" : {
-          "en" : "Frequency of erection being hard enough for penetration."
-        },
-        "annotations" : {
-          "comment" : "Prompt: Over the past 6 months when you had erections with sexual stimulation, how often were your erections hard enough for penetration?\r\nwith sexual stimulation, how often were your erections hard enough for penetration?\r\nwith sexual stimulation, how often were your erections hard enough for penetration?"
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0010]/value",
-        "inputs" : [ {
-          "type" : "CODED_TEXT",
-          "list" : [ {
-            "value" : "at0011",
-            "label" : "No sexual activity",
-            "localizedLabels" : {
-              "en" : "No sexual activity"
-            },
-            "localizedDescriptions" : {
-              "en" : "There was no sexual activity over the past 6 months."
-            },
-            "ordinal" : 0
-          }, {
-            "value" : "at0012",
-            "label" : "Almost never or never",
-            "localizedLabels" : {
-              "en" : "Almost never or never"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erections were almost never or never hard enough for penetration."
-            },
-            "ordinal" : 1
-          }, {
-            "value" : "at0013",
-            "label" : "A few times",
-            "localizedLabels" : {
-              "en" : "A few times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erections were hard enough for penetration a few times."
-            },
-            "ordinal" : 2
-          }, {
-            "value" : "at0014",
-            "label" : "Sometimes",
-            "localizedLabels" : {
-              "en" : "Sometimes"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erections were sometimes hard enough for penetration."
-            },
-            "ordinal" : 3
-          }, {
-            "value" : "at0015",
-            "label" : "Most times",
-            "localizedLabels" : {
-              "en" : "Most times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erections were hard enough for penetration most times."
-            },
-            "ordinal" : 4
-          }, {
-            "value" : "at0016",
-            "label" : "Almost always or always",
-            "localizedLabels" : {
-              "en" : "Almost always or always"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erections were almost always or always hard enough for penetration."
-            },
-            "ordinal" : 5
-          } ]
-        } ]
-      }, {
-        "id" : "maintain_after_penetration",
-        "name" : "Maintain after penetration",
-        "localizedName" : "Maintain after penetration",
-        "rmType" : "DV_ORDINAL",
-        "nodeId" : "at0017",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "Maintain after penetration"
-        },
-        "localizedDescriptions" : {
-          "en" : "Frequency of erection being maintained after penetration."
-        },
-        "annotations" : {
-          "comment" : "Prompt: Over the past 6 months during sexual intercourse, how often were you able to maintain your erection after you had penetrated your partner?"
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0017]/value",
-        "inputs" : [ {
-          "type" : "CODED_TEXT",
-          "list" : [ {
-            "value" : "at0018",
-            "label" : "Did not attempt intercourse",
-            "localizedLabels" : {
-              "en" : "Did not attempt intercourse"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was not attempted."
-            },
-            "ordinal" : 0
-          }, {
-            "value" : "at0019",
-            "label" : "Almost never or never",
-            "localizedLabels" : {
-              "en" : "Almost never or never"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erection was almost never or never maintained after penetration."
-            },
-            "ordinal" : 1
-          }, {
-            "value" : "at0020",
-            "label" : "A few times",
-            "localizedLabels" : {
-              "en" : "A few times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erection was maintained after penetration a few times."
-            },
-            "ordinal" : 2
-          }, {
-            "value" : "at0021",
-            "label" : "Sometimes",
-            "localizedLabels" : {
-              "en" : "Sometimes"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erection was sometimes maintained after penetration."
-            },
-            "ordinal" : 3
-          }, {
-            "value" : "at0022",
-            "label" : "Most times",
-            "localizedLabels" : {
-              "en" : "Most times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erection was maintained after penetration most times."
-            },
-            "ordinal" : 4
-          }, {
-            "value" : "at0023",
-            "label" : "Almost always or always",
-            "localizedLabels" : {
-              "en" : "Almost always or always"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months erection was almost always or always maintained after penetration."
-            },
-            "ordinal" : 5
-          } ]
-        } ]
-      }, {
-        "id" : "maintain_to_completion",
-        "name" : "Maintain to completion",
-        "localizedName" : "Maintain to completion",
-        "rmType" : "DV_ORDINAL",
-        "nodeId" : "at0024",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "Maintain to completion"
-        },
-        "localizedDescriptions" : {
-          "en" : "Frequency of erection being maintained to completion of intercourse."
-        },
-        "annotations" : {
-          "comment" : "Prompt: Over the past 6 months during sexual intercourse, how difficult was it to maintain your erection to completion of intercourse?"
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0024]/value",
-        "inputs" : [ {
-          "type" : "CODED_TEXT",
-          "list" : [ {
-            "value" : "at0025",
-            "label" : "Did not attempt intercourse",
-            "localizedLabels" : {
-              "en" : "Did not attempt intercourse"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was not attempted."
-            },
-            "ordinal" : 0
-          }, {
-            "value" : "at0026",
-            "label" : "Extremely difficult",
-            "localizedLabels" : {
-              "en" : "Extremely difficult"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months it was extremely difficult to maintain erections to completion of intercourse."
-            },
-            "ordinal" : 1
-          }, {
-            "value" : "at0027",
-            "label" : "Very difficult",
-            "localizedLabels" : {
-              "en" : "Very difficult"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months it was very difficult to maintain erections to completion of intercourse."
-            },
-            "ordinal" : 2
-          }, {
-            "value" : "at0028",
-            "label" : "Difficult",
-            "localizedLabels" : {
-              "en" : "Difficult"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months it was difficult to maintain erections to completion of intercourse."
-            },
-            "ordinal" : 3
-          }, {
-            "value" : "at0029",
-            "label" : "Slightly difficult",
-            "localizedLabels" : {
-              "en" : "Slightly difficult"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months it was slightly difficult to maintain erections to completion of intercourse."
-            },
-            "ordinal" : 4
-          }, {
-            "value" : "at0030",
-            "label" : "Not difficult",
-            "localizedLabels" : {
-              "en" : "Not difficult"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months it was not difficult to maintain erections to completion of intercourse."
-            },
-            "ordinal" : 5
-          } ]
-        } ]
-      }, {
-        "id" : "satisfactory",
-        "name" : "Satisfactory",
-        "localizedName" : "Satisfactory",
-        "rmType" : "DV_ORDINAL",
-        "nodeId" : "at0031",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "Satisfactory"
-        },
-        "localizedDescriptions" : {
-          "en" : "Frequency of satisfactory outcome of intercourse."
-        },
-        "annotations" : {
-          "comment" : "Prompt: Over the last 6 months when you attempted sexual intercourse, how often was it satisfactory to you?"
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0031]/value",
-        "inputs" : [ {
-          "type" : "CODED_TEXT",
-          "list" : [ {
-            "value" : "at0032",
-            "label" : "Did not attempt intercourse",
-            "localizedLabels" : {
-              "en" : "Did not attempt intercourse"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was not attempted."
-            },
-            "ordinal" : 0
-          }, {
-            "value" : "at0033",
-            "label" : "Almost never or never",
-            "localizedLabels" : {
-              "en" : "Almost never or never"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was almost never or never satisfactory."
-            },
-            "ordinal" : 1
-          }, {
-            "value" : "at0034",
-            "label" : "A few times",
-            "localizedLabels" : {
-              "en" : "A few times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was satisfactory a few times."
-            },
-            "ordinal" : 2
-          }, {
-            "value" : "at0035",
-            "label" : "Sometimes",
-            "localizedLabels" : {
-              "en" : "Sometimes"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was sometimes satisfactory."
-            },
-            "ordinal" : 3
-          }, {
-            "value" : "at0036",
-            "label" : "Most times",
-            "localizedLabels" : {
-              "en" : "Most times"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was satisfactory most times."
-            },
-            "ordinal" : 4
-          }, {
-            "value" : "at0037",
-            "label" : "Almost always or always",
-            "localizedLabels" : {
-              "en" : "Almost always or always"
-            },
-            "localizedDescriptions" : {
-              "en" : "Over the past 6 months intercourse was almost always or always satisfactory."
-            },
-            "ordinal" : 5
-          } ]
-        } ]
-      }, {
-        "id" : "iief-5_score",
-        "name" : "IIEF-5 Score",
-        "localizedName" : "IIEF-5 Score",
-        "rmType" : "DV_COUNT",
-        "nodeId" : "at0038",
-        "min" : 0,
-        "max" : 1,
-        "localizedNames" : {
-          "en" : "IIEF-5 Score"
-        },
-        "localizedDescriptions" : {
-          "en" : "The IIEF-5 is administered as a screening instrument for the presence & severity of ED in conjunction with the clinical assessment. The score is the sum of the responses to the five items, so that overall score may range from 1 to 25. A score of 20 or higher indicates a normal degree of erectile functioning. Low scores (10 or less) indicate moderate to severe ED."
-        },
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0038]/value",
-        "inputs" : [ {
-          "type" : "INTEGER",
-          "validation" : {
-            "range" : {
-              "minOp" : ">=",
-              "min" : 1,
-              "maxOp" : "<=",
-              "max" : 25
-            }
-          }
-        } ]
-      }, {
-        "id" : "time",
-        "name" : "Time",
-        "rmType" : "DV_DATE_TIME",
-        "min" : 0,
-        "max" : 1,
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/data[at0001]/events[at0002]/time",
-        "inputs" : [ {
-          "type" : "DATETIME"
-        } ],
-        "inContext" : true
-      }, {
-        "id" : "language",
-        "name" : "Language",
-        "rmType" : "CODE_PHRASE",
-        "min" : 0,
-        "max" : 1,
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/language",
-        "inContext" : true
-      }, {
-        "id" : "encoding",
-        "name" : "Encoding",
-        "rmType" : "CODE_PHRASE",
-        "min" : 0,
-        "max" : 1,
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/encoding",
-        "inContext" : true
-      }, {
-        "id" : "subject",
-        "name" : "Subject",
-        "rmType" : "PARTY_PROXY",
-        "min" : 0,
-        "max" : 1,
-        "aqlPath" : "/content[openEHR-EHR-OBSERVATION.iief_5.v0]/subject",
         "inContext" : true
       } ]
     }, {

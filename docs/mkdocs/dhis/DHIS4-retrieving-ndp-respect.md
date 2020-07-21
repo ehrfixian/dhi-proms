@@ -322,7 +322,7 @@ Right now , EhrBase only support the 'canonical formats but we understand they w
 
 ##### 'RAW JSON'
 
-This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supercedes it. It very closely adheres tothe openEHR Reference model specification but is pretty voluminous
+This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supersedes it. It very closely adheres to the openEHR Reference model specification but is pretty voluminous
 
 ```
 format=RAW
@@ -332,7 +332,7 @@ Accept : `application/json'
 
 ##### 'RAW XML'
 
-This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingu-franca for all openEHR CDRs, even thosewhich do not support the REST CDR API, will normally accept and expose data in this XML format. 
+This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingua-franca for all openEHR CDRs, even those which do not support the REST CDR API, will normally accept and expose data in this XML format. 
 
 ```
 format=RAW

@@ -1,6 +1,6 @@
 # Retrieving a PROMS Composition
 
-All data commited to an openEHR CDR is done so via a POST or PUT /composition call - as a JSON or XML 'blob'. 
+All data committed to an openEHR CDR is done so via a POST or PUT /composition call - as a JSON or XML 'blob'. 
 
 This section will cover how to retrieve a previously stored Composition by running a `GET / composition` call.
 
@@ -11,13 +11,9 @@ A number of data serialisation options, can be used on retrieval. In this case w
 ##### Parameters
 
 `compositionId`: 
-
-This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section 
-
-We will find out how to find compositionIds in a subsequent section.
+This is is the composition UID for the composition you wish to retrieve. Don't worry about how we find that out for now. Just use the UID for the composition you just committed in the last section. We will find out how to find compositionIds in a subsequent section.
 
 `format`:
-
 This defines the format of JSON or XML that you are requesting. Use `STRUCTURED` for this example.
 
 ## A. Retrieve an openEHR Composition (`STRUCTURED JSON`)
@@ -30,7 +26,6 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
         --header 'Content-Type: application/json' \
         --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
     ```
-
 === "NodeJS/Axios"
     ```js
 
@@ -119,7 +114,7 @@ Accept : `application/json'
 ```
 ##### 'RAW JSON'
 
-This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supercedes it. It very closely adheres tothe openEHR Refernece model specification but is pretty voluminous
+This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supersedes it. It very closely adheres to the openEHR Reference model specification but is pretty voluminous.
 
 ```
 format=RAW

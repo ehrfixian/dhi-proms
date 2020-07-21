@@ -1,10 +1,10 @@
 # Committing PROMS data
 
-All data commited to an openEHR CDR is done so via a `POST /composition` call - as a JSON or XML 'blob'. 
+All data committed to an openEHR CDR is done so via a `POST /composition` call - as a JSON or XML 'blob'. 
 
 As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference model schema.
 
-If the data is valid, it will be stored in the CDR and is allocated a unique `compositionID`, which is returned by the POST /composition call on a succesful call.
+If the data is valid, it will be stored in the CDR and is allocated a unique `compositionID`, which is returned by the POST /composition call on a successful call.
 
 This section will submit an example Composition to the CDR by running a `POST / composition` call.
 
@@ -15,7 +15,6 @@ A number of data serialisation options can be used. In this case we will use the
 ##### Parameters
 
 `ehrId`: 
-
 This is is the internal CDR identifier for a specific patient. When a patient is registered with the CDR,an EHR object is created with a unique `ehr_id` identifier, and is associated with an external `subjectId` and subjectNamespace e.g an NHS Number, CHI number, or a local hospital number.
 
 We will find out how to work out the correct ehrId for a patient in the next section.
@@ -24,14 +23,10 @@ Generally when you first open a patient record session, you will retrieve their 
 
 For testing purposes, you should use a known `ehrId`. If you have a Postman environment file, an example will be in there, otherwise you can find out how to identify valid ehrIds [here]()
 
-
 `templateId`: 
-
 This is the identifier of the openEHR template, against which you need to validate the composition. Use `DHI - Urology_PROMs-v0` for this example.  
 
-
 `format`: 
-
 This defines the format of JSON or XML that you are sending. Use `STRUCTURED` for this example.
 
 
@@ -440,7 +435,6 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
         });
 
     ```
-
 === "Python/requests"
         ```python
         import requests
@@ -476,7 +470,7 @@ A successful commit will give a `200` response code.
 
 The `compositionId` (sometimes `uid` or `compositionUid`) is the unique identifier allocated to (and held within) every composition stored within the CDR.
 
-You will see that it ends in `...::1`. The `1` is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if succesful the composition version number will clock up to `::2`.
+You will see that it ends in `...::1`. The `1` is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if successful the composition version number will clock up to `::2`.
 
 In essence every commit is versioned and retained for medico-legal reasons.
 
@@ -490,7 +484,7 @@ If you need to retrieve a composition, it is normally ok to simply use
 the root part `2cf04d6c-31e8-4599-a14b-9a0add4de5d9` which will return
 the latest revision in the current repository.
 
-Similarly, when a composition is deleted, this is a *logical delete* and the composition can always be retreived, though is not normally accessible via querying.
+Similarly, when a composition is deleted, this is a *logical delete* and the composition can always be retrieved, though is not normally accessible via querying.
 
 We will go through the process of [updating a composition](DHIS8-updating-proms-data.md), via a `PUT /composition` call later.
 
