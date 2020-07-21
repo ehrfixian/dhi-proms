@@ -1,6 +1,6 @@
 # Retrieving the patient's ehrId 
 
-When a patient is registered with a CDR, by supplying their '`subjectId` (normally a real-word identoifoer like an NHS number, CHI number or hospital MRI), a top-level `EHR` object is created in the datastore along with a unique identifier for that patient.
+When a patient is registered with a CDR, by supplying their '`subjectId` (normally a real-word identifier like an NHS number, CHI number or hospital MRI), a top-level `EHR` object is created in the datastore along with a unique identifier for that patient.
 
 Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their `ehrId`.
 
@@ -12,7 +12,7 @@ The call that you need for this is...
 
 ###### `subjectId`
 
-This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hoptial 'MRI' number, and will have been supplied to the CDR when the patients' `EHR` object was created in the datastore.
+This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hospital 'MRI' number, and will have been supplied to the CDR when the patients' `EHR` object was created in the datastore.
 
 Example value : `9999999000`
 

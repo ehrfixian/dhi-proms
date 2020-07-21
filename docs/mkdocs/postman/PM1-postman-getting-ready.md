@@ -5,7 +5,7 @@ title: Getting ready with Postman
 First you need to install a copy of the API runner application
 **Postman** (Chrome/MacOS/Windows) [Get Postman Application](http://getpostman.com)
 
-This lets you send and receive data from the openEHR or Ehrscape API without the need for a specific programming language.
+This lets you send and receive data from the openEHR REST API or Better Ehrscape API without the need for a specific programming language.
 
 Postman also allows you to import a preset collection of API calls which we can use to supply a copy of the Ehrscape API and associated 'environment' file, which contains settings for a specific C4H Platform domain
 domain.

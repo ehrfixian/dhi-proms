@@ -1,6 +1,6 @@
 # Querying the ReSPECT form.
 
-Access a patient record from an openEHR CDR that simulates the National Digital Platform (NDP-CDR), identify the current ReSPECT form, and query for some limited information for display in the PHR app (Cohesion). It assumed that the original form has been submitted to the NDP-CDR by the [NDP ReSPECT app](https://nds.nes.digital/blog/digital-respect-what-s-in-an-interface/)
+Access a patient record from an openEHR CDR that simulates the National Digital Platform (NDP-CDR), identify the current ReSPECT form, and query for some limited information for display in the PHR app (Cohesion). It is assumed that the original form has been submitted to the NDP-CDR by the [NDP ReSPECT app](https://nds.nes.digital/blog/digital-respect-what-s-in-an-interface/)
 
 ![ReSPECT 3.6.7 (in development)](../images/dhi-respect.png)
 
@@ -22,7 +22,7 @@ a CDR can be best thought of in terms of a exposing a complex object tree with t
 
 AQL can be written by hand but is normally done using a tool like the Better Studio 
 
-Understanding AQL is not gnerally important for third-party devs. Normally the correct AQL will be supplied by the CDR owner, indeed in production it is much more likely that server-side stored queries would be used.
+Understanding AQL is not generally important for third-party developers. Normally the correct AQL will be supplied by the CDR owner, indeed in production, it is much more likely that server-side stored queries would be used.
 
 ### DHI Respect query
 
@@ -55,7 +55,7 @@ OFFSET 0 LIMIT 1
 
 Don't worry about this seemingly odd format -it is essentially a mix of SQL and a path-based syntax, like SPARQL or XQuery.
 
-Running the query is easy- just call the `POST /query` call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' requesnt has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.
+Running the query is easy- just call the `POST /query` call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' request has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.
 
 
 === "Postman"
@@ -131,7 +131,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
             "whatIMostFear": "A painful end and that my after-death wishes are not followed",
             "myPriorityScale": 20,
             "clinicalFocus": "Maintain comfort,
-            "clinicalGuidance": null,
+            "clinicalGuidance": "Standard CPR, suction to keep comfortable",
             "signingClinicanRole": "Lead consultant",
             "signingClinicanName": "Dr Crooks"
         }
@@ -141,13 +141,13 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 
 ### ReSPECT - an example of a `persistent` Composition
 
-You may have noticed that the AQL statemt carries a LIMIT and ORDER BY clause which selcts the most recent ReSPECT composition.
+You may have noticed that the AQL statement carries a LIMIT and ORDER BY clause which selects the most recent ReSPECT composition.
 
 In fact this should not be necessary, as ReSPECT is an example of an openEHR  **`persistent`** Composition, that might be regarded as a 'singleton' in computer science terms.
 
 The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.
 
-In a normal **event** composition (such as the PROMS example), a composiotn is gnerally only updated via a `PUT /composition`, if something needed to be corrected. So gnerally each time a new PROMS score is recorded this will be a `POST /composition`. 
+In a normal **event** composition (such as the PROMS example), a composition is generally only updated via a `PUT /composition`, if something needed to be corrected. So generally each time a new PROMS score is recorded this will be a `POST /composition`. 
 
 In contrast, when a composition needs to be treated as `persistent`, a `POST /composiiton` is only required on the very first commit. After that, the same instance of the Composition should be updated via `PUT /composition`.
 

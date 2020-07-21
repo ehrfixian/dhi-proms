@@ -2,7 +2,7 @@
 title: Navigate Postman
 ---
 
-Something else Click on the ***openEHR Ehrscape Clinical Data Repository*** to reveal
+Something else Click on the **openEHR Ehrscape Clinical Data Repository** to reveal
 the folders, and then click on individual folders to expand and reveal
 the contents
 
