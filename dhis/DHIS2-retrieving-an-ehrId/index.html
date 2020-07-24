@@ -621,13 +621,13 @@
                 
                 
                 <h1 id="retrieving-the-patients-ehrid">Retrieving the patient's ehrId</h1>
-<p>When a patient is registered with a CDR, by supplying their '<code>subjectId</code> (normally a real-word identoifoer like an NHS number, CHI number or hospital MRI), a top-level <code>EHR</code> object is created in the datastore along with a unique identifier for that patient.</p>
+<p>When a patient is registered with a CDR, by supplying their '<code>subjectId</code> (normally a real-word identifier like an NHS number, CHI number or hospital MRI), a top-level <code>EHR</code> object is created in the datastore along with a unique identifier for that patient.</p>
 <p>Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their <code>ehrId</code>.</p>
 <p>The call that you need for this is...  </p>
 <h3><code>GET /ehr - Get ehrStatus from SubjectId</code></h3>
 <h5>Parameters</h5>
 <h6><code>subjectId</code></h6>
-<p>This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hoptial 'MRI' number, and will have been supplied to the CDR when the patients' <code>EHR</code> object was created in the datastore.</p>
+<p>This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hospital 'MRI' number, and will have been supplied to the CDR when the patients' <code>EHR</code> object was created in the datastore.</p>
 <p>Example value : <code>9999999000</code></p>
 <h6><code>subjectNamespace</code></h6>
 <p>This is just a unique string used to identify the numbering scheme used for the 'subjectId'. It will commonly be some sort of URI such as <code>uk.nhs.nhs_number</code> and will have been agreed at national level.</p>
@@ -649,7 +649,7 @@
 
     <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span>
-    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&amp;subjectNamespace=uk.nhs.nhs_number&#39;</span><span class="p">,</span>
+    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39; https://cdr.code4health.org/rest/v1/v1/ehr/?subjectId=9999999000&amp;subjectNamespace=uk.nhs.nhs_number&#39;</span><span class="p">,</span>
     <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
         <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
         <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>

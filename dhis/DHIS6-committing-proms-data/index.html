@@ -621,22 +621,22 @@
                 
                 
                 <h1 id="committing-proms-data">Committing PROMS data</h1>
-<p>All data commited to an openEHR CDR is done so via a <code>POST /composition</code> call - as a JSON or XML 'blob'. </p>
+<p>All data committed to an openEHR CDR is done so via a <code>POST /composition</code> call - as a JSON or XML 'blob'. </p>
 <p>As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference model schema.</p>
-<p>If the data is valid, it will be stored in the CDR and is allocated a unique <code>compositionID</code>, which is returned by the POST /composition call on a succesful call.</p>
+<p>If the data is valid, it will be stored in the CDR and is allocated a unique <code>compositionID</code>, which is returned by the POST /composition call on a successful call.</p>
 <p>This section will submit an example Composition to the CDR by running a <code>POST / composition</code> call.</p>
 <p>A number of data serialisation options can be used. In this case we will use the Better <code>STRUCTURED JSON</code> format, as it is somewhat easier to use than the current openEHR <code>CANONICAL JSON</code> format.</p>
 <h4>Commit Composition JSON STRUCTURED example</h4>
 <h5>Parameters</h5>
-<p><code>ehrId</code>: </p>
-<p>This is is the internal CDR identifier for a specific patient. When a patient is registered with the CDR,an EHR object is created with a unique <code>ehr_id</code> identifier, and is associated with an external <code>subjectId</code> and subjectNamespace e.g an NHS Number, CHI number, or a local hospital number.</p>
+<p><code>ehrId</code>: 
+This is is the internal CDR identifier for a specific patient. When a patient is registered with the CDR,an EHR object is created with a unique <code>ehr_id</code> identifier, and is associated with an external <code>subjectId</code> and subjectNamespace e.g an NHS Number, CHI number, or a local hospital number.</p>
 <p>We will find out how to work out the correct ehrId for a patient in the next section.</p>
 <p>Generally when you first open a patient record session, you will retrieve their <code>ehrId</code> via their <code>subjectID</code> and <code>subjectNamespace</code>. We will explain how to do that in the next section.</p>
 <p>For testing purposes, you should use a known <code>ehrId</code>. If you have a Postman environment file, an example will be in there, otherwise you can find out how to identify valid ehrIds <a href="">here</a></p>
-<p><code>templateId</code>: </p>
-<p>This is the identifier of the openEHR template, against which you need to validate the composition. Use <code>DHI - Urology_PROMs-v0</code> for this example.  </p>
-<p><code>format</code>: </p>
-<p>This defines the format of JSON or XML that you are sending. Use <code>STRUCTURED</code> for this example.</p>
+<p><code>templateId</code>: 
+This is the identifier of the openEHR template, against which you need to validate the composition. Use <code>DHI - Urology_PROMs-v0</code> for this example.  </p>
+<p><code>format</code>: 
+This defines the format of JSON or XML that you are sending. Use <code>STRUCTURED</code> for this example.</p>
 <h5>Commit an openEHR Composition (<code>STRUCTURED JSON</code>)</h5>
 <div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
 <p><img alt="" src="../../images/dhi-commit-proms.png" /></p>
@@ -647,6 +647,7 @@
     --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span> <span class="se">\</span>
     --data-raw <span class="s1">&#39;{</span>
+<span class="s1">   {</span>
 <span class="s1">    &quot;prostate_cancer_proms_report&quot;: {</span>
 <span class="s1">        &quot;language&quot;: [</span>
 <span class="s1">            {</span>
@@ -681,9 +682,81 @@
 <span class="s1">                ]</span>
 <span class="s1">            }</span>
 <span class="s1">        ],</span>
+<span class="s1">              &quot;howru_score&quot;: [ {</span>
+<span class="s1">            &quot;pain_or_discomfort&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;at0041&quot;,</span>
+<span class="s1">                    &quot;|value&quot;: &quot;slight&quot;,</span>
+<span class="s1">                    &quot;|ordinal&quot;: 1</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;feeling_low_or_worried&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;at0042&quot;,</span>
+<span class="s1">                    &quot;|value&quot;: &quot;quite a lot&quot;,</span>
+<span class="s1">                    &quot;|ordinal&quot;: 2</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;limited_in_what_i_can_do&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;at0041&quot;,</span>
+<span class="s1">                    &quot;|value&quot;: &quot;slight&quot;,</span>
+<span class="s1">                    &quot;|ordinal&quot;: 1</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;dependent_on_others&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;at0043&quot;,</span>
+<span class="s1">                    &quot;|value&quot;: &quot;extreme&quot;,</span>
+<span class="s1">                    &quot;|ordinal&quot;: 3</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;summary_score&quot;: [</span>
+<span class="s1">                4</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;time&quot;: [</span>
+<span class="s1">                &quot;2020-07-21T15:41:54.175Z&quot;</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;language&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;en&quot;,</span>
+<span class="s1">                    &quot;|terminology&quot;: &quot;ISO_639-1&quot;</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;encoding&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;UTF-8&quot;,</span>
+<span class="s1">                    &quot;|terminology&quot;: &quot;IANA_character-sets&quot;</span>
+<span class="s1">                }</span>
+<span class="s1">            ]</span>
+<span class="s1">        }</span>
+<span class="s1">    ],</span>
+<span class="s1">    &quot;what_matters_to_me&quot;: [</span>
+<span class="s1">        {</span>
+
+<span class="s1">            &quot;how_i_am_feeling&quot;: [</span>
+<span class="s1">                &quot;Not so great&quot;</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;what_i_am_thinking&quot;: [</span>
+<span class="s1">                &quot;Thinking more positively&quot;</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;language&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;en&quot;,</span>
+<span class="s1">                    &quot;|terminology&quot;: &quot;ISO_639-1&quot;</span>
+<span class="s1">                }</span>
+<span class="s1">            ],</span>
+<span class="s1">            &quot;encoding&quot;: [</span>
+<span class="s1">                {</span>
+<span class="s1">                    &quot;|code&quot;: &quot;UTF-8&quot;,</span>
+<span class="s1">                    &quot;|terminology&quot;: &quot;IANA_character-sets&quot;</span>
+<span class="s1">                }</span>
+<span class="s1">            ]</span>
+<span class="s1">        }</span>
+<span class="s1">    ],</span>
+
 <span class="s1">        &quot;eortc_qlq-c30&quot;: [</span>
-<span class="s1">            {</span>
-<span class="s1">                &quot;any_event&quot;: [</span>
+
 <span class="s1">                    {</span>
 <span class="s1">                        &quot;trouble_doing_strenuous_activities&quot;: [</span>
 <span class="s1">                            {</span>
@@ -900,16 +973,7 @@
 <span class="s1">                        ],</span>
 <span class="s1">                        &quot;time&quot;: [</span>
 <span class="s1">                            &quot;2020-07-15T16:47:06.320Z&quot;</span>
-<span class="s1">                        ]</span>
-<span class="s1">                    }</span>
-<span class="s1">                ],</span>
-<span class="s1">                &quot;scoring_method&quot;: [</span>
-<span class="s1">                    {</span>
-<span class="s1">                        &quot;|code&quot;: &quot;at0164&quot;,</span>
-<span class="s1">                        &quot;|value&quot;: &quot;Linear transformation&quot;,</span>
-<span class="s1">                        &quot;|terminology&quot;: &quot;local&quot;</span>
-<span class="s1">                    }</span>
-<span class="s1">                ],</span>
+<span class="s1">                        ],</span>
 <span class="s1">                &quot;language&quot;: [</span>
 <span class="s1">                    {</span>
 <span class="s1">                        &quot;|code&quot;: &quot;en&quot;,</span>
@@ -1065,7 +1129,8 @@
 </div>
 </div>
 <h4>Response</h4>
-<p>A successful commit will give a <code>200</code> response code.</p>
+<p>A successful commit will give a <code>200</code> response code. </p>
+<p>If the JSON is incorrectly formatted or there is a data validation error, you will get an error message. Interpreting validation error messages can be quite challenging for those new to openEHR, so we will cover this in a separate section later.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
         <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
@@ -1077,7 +1142,7 @@
 
 <h4>The <code>Composition Id</code></h4>
 <p>The <code>compositionId</code> (sometimes <code>uid</code> or <code>compositionUid</code>) is the unique identifier allocated to (and held within) every composition stored within the CDR.</p>
-<p>You will see that it ends in <code>...::1</code>. The <code>1</code> is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if succesful the composition version number will clock up to <code>::2</code>.</p>
+<p>You will see that it ends in <code>...::1</code>. The <code>1</code> is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if successful the composition version number will clock up to <code>::2</code>.</p>
 <p>In essence every commit is versioned and retained for medico-legal reasons.</p>
 <p><strong>Initial version</strong><br />
 <code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9::fivium.ehrscape.com::1</code></p>
@@ -1086,7 +1151,7 @@
 <p>If you need to retrieve a composition, it is normally ok to simply use
 the root part <code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9</code> which will return
 the latest revision in the current repository.</p>
-<p>Similarly, when a composition is deleted, this is a <em>logical delete</em> and the composition can always be retreived, though is not normally accessible via querying.</p>
+<p>Similarly, when a composition is deleted, this is a <em>logical delete</em> and the composition can always be retrieved, though is not normally accessible via querying.</p>
 <p>We will go through the process of <a href="../DHIS8-updating-proms-data/">updating a composition</a>, via a <code>PUT /composition</code> call later.</p>
 <p>For now let's just <a href="../DHIS7-retrieving-proms-data/">retrieve the composition</a> we just committed, via the <code>GET /composition</code> call.</p>
                 

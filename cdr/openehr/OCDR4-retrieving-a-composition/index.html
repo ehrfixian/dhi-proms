@@ -635,9 +635,9 @@
 <div class="tabbed-set" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">cURL</label><div class="tabbed-content"></div>
 </div>
 <p><code>bash
-      curl --location --request GET '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED' \
+      curl --location --request GET '/composition/?format=STRUCTURED' \
 --header 'Content-Type: application/json' \
---header 'Authorization: {{authToken}}'</code></p>
+--header 'Authorization: '</code></p>
 <div class="tabbed-set" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">NodeJS + Axios</label><div class="tabbed-content"></div>
 </div>
 <p>```js</p>
@@ -647,10 +647,10 @@
 
 <p>var config = {
   method: 'get',
-  url: '{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED',
+  url: '/composition/?format=STRUCTURED',
   headers: { 
     'Content-Type': 'application/json', 
-    'Authorization': '{{authToken}}'
+    'Authorization': ''
   }
 };</p>
 <p>axios(config)

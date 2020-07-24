@@ -627,10 +627,10 @@
 <div class="tabbed-set" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">cURL</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>    curl 
     --locations 
-    --request GET <span class="s1">&#39;{{openehrBaseUrl}}/definition/template/adl1.4&#39;</span> <span class="se">\</span>
+    --request GET <span class="s1">&#39;/definition/template/adl1.4&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Accept: application/json&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Prefer: return=minimal&#39;</span> <span class="se">\</span>
-    --header <span class="s1">&#39;Authorization: {{authToken}}&#39;</span>
+    --header <span class="s1">&#39;Authorization: &#39;</span>
 </code></pre></div>
 
 </div>
@@ -639,11 +639,11 @@
 
 <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
   <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span>
-  <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;{{openehrBaseUrl}}/definition/template/adl1.4&#39;</span><span class="p">,</span>
+  <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;/definition/template/adl1.4&#39;</span><span class="p">,</span>
   <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
     <span class="s1">&#39;Accept&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
     <span class="s1">&#39;Prefer&#39;</span><span class="o">:</span> <span class="s1">&#39;return=minimal&#39;</span><span class="p">,</span> 
-    <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;{{authToken}}&#39;</span>
+    <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;&#39;</span>
   <span class="p">}</span>
 <span class="p">};</span>
 
@@ -660,13 +660,13 @@
 <input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">Python/requests</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>  <span class="kn">import</span> <span class="nn">requests</span>
 
-  <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;{{openehrBaseUrl}}/definition/template/adl1.4&quot;</span>
+  <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;/definition/template/adl1.4&quot;</span>
 
   <span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
   <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;Accept&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
     <span class="s1">&#39;Prefer&#39;</span><span class="p">:</span> <span class="s1">&#39;return=minimal&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;{{authToken}}&#39;</span>
+    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span>
   <span class="p">}</span>
 
   <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
@@ -708,11 +708,11 @@
 <div class="tabbed-set" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">cURL</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>curl 
 --location 
---request POST <span class="s1">&#39;{{openehrBaseUrl}}/definition/template/adl1.4&#39;</span> <span class="se">\</span>
+--request POST <span class="s1">&#39;/definition/template/adl1.4&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Accept: application/xml&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Content-Type: application/xml&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Prefer: return=minimal&#39;</span> <span class="se">\</span>
---header <span class="s1">&#39;Authorization: {{authToken}}&#39;</span> <span class="se">\</span>
+--header <span class="s1">&#39;Authorization: &#39;</span> <span class="se">\</span>
 --data-raw <span class="s1">&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;</span>
 <span class="s1">&lt;template xmlns=&quot;http://schemas.openehr.org/v1&quot;&gt;</span>
 <span class="s1">    &lt;language&gt;</span>
@@ -734,12 +734,12 @@
 
 <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
   <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
-  <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;{{openehrBaseUrl}}/definition/template/adl1.4&#39;</span><span class="p">,</span>
+  <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;/definition/template/adl1.4&#39;</span><span class="p">,</span>
   <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
     <span class="s1">&#39;Accept&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
     <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/xml&#39;</span><span class="p">,</span> 
     <span class="s1">&#39;PREFER&#39;</span><span class="o">:</span> <span class="s1">&#39;return=minimal&#39;</span><span class="p">,</span> 
-    <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;{{authToken}}&#39;</span>
+    <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;&#39;</span>
   <span class="p">},</span>
   <span class="nx">data</span> <span class="o">:</span> <span class="nx">data</span>
 <span class="p">};</span>
@@ -757,14 +757,14 @@
 <input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><label for="__tabbed_2_3">Python/requests</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>  <span class="kn">import</span> <span class="nn">requests</span>
 
-<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;{{openehrBaseUrl}}/definition/template/adl1.4&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;/definition/template/adl1.4&quot;</span>
 
 <span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;&lt;?xml version=</span><span class="se">\&quot;</span><span class="s2">1.0</span><span class="se">\&quot;</span><span class="s2"> encoding=</span><span class="se">\&quot;</span><span class="s2">utf-8</span><span class="se">\&quot;</span><span class="s2">?&gt;</span><span class="se">\n</span><span class="s2">&lt;!--Operational template XML automatically generated by Ocean Template Designer Version 2.8.94Beta--&gt;</span><span class="se">\n</span><span class="s2">&lt;template xmlns:xsi=</span><span class="se">\&quot;</span><span class="s2">http://www.w3.org/2001/XMLSchema-instance</span><span class="se">\&quot;</span><span class="s2"> xmlns:xsd=</span><span class="se">\&quot;</span><span class="s2">http://www.w3.org/2001/XMLSchema</span><span class="se">\&quot;</span><span class="s2"> xmlns=</span><span class="se">\&quot;</span><span class="s2">http://schemas.openehr.org/v1</span><span class="se">\&quot;</span><span class="s2">&gt;</span><span class="se">\n</span><span class="s2">  &lt;language&gt;</span><span class="se">\n</span><span class="s2">    &lt;terminology_id&gt;</span><span class="se">\n</span><span class="s2">      &lt;value&gt;ISO_639-1&lt;/value&gt;</span><span class="se">\n</span><span class="s2">    &lt;/terminology_id&gt;</span><span class="se">\n</span><span class="s2">    &lt;code_string&gt;en&lt;/code_string&gt;</span><span class="se">\n</span><span class="s2">  &lt;/language&gt;</span><span class="se">\n</span><span class="s2">  &lt;description&gt;</span><span class="se">\n</span><span class="s2">    &lt;original_author id=</span><span class="se">\&quot;</span><span class="s2">Original Author</span><span class="se">\&quot;</span><span class="s2">&gt;Not Specified&lt;/original_author&gt;</span><span class="se">\n</span><span class="s2">    &lt;lifecycle_state&gt;Initial&lt;/lifecycle_state&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">MetaDataSet:Sample Set </span><span class="se">\&quot;</span><span class="s2">&gt;Template metadata sample set &lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Acknowledgements</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Business Process Level</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Care setting</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Client group</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Clinical Record Element</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Copyright</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Issues</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Owner</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Sign off</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2">    &lt;other_details id=</span><span class="se">\&quot;</span><span class="s2">Speciality</span><span class="se">\&quot;</span><span class="s2">&gt;&lt;/other_details&gt;</span><span class="se">\n</span><span class="s2"> ... Snipped for brevity ... </span><span class="se">\n</span><span class="s2">&lt;/template&gt;&quot;</span>
 <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
   <span class="s1">&#39;Accept&#39;</span><span class="p">:</span> <span class="s1">&#39;application/xml&#39;</span><span class="p">,</span>
   <span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/xml&#39;</span><span class="p">,</span>
   <span class="s1">&#39;PREFER&#39;</span><span class="p">:</span> <span class="s1">&#39;return=minimal&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;{{authToken}}&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>

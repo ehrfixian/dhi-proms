@@ -742,8 +742,7 @@ schema</a>.</p>
 <p>More recently, openEHR implementers have started to develop alternative
 custom JSON formats (usuually with converters to/from the canonical XML
 format).</p>
-<p>The <a href="https://www.ehrscape.com/api-explorer.html">Operon Ehrscape API</a>,
-developed by Marand, provides a simple restful API which hides much of
+<p>The <a href="https://www.ehrscape.com/api-explorer.html">Better Ehrscape API</a>,eveloped by Better, provides a simple restful API which hides much of
 the complexity of the underlying openEHR server accepting simpler,
 flatter forms of composition data, using defaults within the template
 schema to correctly populate the raw openEHR data which is stored
@@ -875,46 +874,38 @@ be supplied but in JSON FLAT and STRUCTURED formats only the local
 </code></pre></div>
 
 <h2><em>ordinal</em></h2>
-<p>For JSON FLAT and STRUCTURED formats only the local 'atcode' needs to be
-supplied although the ordinal and text value cacomplete are also
-accpeted FLAT JSON format</p>
+<p>For JSON FLAT and STRUCTURED formats only the local 'atcode' needs to be supplied although the ordinal and text value are also
+accepted FLAT JSON format</p>
 <div class="codehilite"><pre><span></span><code><span class="err">&quot;community_dental_final_assessment_letter/assessment_scales/dental_rag_score:0/caries_tooth_decay/caries_risk|code&quot;: &quot;at0024&quot;</span>
 </code></pre></div>
 
 
 <p>STRUCTURED format</p>
-<div class="highlight"><pre><span></span><code> &quot;caries_risk&quot;: [
- {
- &quot;|code&quot;: &quot;at0024&quot;,
- }
- ]
+<div class="highlight"><pre><span></span><code> <span class="s2">&quot;caries_risk&quot;</span><span class="err">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;at0024&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="p">]</span>
 </code></pre></div>
 
 <p>or</p>
-<div class="highlight"><pre><span></span><code> &quot;caries_risk&quot;: [
- {
- &quot;|code&quot;: &quot;at0024&quot;,
- &quot;|ordinal&quot;: 2,
- &quot;|value&quot;: &quot;Red&quot;
- }
- ]
+<div class="highlight"><pre><span></span><code> <span class="s2">&quot;caries_risk&quot;</span><span class="err">:</span> <span class="p">[</span>
+ <span class="p">{</span>
+    <span class="nt">&quot;|code&quot;</span><span class="p">:</span> <span class="s2">&quot;at0024&quot;</span><span class="p">,</span>
+    <span class="nt">&quot;|ordinal&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="nt">&quot;|value&quot;</span><span class="p">:</span> <span class="s2">&quot;Red&quot;</span>
+ <span class="p">}</span>
+ <span class="p">]</span>
 </code></pre></div>
 
 <h2><em>date</em></h2>
-<p>Dates need to be persisted in the <a href="http://www.w3.org/TR/NOTE-datetime">ISO8061
-format.</a> and should be displayed in
-CUI format e.g. 12-Nov-1958</p>
+<p>Dates need to be persisted in the <a href="http://www.w3.org/TR/NOTE-datetime">ISO8061format</a> and should be displayed in CUI format e.g. 12-Nov-1958</p>
 <h1 id="tricky-issues">Tricky issues</h1>
 <h2>Converting UI checkboxes to/from codedText</h2>
-<p>In a number of places, the UI may best be represented as a set of
-checkboxes, while the underlying data is modelled as codedText.</p>
+<p>In a number of places, the UI may best be represented as a set of checkboxes, while the underlying data is modelled as codedText.</p>
 <p>e.g. Symptoms</p>
-<p>While it may seem more easier and more logical to use a boolean
-datatype, this is a common pattern in openEHR datasets which are
-designed to be interoperable and extensible. Experience has shown that
-exapnsion of the target valueset and alignment to external terminologies
-is easier if an enumerated list of codedText is used rather than
-boolean.</p>
+<p>While it may seem more easier and more logical to use a boolean datatype, this is a common pattern in openEHR datasets which are
+designed to be interoperable and extensible. Experience has shown that expansion of the target valueset and alignment to external terminologies is easier if an enumerated list of codedText is used rather than boolean.</p>
 <p>In the case of 'Symptom' the rule is …</p>
 <ul>
 <li>
@@ -926,9 +917,7 @@ boolean.</p>
     completely.</p>
 </li>
 </ul>
-<p>Conversely when loading a persisted dataset, the checkbox should only be
-checked if the Symptom name element is present and contains SNOMED-CT
-term 102616008.</p>
+<p>Conversely when loading a persisted dataset, the checkbox should only be checked if the Symptom name element is present and contains SNOMED-CT term 102616008.</p>
 <h2>Multiple occurrence data</h2>
 <p>Some aspects of the form e.g Symptoms are handled as multiple
 occurrences of the same data point in the underlying dataset.</p>

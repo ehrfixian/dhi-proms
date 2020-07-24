@@ -626,20 +626,20 @@
 <p>This has now been implemented by a number of CDR providers, though most continue to make use of their 'proprietary variants' alongside the standard API.</p>
 <p>This documentation and related technical artefacts will cover the standard openEHR REST API, as well as the equivalent calls to the <a href="https://dev.ehrscape.com/api-explorer.html">Better Ehrscape API</a>, which is widely used in the UK, and in particular is supported by the Ripple Ethercis CDR.</p>
 <p>One significant difference is that Better Ehrscape API allows openEHR records to be submitted via some simplified JSON formats which are very helpful to those new to openEHR. Work is underway to bring this kind of 'simplified JSON' into the openEHR standard space and we also anticipate some other vendors to emulate the Better Ehrscape JSON formats until the standardised simplified format is agreed.</p>
-<p>To be clear, these simplified formats are used for convenience only, and within the CDR the data is stored and can be retreived and queried in a completely standard fashion via the openEHR REST API.</p>
+<p>To be clear, these simplified formats are used for convenience only, and within the CDR the data is stored and can be retrieved and queried in a completely standard fashion via the openEHR REST API.</p>
 <h3>Differences between Better Ehrscape and openEHR REST APIs</h3>
 <p>Conceptually these APIS are very similar with almost identical REST resources.</p>
 <p>For example the <code>List templates</code> call in Better Ehrscape is </p>
 <div class="highlight"><pre><span></span><code>curl --location --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/template&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Accept: application/json&#39;</span> <span class="se">\</span>
---header <span class="s1">&#39;Authorization: the_basic_auth_string&#39;</span>
+--header <span class="s1">&#39;Authorization: &#39;</span>
 </code></pre></div>
 
 <p>while in the openEHR REST API it is </p>
 <div class="highlight"><pre><span></span><code>curl --location --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/definition/template/adl1.4&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Accept: application/json&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Prefer: return=minimal&#39;</span> <span class="se">\</span>
---header <span class="s1">&#39;Authorization: Basic the_basic_auth_string&#39;</span>
+--header <span class="s1">&#39;Authorization: &#39;</span>
 </code></pre></div>
 
 <p>The basic message is that if you become familiar with the Better Ehrscape API, jumping to, or intermixing with, the openEHR REST API will not be too difficult.</p>

@@ -627,8 +627,8 @@
 <h2>Authentication</h2>
 <p>All of the openEHR CDR API calls require some sort of authentication in the header. In production this is likely to be something like <code>JSON Web Tokens</code> (JWT) but for demo purposes both ehrBase and betterCDR support <code>Basic Auth</code> based on a Username and Password.</p>
 <h3>Basic Authentication</h3>
-<p>If you have a Postman enviromment file related to your CDR, you should be able to find the Username and Password, and possibly the Basic Auth token, pre-calculated.</p>
-<p>If it is not pre-calculated, it is easy to do so with code like this Typescript.</p>
+<p>If you have a Postman environment file related to your CDR, you should be able to find the Username and Password, and possibly the Basic Auth token, pre-calculated.</p>
+<p>If it is not pre-calculated, it is easy to do so with code like this in javascript.</p>
 <div class="highlight"><pre><span></span><code> <span class="kr">const</span> <span class="nx">authString</span> <span class="o">=</span> <span class="nx">btoa</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">username</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">password</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
  <span class="kr">const</span> <span class="nx">authToken</span> <span class="o">=</span> <span class="sb">`Basic: </span><span class="si">${</span><span class="nx">authString</span><span class="si">}</span><span class="sb">`</span>
 </code></pre></div>
@@ -636,7 +636,7 @@
 <p>You then need to send that token in the Authorization header of your REST call e.g. </p>
 <div class="highlight"><pre><span></span><code>curl --location --request GET <span class="s1">&#39;https://cdr.code4health.org/rest/v1/template&#39;</span> <span class="se">\</span>
 --header <span class="s1">&#39;Accept: application/json&#39;</span> <span class="se">\</span>
---header <span class="s1">&#39;Authorization: {{authToken}}&#39;</span>
+--header <span class="s1">&#39;Authorization: &#39;</span>
 </code></pre></div>
 
 <h2>Connecting to the CDR</h2>

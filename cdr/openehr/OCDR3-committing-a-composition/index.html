@@ -646,9 +646,9 @@
 </div>
 <div class="highlight"><pre><span></span><code>    curl 
     --location 
-    --request POST <span class="s1">&#39;{{ehrscapeBaseUrl}}/composition?ehrId={{ehrId}}&amp;templateId={{templateId}}&amp;format=STRUCTURED&#39;</span> <span class="se">\</span>
+    --request POST <span class="s1">&#39;/composition?ehrId=&amp;templateId=&amp;format=STRUCTURED&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
-    --header <span class="s1">&#39;Authorization: {{auth_token}}&#39;</span> <span class="se">\</span>
+    --header <span class="s1">&#39;Authorization: &#39;</span> <span class="se">\</span>
     --data-raw <span class="s1">&#39;{</span>
 <span class="s1">    &quot;prostate_cancer_proms_report&quot;: {</span>
 <span class="s1">        &quot;language&quot;: [</span>
@@ -1024,27 +1024,27 @@
 <div class="tabbed-set" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">NodeJS + Axios</label><div class="tabbed-content"></div>
 </div>
 <p>```js</p>
-<div class="codehilite"><pre><span></span><code><span class="x">var axios = require(&#39;axios&#39;);</span>
+<div class="codehilite"><pre><span></span><code><span class="n">var</span> <span class="n">axios</span> <span class="o">=</span> <span class="n">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
 
-<span class="x">var data = JSON.stringify({&quot;prostate_cancer_proms_report&quot;: // trimmed for brevity}&quot;);</span>
+<span class="n">var</span> <span class="k">data</span> <span class="o">=</span> <span class="n">JSON</span><span class="p">.</span><span class="n">stringify</span><span class="p">(</span><span class="err">{</span><span class="ss">&quot;prostate_cancer_proms_report&quot;</span><span class="p">:</span> <span class="o">//</span> <span class="n">trimmed</span> <span class="k">for</span> <span class="n">brevity</span><span class="err">}&quot;</span><span class="p">);</span>
 
-<span class="x">var config = {</span>
-<span class="x">  method: &#39;post&#39;,</span>
-<span class="x">  url: &#39;</span><span class="cp">{{</span><span class="nv">ehrscapeBaseUrl</span><span class="cp">}}</span><span class="x">/composition?ehrId=</span><span class="cp">{{</span><span class="nv">ehrId</span><span class="cp">}}</span><span class="x">&amp;templateId=</span><span class="cp">{{</span><span class="nv">templateId</span><span class="cp">}}</span><span class="x">&amp;format=STRUCTURED&#39;,</span>
-<span class="x">  headers: { </span>
-<span class="x">    &#39;Content-Type&#39;: &#39;application/json&#39;, </span>
-<span class="x">    &#39;Authorization&#39;: &#39;</span><span class="cp">{{</span><span class="nv">authToken</span><span class="cp">}}</span><span class="x">&#39;</span>
-<span class="x">  },</span>
-<span class="x">  data : data</span>
-<span class="x">};</span>
+<span class="n">var</span> <span class="n">config</span> <span class="o">=</span> <span class="err">{</span>
+  <span class="k">method</span><span class="p">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
+  <span class="n">url</span><span class="p">:</span> <span class="s1">&#39;/composition?ehrId=&amp;templateId=&amp;format=STRUCTURED&#39;</span><span class="p">,</span>
+  <span class="n">headers</span><span class="p">:</span> <span class="err">{</span> 
+    <span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
+    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span>
+  <span class="err">}</span><span class="p">,</span>
+  <span class="k">data</span> <span class="p">:</span> <span class="k">data</span>
+<span class="err">}</span><span class="p">;</span>
 
-<span class="x">axios(config)</span>
-<span class="x">.then(function (response) {</span>
-<span class="x">  console.log(JSON.stringify(response.data));</span>
-<span class="x">})</span>
-<span class="x">.catch(function (error) {</span>
-<span class="x">  console.log(error);</span>
-<span class="x">});</span>
+<span class="n">axios</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="p">.</span><span class="k">then</span><span class="p">(</span><span class="k">function</span> <span class="p">(</span><span class="n">response</span><span class="p">)</span> <span class="err">{</span>
+  <span class="n">console</span><span class="p">.</span><span class="n">log</span><span class="p">(</span><span class="n">JSON</span><span class="p">.</span><span class="n">stringify</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="k">data</span><span class="p">));</span>
+<span class="err">}</span><span class="p">)</span>
+<span class="p">.</span><span class="n">catch</span><span class="p">(</span><span class="k">function</span> <span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="err">{</span>
+  <span class="n">console</span><span class="p">.</span><span class="n">log</span><span class="p">(</span><span class="n">error</span><span class="p">);</span>
+<span class="err">}</span><span class="p">);</span>
 </code></pre></div>
 
 

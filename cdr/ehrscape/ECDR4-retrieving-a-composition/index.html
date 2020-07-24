@@ -633,9 +633,9 @@
 <p>This defines the format of JSON or XML that you are requesting. Use <code>STRUCTURED</code> for this example.</p>
 <h2>A. Retrieve an openEHR Composition (<code>STRUCTURED JSON</code>)</h2>
 <div class="tabbed-set" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">cURL</label><div class="tabbed-content">
-<div class="highlight"><pre><span></span><code>    curl --location --request GET <span class="s1">&#39;{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED&#39;</span> <span class="se">\</span>
+<div class="highlight"><pre><span></span><code>    curl --location --request GET <span class="s1">&#39;/composition/?format=STRUCTURED&#39;</span> <span class="se">\</span>
   --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
-  --header <span class="s1">&#39;Authorization: {{authToken}}&#39;</span>
+  --header <span class="s1">&#39;Authorization: &#39;</span>
 </code></pre></div>
 
 </div>
@@ -644,10 +644,10 @@
 
   <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;get&#39;</span><span class="p">,</span>
-    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED&#39;</span><span class="p">,</span>
+    <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;/composition/?format=STRUCTURED&#39;</span><span class="p">,</span>
     <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
       <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
-      <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;{{authToken}}&#39;</span>
+      <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;&#39;</span>
     <span class="p">}</span>
   <span class="p">};</span>
 
@@ -664,12 +664,12 @@
 <input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">Python/requests</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>  <span class="kn">import</span> <span class="nn">requests</span>
 
-  <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;{{ehrscapeBaseUrl}}/composition/{{compositionId}}?format=STRUCTURED&quot;</span>
+  <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;/composition/?format=STRUCTURED&quot;</span>
 
   <span class="n">payload</span> <span class="o">=</span> <span class="p">{}</span>
   <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;{{authToken}}&#39;</span>
+    <span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span>
   <span class="p">}</span>
 
   <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>

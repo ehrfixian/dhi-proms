@@ -58,7 +58,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#create-session" class="md-skip">
+        <a href="#create-session-ripple-ethercis-only" class="md-skip">
           Skip to content
         </a>
       
@@ -620,37 +620,38 @@
                   
                 
                 
-                <h1 id="create-session">Create Session</h1>
+                <h1 id="create-session-ripple-ethercis-only">Create Session (Ripple Ethercis only)</h1>
+<p>You can skip this step if you are not using the Ripple Ethercis CDR.</p>
 <p>The first step is to create an openEHR session and retrieve
-the ****sessionId**** token. This allows subsequent API calls to be
+the <strong>sessionId</strong> token. This allows subsequent API calls to be
 made without needing to login on each occasion.</p>
-<p>Navigate to the <strong><em>session</em></strong> folder and highlight <strong><em>Create Session</em></strong>
-on the left, then click on the <strong><em>Send</em></strong> button. The required
+<p>Navigate to the <em>session</em> folder and highlight <strong>Create Session</strong>
+on the left, then click on the <strong>Send</strong> button. The required
 credentials are automatically filled in from the Pre-sets file (see
-<strong><em>Navigating Postman</em></strong> section above)</p>
+<strong>Navigating Postman</strong> section above)</p>
 <p><img alt="Create Session" src="/images/CreateSession.jpg" /></p>
-<p>Click the <strong><em>Scroll to responses</em></strong> button in the bottom right hand
+<p>Click the <strong>Scroll to responses</strong> button in the bottom right hand
 corner to display the response details.</p>
 <p>The screenshot below shows the session Id which has been returned in the
 call.</p>
 <p><img alt="Session ID" src="/images/CreateSessionResult.jpg" /></p>
 <h1 id="get-ehr-identifier">Get EHR Identifier</h1>
 <p>The next step is to get the patient’s internal EHR identifier by sending
-their external identifier (in this case NHS Number). The ehrId is a
+their external identifier (in this case an NHS Number). The ehrId is a
 unique string which, for security reasons, cannot be associated with the
 patient, if for instance their openEHR records were leaked.</p>
-<p>Select <strong><em>Get ehrStatus from subjectId</em></strong> in the <strong><em>ehr</em></strong> folder and
-then click on the <strong><em>Send</em></strong> button. Again, the patient’s NHS number is
+<p>Select <strong>Get ehrStatus from subjectId</strong> in the <strong>ehr</strong> folder and
+then click on the <strong>Send</strong> button. Again, the patient’s NHS number is
 taken from the Pre-sets file and is therefore filled in automatically.</p>
 <p><img alt="Get EHRId" src="/images/GetEhrId.jpg" /></p>
-<p>Click on the <strong><em>Scroll to responses</em></strong> button in the bottom right hand
+<p>Click on the <strong>Scroll to responses</strong> button in the bottom right hand
 corner to display the response details.</p>
 <p>The JSON snippet below shows the ehrId for our dummy patient.</p>
 <p><img alt="Display EHRId" src="/images/GetEhrIdResult.jpg" /></p>
 <p>To store the returned ehrId as a pre-set for the selected environment,
 highlight the string in the response details, right mouse click, set the
 environment (<strong>C4H Ripple OSI in this example</strong>) and then select
-<strong><em>ehrId</em></strong> from the list of attributes.</p>
+<strong>ehrId</strong> from the list of attributes.</p>
 <p><img alt="Store EHRId" src="/images/StoreEhrIDAsPreset.jpg" /></p>
 <h1 id="retrieve-composition-id">Retrieve Composition ID</h1>
 <p>Now that we have the patient’s EHR identifier, we can use it to locate
@@ -664,44 +665,42 @@ composition archetype (case-sensitive). In a real-world example we would
 query on other factors to ensure we had the ‘correct’ list.</p>
 <p>The query we need to run in order to get the composition Id for the most
 recent vital signs composition for the selected patient is as follows:</p>
-<p><img alt="Retrieve compositionId
-explanation" src="/images/RetrieveCompositionIdExplanation.jpg" /></p>
+<p><img alt="Retrieve compositionId explanation" src="/images/RetrieveCompositionIdExplanation.jpg" /></p>
 <p>At this stage you don’t need to worry about the exact syntax and how to
 create an AQL query. These topics are covered elsewhere, and the
 Specifications provide the required details.</p>
-<p>Open the <strong><em>query</em></strong> folder and select <strong><em>Ad-hoc query</em></strong></p>
+<p>Open the <strong>query</strong> folder and select <strong>Ad-hoc query</strong></p>
 <p><img alt="Retrieve CompositionId" src="/images/RetrieveCompositionIdFolderSelect.jpg" /></p>
 <p>This is the query string in a format which can be copied and pasted:</p>
 <div class="highlight"><pre><span></span><code><span class="k">select</span>
  <span class="n">a</span><span class="o">/</span><span class="n">uid</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">compositionId</span><span class="p">,</span>
  <span class="n">a</span><span class="o">/</span><span class="n">context</span><span class="o">/</span><span class="n">start_time</span><span class="o">/</span><span class="n">value</span> <span class="k">as</span> <span class="n">start_time</span>
-<span class="k">from</span> <span class="n">EHR</span> <span class="n">e</span><span class="p">[</span><span class="n">ehr_id</span><span class="o">/</span><span class="n">value</span><span class="o">=</span><span class="s1">&#39;{{ehrId}}&#39;</span><span class="p">]</span>
+<span class="k">from</span> <span class="n">EHR</span> <span class="n">e</span><span class="p">[</span><span class="n">ehr_id</span><span class="o">/</span><span class="n">value</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">]</span>
  <span class="k">contains</span> <span class="n">COMPOSITION</span> <span class="n">a</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">COMPOSITION</span><span class="p">.</span><span class="n">encounter</span><span class="p">.</span><span class="n">v1</span><span class="p">]</span>
 <span class="k">where</span> <span class="n">a</span><span class="o">/</span><span class="n">name</span><span class="o">/</span><span class="n">value</span><span class="o">=</span> <span class="s1">&#39;Nursing Vital Signs Observations&#39;</span>
 <span class="k">order</span> <span class="k">by</span> <span class="n">a</span><span class="o">/</span><span class="n">context</span><span class="o">/</span><span class="n">start_time</span><span class="o">/</span><span class="n">value</span> <span class="k">desc</span>
 <span class="k">offset</span> <span class="mi">0</span> <span class="k">limit</span> <span class="mi">1</span>
 </code></pre></div>
 
-<p>In the Ad-hoc Query window click on <strong><em>Param</em></strong> and paste the query
-string above into the <strong><em>Value</em></strong> field, then click on the <strong><em>Send</em></strong>
-button.</p>
+<p>In the Ad-hoc Query window click on <strong>Param</strong> and paste the query
+string above into the <strong>Value</strong> field, then click on the <strong>Send</strong> button.</p>
 <p><img alt="Get CompositionId" src="/images/RetrieveCompositionIdString.jpg" /></p>
-<p>Click the <strong><em>Scroll to response</em></strong> button in the bottom right hand
-corner to display the response details. The <strong><em>compositionId</em></strong> element
+<p>Click the <strong>Scroll to response</strong> button in the bottom right hand
+corner to display the response details. The <strong>compositionId</strong> element
 in the response is the unqique identifier for the composition and the
-<strong><em>start_time</em></strong> is the time that the document was authored.</p>
+<strong>start_time</strong> is the time that the document was authored.</p>
 <p><img alt="Get CompositionID result" src="/images/RetrieveCompositionIdResult.jpg" /></p>
 <p>We will use the results of this query to retrieve the full composition,
 so the final action is to store the composition Id as a pre-set.</p>
 <p>Highlight the string in the response details, right mouse click, set the
-environment (****C4H Ripple OSI**** in this example) and then select
-<strong><em>compositionId</em></strong> from the list of attributes</p>
+environment (<strong>C4H Ripple OSI</strong> in this example) and then select
+<strong>compositionId</strong> from the list of attributes</p>
 <p><img alt="Store compositionId" src="/images/StoreCompositionIdAsPreset.jpg" /></p>
 <h1 id="retrieve-composition">Retrieve Composition</h1>
 <p>The next step is to retrieve the composition itself, based on the
 compositionId we stored in the previous step.</p>
-<p>Navigate to the <strong><em>composition</em></strong> folder and highlight <strong><em>Read
-Composition JSON FLAT</em></strong>, then click the <strong><em>Send</em></strong> button</p>
+<p>Navigate to the <strong>composition</strong> folder and highlight <strong>Read
+Composition JSON FLAT</strong>, then click the <strong>Send</strong> button</p>
 <p><img alt="Retrieve composition" src="/images/RetrieveComposition.jpg" /></p>
 <p>The result is shown as a FLAT JSON file below</p>
 <p><img alt="Retrieve composition result" src="/images/RetrieveCompositionResult.jpg" /></p>
@@ -714,11 +713,11 @@ below show part of the Pulse data</p>
 <p>The next step is to persist a new composition. The data in the
 composition is validated against a template, and the first action is to
 set the correct template Id for composition to be persisted.</p>
-<p>Navigate to the <strong><em>Template</em></strong> folder and highlight <strong><em>List available
-templates</em></strong>, then click the <strong><em>Send</em></strong> button. Highlight the <strong><em>Vital
-Signs Encounter template</em></strong> in the list of available templates, right
-mouse click, set the environment (****C4H Ripple OSI**** in this
-example) and then select <strong><em>templateId</em></strong> from the list of attributes</p>
+<p>Navigate to the <strong>Template</strong> folder and highlight <strong>List available
+templates</strong>, then click the <strong>Send</strong> button. Highlight the <strong>Vital
+Signs Encounter template</strong> in the list of available templates, right
+mouse click, set the environment (<strong><em>C4H Ripple OSI</em></strong> in this
+example) and then select <strong>templateId</strong> from the list of attributes</p>
 <p><img alt="Set templateId" src="/images/ListTemplates.jpg" /></p>
 <p>Once the template Id is set, we can commit a composition. The following
 string is an example of a vital signs composition:</p>
@@ -749,16 +748,16 @@ string is an example of a vital signs composition:</p>
 <p>As mentioned before, the exact syntax and how to create a composition
 will be covered elsewhere. At this stage you should just use the syntax
 string provided above.</p>
-<p>Navigate to the <strong><em>Composition</em></strong> folder and highlight <strong><em>Commit
-Composition JSON FLAT</em></strong>. Paste the text above into the Body text box on
-the right hand side and click on the <strong><em>Send</em></strong> button.</p>
+<p>Navigate to the <strong>Composition</strong> folder and highlight <strong>Commit
+Composition JSON FLAT</strong>. Paste the text above into the Body text box on
+the right hand side and click on the <strong>Send</strong> button.</p>
 <p><img alt="Commit composition" src="/images/CommitComposition.jpg" /></p>
 <p>The result shows the composition Id for the newly committed composition.</p>
 <p><img alt="Commit composition result" src="/images/CommitCompositionResult.jpg" /></p>
 <h1 id="run-aql-query">Run AQL Query</h1>
 <p>The next step is to run a query on recent vital signs compositions and
 return a set of key data.</p>
-<p>Navigate to the <strong><em>query</em></strong> folder and select <strong><em>Ad-hoc Query</em></strong>.</p>
+<p>Navigate to the <strong>query</strong> folder and select <strong>Ad-hoc Query</strong>.</p>
 <p>This is the query string we are going to use to retrieve the last 5
 vital signs compositions and return the relevant readings. Once again,
 just to clarify: the exact syntax and how to create an AQL query will be
@@ -774,7 +773,7 @@ syntax string shown below:</p>
  <span class="n">b_f</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">events</span><span class="p">[</span><span class="n">at0006</span><span class="p">]</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0005</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">magnitude</span> <span class="k">as</span> <span class="n">Diastolic_magnitude</span><span class="p">,</span>
  <span class="n">b_g</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">events</span><span class="p">[</span><span class="n">at0002</span><span class="p">]</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0006</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">numerator</span> <span class="k">as</span> <span class="n">spO2_numerator</span><span class="p">,</span>
  <span class="n">b_h</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0001</span><span class="p">]</span><span class="o">/</span><span class="n">events</span><span class="p">[</span><span class="n">at0002</span><span class="p">]</span><span class="o">/</span><span class="k">data</span><span class="p">[</span><span class="n">at0003</span><span class="p">]</span><span class="o">/</span><span class="n">items</span><span class="p">[</span><span class="n">at0028</span><span class="p">]</span><span class="o">/</span><span class="n">value</span><span class="o">/</span><span class="n">magnitude</span> <span class="k">as</span> <span class="n">Total_Score_magnitude</span>
-<span class="k">from</span> <span class="n">EHR</span> <span class="n">e</span><span class="p">[</span><span class="n">ehr_id</span><span class="o">/</span><span class="n">value</span><span class="o">=</span><span class="s1">&#39;{{ehrId}}&#39;</span><span class="p">]</span>
+<span class="k">from</span> <span class="n">EHR</span> <span class="n">e</span><span class="p">[</span><span class="n">ehr_id</span><span class="o">/</span><span class="n">value</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">]</span>
  <span class="k">contains</span> <span class="n">COMPOSITION</span> <span class="n">a</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">COMPOSITION</span><span class="p">.</span><span class="n">encounter</span><span class="p">.</span><span class="n">v1</span><span class="p">]</span>
  <span class="k">contains</span> <span class="p">(</span><span class="n">OBSERVATION</span> <span class="n">b_a</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">OBSERVATION</span><span class="p">.</span><span class="n">respiration</span><span class="p">.</span><span class="n">v1</span><span class="p">]</span>
   <span class="k">or</span> <span class="n">OBSERVATION</span> <span class="n">b_b</span><span class="p">[</span><span class="n">openEHR</span><span class="o">-</span><span class="n">EHR</span><span class="o">-</span><span class="n">OBSERVATION</span><span class="p">.</span><span class="n">pulse</span><span class="p">.</span><span class="n">v1</span><span class="p">]</span>
@@ -786,17 +785,17 @@ syntax string shown below:</p>
 <span class="k">order</span> <span class="k">by</span> <span class="n">a</span><span class="o">/</span><span class="n">context</span><span class="o">/</span><span class="n">start_time</span><span class="o">/</span><span class="n">value</span> <span class="k">desc</span>
 </code></pre></div>
 
-<p>In the Ad-hoc query window click on <strong><em>Params</em></strong> and enter the query
-string into the <strong><em>Value</em></strong> field on the right hand side, then click the
-<strong><em>Send</em></strong> button.</p>
+<p>In the Ad-hoc query window click on <strong>Params</strong> and enter the query
+string into the <strong>Value</strong> field on the right hand side, then click the
+<strong>Send</strong> button.</p>
 <p><img alt="Run AQL Query" src="/images/RunAQLQuery.jpg" /></p>
 <p>The result set contains the last 5 vital signs compositions and the data
 points within the compositions.</p>
 <p><img alt="AQL Query Result" src="/images/RunAQLQueryResult.jpg" /></p>
-<h1 id="close-session">Close Session</h1>
+<h1 id="close-sessionripple-ethercis-only">Close Session(Ripple EtherCis only)</h1>
 <p>The final step is to close the openEHR session.</p>
-<p>To do this, navigate to the <strong><em>session</em></strong> folder and select <strong><em>Delete
-Session</em></strong>. Click on the <strong><em>Send</em></strong> button.</p>
+<p>To do this, navigate to the <strong>session</strong> folder and select <strong>Delete
+Session</strong>. Click on the <strong>Send</strong> button.</p>
 <p>The result will show a null sessionId, indicating that there is no open
 session.</p>
 <p><img alt="Close Session" src="/images/CloseSession.jpg" /></p>
