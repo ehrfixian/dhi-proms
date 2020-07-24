@@ -517,8 +517,9 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
     ```
 
 #### Response
-A successful commit will give a `200` response code.
+A successful commit will give a `200` response code. 
 
+If the JSON is incorrectly formatted or there is a data validation error, you will get an error message. Interpreting validation error messages can be quite challenging for those new to openEHR, so we will cover this in a separate section later.
 
 ```json
 {

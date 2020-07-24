@@ -29,7 +29,9 @@ nav:
         - 'dhis/DHIS5-querying-proms-data.md' 
         - 'dhis/DHIS6-committing-proms-data.md' 
         - 'dhis/DHIS7-retrieving-proms-data.md' 
-                  
+plugins:
+    - search
+    - macros                  
 theme:
     name: 'material'
     logo: images/favicon.png
@@ -54,4 +56,8 @@ markdown_extensions:
       custom_checkbox: true
   - pymdownx.tilde 
   - codehilite
-      
+extra:
+    project:
+        name: 'DHI Scotland'
+        authtoken: 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' 
+        

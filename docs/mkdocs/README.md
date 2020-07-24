@@ -1,5 +1,7 @@
 # Overview
 
+{{ macros_info() }}
+
 This set of documentation will introduce you to some of the principles behind openEHR and how to start working with the APIs and data formats that the various openEHR CDRs (Clinical Data Repositories) support.
 
 #### Postman 

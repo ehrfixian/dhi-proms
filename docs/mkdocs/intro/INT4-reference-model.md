@@ -149,8 +149,7 @@ More recently, openEHR implementers have started to develop alternative
 custom JSON formats (usuually with converters to/from the canonical XML
 format).
 
-The [Operon Ehrscape API](https://www.ehrscape.com/api-explorer.html),
-developed by Marand, provides a simple restful API which hides much of
+The [Better Ehrscape API](https://www.ehrscape.com/api-explorer.html),eveloped by Better, provides a simple restful API which hides much of
 the complexity of the underlying openEHR server accepting simpler,
 flatter forms of composition data, using defaults within the template
 schema to correctly populate the raw openEHR data which is stored
@@ -295,55 +294,47 @@ FLAT JSON format
 
 ## *ordinal*
 
-For JSON FLAT and STRUCTURED formats only the local 'atcode' needs to be
-supplied although the ordinal and text value cacomplete are also
-accpeted FLAT JSON format
+For JSON FLAT and STRUCTURED formats only the local 'atcode' needs to be supplied although the ordinal and text value are also
+accepted FLAT JSON format
 
     "community_dental_final_assessment_letter/assessment_scales/dental_rag_score:0/caries_tooth_decay/caries_risk|code": "at0024"
 
 STRUCTURED format
 
-``` 
+```json 
  "caries_risk": [
- {
- "|code": "at0024",
- }
- ]
+    {
+    "|code": "at0024",
+    }
+    ]
 ```
 
 or
 
-``` 
+```json 
  "caries_risk": [
  {
- "|code": "at0024",
- "|ordinal": 2,
- "|value": "Red"
+    "|code": "at0024",
+    "|ordinal": 2,
+    "|value": "Red"
  }
  ]
 ```
 
 ## *date*
 
-Dates need to be persisted in the [ISO8061
-format.](http://www.w3.org/TR/NOTE-datetime) and should be displayed in
-CUI format e.g. 12-Nov-1958
+Dates need to be persisted in the [ISO8061format](http://www.w3.org/TR/NOTE-datetime) and should be displayed in CUI format e.g. 12-Nov-1958
 
 # Tricky issues
 
 ## Converting UI checkboxes to/from codedText
 
-In a number of places, the UI may best be represented as a set of
-checkboxes, while the underlying data is modelled as codedText.
+In a number of places, the UI may best be represented as a set of checkboxes, while the underlying data is modelled as codedText.
 
 e.g. Symptoms
 
-While it may seem more easier and more logical to use a boolean
-datatype, this is a common pattern in openEHR datasets which are
-designed to be interoperable and extensible. Experience has shown that
-exapnsion of the target valueset and alignment to external terminologies
-is easier if an enumerated list of codedText is used rather than
-boolean.
+While it may seem more easier and more logical to use a boolean datatype, this is a common pattern in openEHR datasets which are
+designed to be interoperable and extensible. Experience has shown that expansion of the target valueset and alignment to external terminologies is easier if an enumerated list of codedText is used rather than boolean.
 
 In the case of 'Symptom' the rule is …
 
@@ -353,9 +344,7 @@ In the case of 'Symptom' the rule is …
   - If the checkbox is unticked, omit the Symptom name element
     completely.
 
-Conversely when loading a persisted dataset, the checkbox should only be
-checked if the Symptom name element is present and contains SNOMED-CT
-term 102616008.
+Conversely when loading a persisted dataset, the checkbox should only be checked if the Symptom name element is present and contains SNOMED-CT term 102616008.
 
 ## Multiple occurrence data
 

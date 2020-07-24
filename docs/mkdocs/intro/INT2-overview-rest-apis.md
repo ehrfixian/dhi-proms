@@ -15,7 +15,7 @@ This documentation and related technical artefacts will cover the standard openE
 
 One significant difference is that Better Ehrscape API allows openEHR records to be submitted via some simplified JSON formats which are very helpful to those new to openEHR. Work is underway to bring this kind of 'simplified JSON' into the openEHR standard space and we also anticipate some other vendors to emulate the Better Ehrscape JSON formats until the standardised simplified format is agreed.
 
-To be clear, these simplified formats are used for convenience only, and within the CDR the data is stored and can be retreived and queried in a completely standard fashion via the openEHR REST API.
+To be clear, these simplified formats are used for convenience only, and within the CDR the data is stored and can be retrieved and queried in a completely standard fashion via the openEHR REST API.
 
 ### Differences between Better Ehrscape and openEHR REST APIs
 
