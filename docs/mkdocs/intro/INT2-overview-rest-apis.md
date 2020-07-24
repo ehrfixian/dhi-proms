@@ -26,7 +26,7 @@ For example the `List templates` call in Better Ehrscape is
 ```bash
 curl --location --request GET 'https://cdr.code4health.org/rest/v1/template' \
 --header 'Accept: application/json' \
---header 'Authorization: the_basic_auth_string'
+--header 'Authorization: {{authToken}}'
 ```
 
 while in the openEHR REST API it is 
@@ -35,7 +35,7 @@ while in the openEHR REST API it is
 curl --location --request GET 'https://cdr.code4health.org/rest/v1/definition/template/adl1.4' \
 --header 'Accept: application/json' \
 --header 'Prefer: return=minimal' \
---header 'Authorization: Basic the_basic_auth_string'
+--header 'Authorization: {{authToken}}'
 ```
 
 The basic message is that if you become familiar with the Better Ehrscape API, jumping to, or intermixing with, the openEHR REST API will not be too difficult.

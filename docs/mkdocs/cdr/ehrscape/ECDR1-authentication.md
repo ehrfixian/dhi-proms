@@ -13,9 +13,9 @@ All of the openEHR CDR API calls require some sort of authentication in the head
 
 ### Basic Authentication
 
-If you have a Postman enviromment file related to your CDR, you should be able to find the Username and Password, and possibly the Basic Auth token, pre-calculated.
+If you have a Postman environment file related to your CDR, you should be able to find the Username and Password, and possibly the Basic Auth token, pre-calculated.
 
-If it is not pre-calculated, it is easy to do so with code like this Typescript.
+If it is not pre-calculated, it is easy to do so with code like this in javascript.
 
 ```js
  const authString = btoa(`${username}:${password}`)

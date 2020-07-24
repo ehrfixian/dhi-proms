@@ -23,7 +23,7 @@ This is the identifier of the openEHR template, against which you need to valida
 ## A. Update an openEHR Composition (`STRUCTURED JSON`)
 
 === "Postman"
-    ![](../images/dhi-update-proms-postman.png)
+    ![](../images/dhi-proms-update-postman.png)
 === "cURL" 
     ```bash
        curl --location --request PUT 'https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0' \
@@ -473,7 +473,7 @@ This is the identifier of the openEHR template, against which you need to valida
         url: 'https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0',
         headers: { 
             'Content-Type': 'application/json', 
-            'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==', 
+            'Authorization': 'Authorization: {{authToken}}', 
         }
         };
 
@@ -494,7 +494,7 @@ This is the identifier of the openEHR template, against which you need to valida
         payload = {}
         headers = {
         'Content-Type': 'application/json',
-        'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==',
+        'Authorization: {{authToken}}',
       }
 
       response = requests.request("GET", url, headers=headers, data = payload)

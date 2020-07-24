@@ -24,7 +24,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
     ```bash
        curl --location --request GET 'https://cdr.code4health.org/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED' \
         --header 'Content-Type: application/json' \
-        --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
+        --header 'Authorization: {{authToken}}' \
     ```
 === "NodeJS/Axios"
     ```js
@@ -36,7 +36,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
         url: 'https://cdr.code4health.org/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED',
         headers: { 
             'Content-Type': 'application/json', 
-            'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==', 
+            'Authorization: {{authToken}}', 
         }
         };
 
@@ -57,7 +57,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
         payload = {}
         headers = {
         'Content-Type': 'application/json',
-        'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==',
+        'Authorization: {{authToken}}',
       }
 
       response = requests.request("GET", url, headers=headers, data = payload)

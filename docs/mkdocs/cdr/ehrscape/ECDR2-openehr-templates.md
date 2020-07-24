@@ -49,8 +49,7 @@ This call simply returns a list of the templates currently registered with the C
     payload = {}
     headers = {
       'Content-Type': 'application/json',
-      '{{SessionHeader}}': '{{Ehr-Session}}',
-      'Authorization': 'Basic e3tVc2VybmFtZX19Ont7UGFzc3dvcmR9fQ=='
+      'Authorization': ' {{authToken}}'
     }
 
     response = requests.request("GET", url, headers=headers, data = payload)
@@ -105,7 +104,6 @@ Don't worry for now about the format of the file itself. It follows the Archetyp
         </template>
         '
     ```
-
 === "NodeJS/Axios"
     ```js
       var axios = require('axios');
@@ -129,8 +127,7 @@ Don't worry for now about the format of the file itself. It follows the Archetyp
       .catch(function (error) {
         console.log(error);
       });
-    ```
-
+    ``
 === "Python/requests"
     ```python
     import requests
@@ -151,7 +148,6 @@ Don't worry for now about the format of the file itself. It follows the Archetyp
 
 #### Response
 
-
 Better CDR will give a `201` response code and return the `templateID`.
 
 ```json
@@ -163,7 +159,7 @@ Better CDR will give a `201` response code and return the `templateID`.
 
 ### Overwriting an existing template
 
-The BetterCDR allows templates to be over-written by simply re-sending the `POST` call andreturns a `201` code.
+The BetterCDR allows templates to be over-written by simply re-sending the `POST` call and returns a `201` code.
 
 
 ## More on templates
@@ -176,12 +172,10 @@ For this purpose, you may find it helpful to generate a **'Web template'** - thi
 
 === "cURL"
     ```bash
-    curl --location --request GET '{{ehrscapeBaseUrl}}/template/{{templateId}}' \
-    --header 'Content-Type: application/json' \
-    --header '{{SessionHeader}}: {{Ehr-Session}}' \
-    --header 'Authorization: {{authToken}}
-    ```
-
+      curl --location --request GET '{{ehrscapeBaseUrl}}/template/{{templateId}}' \
+      --header 'Content-Type: application/json' \
+      --header 'Authorization: {{authToken}}
+      ```
 === "NodeJS/Axios"
     ```js
     var axios = require('axios');
@@ -204,7 +198,6 @@ For this purpose, you may find it helpful to generate a **'Web template'** - thi
     });
     
     ```
-
 === "Python/requests"
     ```python
     import requests
@@ -222,9 +215,5 @@ For this purpose, you may find it helpful to generate a **'Web template'** - thi
       print(response.text.encode('utf8'))
     
     ```
-
-
-
-
 
 Now that we have a valid template uploaded, we can [Commit a Composition](ECDR3-committing-a-composition.md) of patient data to the CDR.
