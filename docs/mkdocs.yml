@@ -40,7 +40,7 @@ plugins:
 theme:
   name: material
   logo: images/dhi-logo-medium.png
-  favicon: images/favicon.png
+  favicon: images/dhi-logo-medium.png
   palette:
     primary: blue grey
     accent: teal 

@@ -6,6 +6,7 @@ summary: This section provides an overview of the basic concepts of openEHR.
 # Introduction
 
 [openEHR](https://openehr.org) is a non-profit collaborative which promotes an open standards-based person-centric health and care records ecosystem, sometimes referred to as the 'open Platform' approach.
+![](../images/openehr-web-page.png)
 
 It envisages a world where patient/person health and care information is managed coherently in person-centric information stores, independent of the applications that read, write and query the at information. 
 
@@ -13,7 +14,7 @@ This is quite different from the current norm in healthcare, where thousands of 
 
 The openEHR community believes that traditional interoperability between siloed systems, whilst a necessary part of the story,  will not, by itself, deliver the kind of seamless and coherent integration between apps that otherwise has only been possible by acquiring a single, large-scale vendor system, with all of the disadvantages of technical and commercial lock-in that follow.
 
-[This website](https://inidus.com/what-is-an-open-platform/) also gives a helpful overview of the 'open platform approach' which openEHR is designed to support.
+[This website](https://inidus.com/what-is-an-open-platform/) also gives a helpful overview of the 'open platform approach' which openEHR is designed to support.openehr-modellinfg
 
 ## The openEHR Clinical Data Repository (CDR)
 
@@ -24,7 +25,7 @@ openEHR does not itself create and publish CDR solutions or related applications
 Critically the specification is completely agnostic with respect to the physical database or programming language, used by the CDR. From the perspective of the third-party app developer, they interact almost entirely with the CDR via a relatively small API, standardised data formats and a query language which is based on the logical models, not on the physical database/ schema employed. This allows competing internal CDR designs and technology choices to emerge without disturbing the application's interactions.
 
 openEHR systems can be built on any programming language, OS platform and with any persistence solution - examples of SQL Server, Oracle, PostgreSQL, mongoDB and MumpsDB solutions exist. It is the responsibility of the back-end developer to map their chosen persistence solution to the openEHR logical information model and querying system.
-
+![](../images/openehr-cdr.png)
 
 ## Splitting the logical information model ... 'two-level modelling'
 
@@ -46,15 +47,17 @@ In essence this is not dissimilar to the kind of abstraction provided by Django 
 technology-neutral manner.
 
 
-### 2. Domain Modeling (Archetypes and templates)
+### 2. Domain Modelling (Archetypes and templates)
 
 in openEHR, domain concepts like Allergy, Medication order, Procedure, Device are all defined and governed quite separately from the RM, primarily as shareable components known as Archetypes. 
 
 In practice apps developers will normally work with aggregations of archetypes known as Templates, which represent a specific use-case e.g an application dialog to store a typical nursing 'vital signs' record , including checking the patient's blood pressure, pulse , temperature etc.
 
-In order for a CDR to understand these information models, know how to persist and retrieve the information, the requisite templates and archetypes need simply to be registered with th cdr (normally via the CDR API). 
+![](../images/openehr-templates.jpeg)
 
-A thriving community exists to develop, publish and share internationally valid archetypes (which cover 70% of most projects) but there is no compulsion to use those archetypes. In that sense, openEHR as a modelling ecosystem more closely resembles the way that the open-source, distributed development community operates. At national, regional and implementer level there is much tighter governance, defining exactly which archetypes should be used.
+In order for a CDR to understand these information models, know how to persist and retrieve the information, the requisite templates and archetypes need simply to be registered with the CDR (normally via the CDR API). 
+
+A thriving community based around exists to develop, publish and share internationally valid archetypes (which cover 70% of most projects) but there is no compulsion to use those archetypes. In that sense, openEHR as a modelling ecosystem more closely resembles the way that the open-source, distributed development community operates. At national, regional and implementer level there is much tighter governance, defining exactly which archetypes should be used.
 
 
 ### Confused!!

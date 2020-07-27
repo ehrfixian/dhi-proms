@@ -22,7 +22,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
     ![](../images/dhi-proms-retrieve-postman.png)
 === "cURL" 
     ```bash
-       curl --location --request GET '{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED' \
+       curl --location --request GET '{{cdr.ehrscapeBaseUrl}}/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED' \
         --header 'Content-Type: application/json' \
         --header 'Authorization: {{cdr.authToken}}' \
     ```
@@ -33,7 +33,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 
         var config = {
         method: 'get',
-        url: '{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED',
+        url: '{{cdr.ehrscapeBaseUrl}}/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED',
         headers: { 
             'Content-Type': 'application/json', 
             'Authorization: {{cdr.authToken}}', 
@@ -52,7 +52,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 === "Python/requests"
     ```python
 
-     url = "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED"
+     url = "{{cdr.ehrscapeBaseUrl}}/composition/9269efd5-e37c-48af-a3f1-2a4463df0851::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED"
 
         payload = {}
         headers = {
@@ -71,7 +71,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 ```json
 {
     "meta": {
-        "href": "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"
+        "href": "{{cdr.ehrscapeBaseUrl}}/composition/e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"
     },
     "compositionUid": "e921fde4-3800-44c7-b39a-e2c8769a9c1d::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1",
     "format": "STRUCTURED",

@@ -41,7 +41,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
     ```bash
 
         curl --location \
-        --request POST '{{cdr.ehrscapeBaseUrl}}/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&templateId=DHI%20-%20Urology_PROMs-v0&format=STRUCTURED' \
+        --request POST '{{cdr.ehrscapeBaseUrl}}/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&templateId=DHI%20-%20Urology_PROMs-v0&format=STRUCTURED' \
         --header 'Content-Type: application/json' \
         --header 'Authorization: {{cdr.authToken}}' \
         --data-raw '{
@@ -496,7 +496,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
         ```python
         import requests
 
-        url = "{{cdr.ehrscapeBaseUrl}}/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&templateId=DHI - Urology_PROMs-v0&format=STRUCTURED"
+        url = "{{cdr.ehrscapeBaseUrl}}/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&templateId=DHI - Urology_PROMs-v0&format=STRUCTURED"
    
         payload = "{\n    \"prostate_cancer_proms_report\": {\n              \"composer\": [\n              {\n                  \"|name\": \"John Smith\"\n              }\n          ]\n      }\n TRIMMED for BREVITY }"
         headers = {
@@ -513,7 +513,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
 ```json
 {
     "meta": {
-        "href": "{{cdr.ehrscapeBaseUrl}}/v1/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"
+        "href": "{{cdr.ehrscapeBaseUrl}}/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"
     },
     "action": "CREATE",
     "compositionUid": "59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"

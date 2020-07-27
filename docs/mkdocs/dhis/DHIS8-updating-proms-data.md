@@ -26,7 +26,7 @@ This is the identifier of the openEHR template, against which you need to valida
     ![](../images/dhi-proms-update-postman.png)
 === "cURL" 
     ```bash
-       curl --location --request PUT '{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0' \
+       curl --location --request PUT '{{cdr.ehrscapeBaseUrl}}/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0' \
     --header 'Content-Type: application/json' \
     --header 'Authorization: {{cdr.authToken}}' \
     --data-raw '{
@@ -477,7 +477,7 @@ This is the identifier of the openEHR template, against which you need to valida
 === "Python/requests"
     ```python
 
-     url = "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0"
+     url = "{{cdr.ehrscapeBaseUrl}}/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0"
 
         payload = {}
         headers = {
@@ -496,7 +496,7 @@ This is the identifier of the openEHR template, against which you need to valida
 ```json
 {
     "meta": {
-        "href": "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"
+        "href": "{{cdr.ehrscapeBaseUrl}}/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"
     },
     "action": "UPDATE",
     "compositionUid": "b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"

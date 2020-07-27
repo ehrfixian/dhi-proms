@@ -58,9 +58,9 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 
 === "cURL"
     ```
-    curl --location --request POST 'https://cdr.code4health.org/rest/v1/query' \
+    curl --location --request POST '{{cdr.ehrscapeBaseUrl}}/query' \
         --header 'Content-Type: application/json' \
-        --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
+        --header 'Authorization: {{cdr.authToken}} \
         --data-raw '{
             "aql": "{{queryString}}"
         }'
@@ -93,7 +93,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
     ```python
     import requests
 
-    url = "https://cdr.code4health.org/rest/v1/query"
+    url = "https://{{cdr.ehrscapeBaseUrl}}/query"
 
     payload = "{\n    \"aql\": \"{{queryString}}\"\n}"
     headers = {
@@ -112,7 +112,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 ```json
 {
     "meta": {
-        "href": "https://cdr.code4health.org/rest/v1/query/"
+        "href": "{{cdr.ehrscapeBaseUrl}}/query/"
     },
     "aql": ".... removed for brevity",
     executedAql: "...  removed for brevity"
