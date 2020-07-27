@@ -68,14 +68,14 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 === "NodeJs - Axios"
     ```js
       var axios = require('axios');
-        var data = JSON.stringify({"aql":"{{queryString}}"});
+        var data = JSON.stringify({"aql":"{{cdr.queryString}}"});
 
         var config = {
             method: 'post',
-            url: 'https://cdr.code4health.org/rest/v1/query',
+            url: '{{cdr.ehrscapeBaseUrl}}/query',
             headers: { 
                 'Content-Type': 'application/json', 
-                'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+                'Authorization': '{{cdr.authToken}}'
             },
             data : data
          };
@@ -98,7 +98,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
     payload = "{\n    \"aql\": \"{{queryString}}\"\n}"
     headers = {
     'Content-Type': 'application/json',
-    'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+    'Authorization': '{{cdr.authToken}}'
     }
 
     response = requests.request("POST", url, headers=headers, data = payload)

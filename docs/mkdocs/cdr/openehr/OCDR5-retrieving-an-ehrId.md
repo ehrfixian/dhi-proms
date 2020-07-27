@@ -4,9 +4,7 @@ When a patient is registered with a CDR, by supplying their '`subjectId` (normal
 
 Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their `ehrId`.
 
-The call that you need for this is...  
-
-### `GET /ehr - Get ehrStatus from SubjectId`
+### Better Ehrscape `GET /ehr - Get ehrStatus from SubjectId` example
 
 ##### Parameters
 
@@ -22,7 +20,6 @@ This is just a unique string used to identify the numbering scheme used for the 
 
 Example value : `uk.nhs.nhs_number`
 
-#### DHI example for `GET /ehr - Get ehrStatus from SubjectId`
 
 === "Postman"
     ![](../../images/dhi-ehrid-postman.png)
@@ -187,4 +184,5 @@ Better CDR will give a `200` response code and this structure.
 
 The only datapoint you need to retrieve is `ehrId`. 
 
-You may want to consider caching this for the session, so that it can be used for a number of subsequent calls.
+!!! hint
+    You may want to consider caching this for the session, so that it can be used for a number of subsequent calls.

@@ -55,32 +55,36 @@ OFFSET 0 LIMIT 1
 
 Don't worry about this seemingly odd format -it is essentially a mix of SQL and a path-based syntax, like SPARQL or XQuery.
 
-Running the query is easy- just call the `POST /query` call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' request has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.
+Running the query is easy- just call the `POST /query - Ad-hoc query` call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' request has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.
 
+### Better Ehrscape: `POST / query - Ad-hoc query`
 
 === "Postman"
     ![](../images/dhi-respect-query-postman.png)
 
 === "cURL"
-    ```
-    curl --location --request POST 'https://cdr.code4health.org/rest/v1/query' \
+    ```    
+        curl 
+        --location \ 
+        --request POST '{{cdr.ehrscapeBaseUrl}}/query' \
         --header 'Content-Type: application/json' \
-        --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
+        --header 'Authorization: {{cdr.authToken}}' \
         --data-raw '{
             "aql": "{{queryString}}"
         }'
     ```
+
 === "NodeJs - Axios"
     ```js
       var axios = require('axios');
-        var data = JSON.stringify({"aql":"{{queryString}}"});
+        var data = JSON.stringify({"aql":"{{cdr.queryString}}"});
 
         var config = {
             method: 'post',
-            url: 'https://cdr.code4health.org/rest/v1/query',
+            url: '{{cdr.ehrscapeBaseUrl}}/query',
             headers: { 
                 'Content-Type': 'application/json', 
-                'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+                'Authorization': ' {{cdr.authToken}}'
             },
             data : data
          };
@@ -99,12 +103,12 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
     ```python
     import requests
 
-    url = "https://cdr.code4health.org/rest/v1/query"
+    url = "{{cdr.ehrscapeBaseUrl}}/rest/v1/query"
 
-    payload = "{\n    \"aql\": \"{{queryString}}\"\n}"
+    payload = "{\n    \"aql\": \"{{cdr.queryString}}\"\n}"
     headers = {
     'Content-Type': 'application/json',
-    'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+    'Authorization': '{{cdr.authToken}}'
     }
 
     response = requests.request("POST", url, headers=headers, data = payload)
@@ -118,7 +122,7 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 ```json
 {
     "meta": {
-        "href": "https://cdr.code4health.org/rest/v1/query/"
+        "href": "{{cdr.ehrscapeBaseUrl}}/rest/v1/query/"
     },
     "aql": ".... removed for brevity",
     executedAql: "...  removed for brevity"
@@ -139,17 +143,54 @@ Running the query is easy- just call the `POST /query` call, sending the AQL str
 }
 ```
 
-### ReSPECT - an example of a `persistent` Composition
+### openEHR Resultsets - Scalar values vs. object values
 
-You may have noticed that the AQL statement carries a LIMIT and ORDER BY clause which selects the most recent ReSPECT composition.
+The format of the Resultset is determined by the AQL itself. The ReSPECT example ask for the scalar 'leaf-node' values to be returned, e.g. 
 
-In fact this should not be necessary, as ReSPECT is an example of an openEHR  **`persistent`** Composition, that might be regarded as a 'singleton' in computer science terms.
+```json
+    "cprDecision": "CPR attempts recommended adult or child",
+ ```
 
-The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.
+but these values are actually part of more complex objects and it is possible to ask for whole objects to be returned, including whole compositions.
 
-In a normal **event** composition (such as the PROMS example), a composition is generally only updated via a `PUT /composition`, if something needed to be corrected. So generally each time a new PROMS score is recorded this will be a `POST /composition`. 
+For example the query to [retrieve PROMS data](DHIS5-querying-proms-data.md) returns a full Element object. including detailed datatype information
 
-In contrast, when a composition needs to be treated as `persistent`, a `POST /composiiton` is only required on the very first commit. After that, the same instance of the Composition should be updated via `PUT /composition`.
+```json
+          "ipss1": {
+                "@class": "DV_ORDINAL",
+                "value": 1,
+                "symbol": {
+                    "@class": "DV_CODED_TEXT",
+                    "value": "Less Than 1 Time In 5",
+                    "defining_code": {
+                        "@class": "CODE_PHRASE",
+                        "terminology_id": {
+                            "@class": "TERMINOLOGY_ID",
+                            "value": "local"
+                        },
+                        "code_string": "at0015"
+                    }
+                }
+            },
+```
+
+The objects are returned in `RAW JSON` format, which is a close representation of the underlying Reference model. If you look at the openEHR specifications for a [DV_ORDINAL datatype](https://specifications.openehr.org/releases/RM/latest/data_types.html#_dv_ordinal_class), you will find
+
+![](../images/dhi-openehr-dv_ordinal.png) at the [openEHR UML pages](https://specifications.openehr.org/releases/UML/latest/#Diagrams___18_1_83e026d_1433773263789_448306_5573)
+
+
+!!! note "ReSPECT - an example of a `persistent` Composition"
+
+    You may have noticed that the AQL statement carries a LIMIT and ORDER BY clause which selects the most recent ReSPECT composition.
+
+    In fact this should not be necessary, as ReSPECT is an example of an openEHR  **`persistent`** Composition, that might be regarded as a 'singleton' in computer science terms.
+
+    The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.
+
+    In a normal **event** composition (such as the PROMS example), a composition is generally only updated via a `PUT /composition`, if something needed to be corrected. So generally each time a new PROMS score is recorded this will be a `POST /composition`. 
+
+
+    In contrast, when a composition needs to be treated as `persistent`, a `POST /composition` is only required on the very first commit. After that, the same instance of the Composition should be updated via `PUT /composition`.
 
 
 

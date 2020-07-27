@@ -7,28 +7,28 @@ Most compositions will only need to be updated if an error or omission needs to 
 You will nearly always with to first retrieve the original version of the composition via a `GET /composition` call, update the JSON or XML object and then perform the `PUT`
 
 
-#### Better Ehrscape PUT /composition example
+#### Better Ehrscape `PUT /composition - Update composition`
 
 ##### Parameters
 
 `compositionId`: 
-This is is the composition UID for the previous version of the composition that you are about to overwrite. Don't worry about how we find Just use the UID for the composition you just committed in the last section. 
+This is is the `composition UID` for the **previous version** of the composition i.e the version that you are about to overwrite. Don't worry about how we find this, just use the `uid` for the composition you just committed in the last section.
 
 `format`:
 This defines the format of JSON or XML that you are requesting. Use `STRUCTURED` for this example.
 
 `templateId`: 
-This is the identifier of the openEHR template, against which you need to validate the composition. Use `DHI - Urology_PROMs-v0` for this example.
+This is the identifier of the openEHR template, against which you need to validate the composition, in this case, `DHI - Urology_PROMs-v0`.
 
-## A. Update an openEHR Composition (`STRUCTURED JSON`)
+##### Request
 
 === "Postman"
     ![](../images/dhi-proms-update-postman.png)
 === "cURL" 
     ```bash
-       curl --location --request PUT 'https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0' \
+       curl --location --request PUT '{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0' \
     --header 'Content-Type: application/json' \
-    --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==' \
+    --header 'Authorization: {{cdr.authToken}}' \
     --data-raw '{
             "prostate_cancer_proms_report": {
                 "language": [
@@ -470,7 +470,7 @@ This is the identifier of the openEHR template, against which you need to valida
 
         var config = {
         method: 'put',
-        url: 'https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0',
+        url: '{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0',
         headers: { 
             'Content-Type': 'application/json', 
             'Authorization': 'Authorization: {{authToken}}', 
@@ -489,7 +489,7 @@ This is the identifier of the openEHR template, against which you need to valida
 === "Python/requests"
     ```python
 
-     url = "https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0"
+     url = "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED&templateId=DHI%20-%20Urology_PROMs-v0"
 
         payload = {}
         headers = {
@@ -503,20 +503,19 @@ This is the identifier of the openEHR template, against which you need to valida
 
     ```
 
-#### Response
-
-If the update is successful a `200` code will be returned.
+##### Response
 
 ```json
 {
     "meta": {
-        "href": "https://cdr.code4health.org/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"
+        "href": "{{cdr.ehrscapeBaseUrl}}/rest/v1/composition/b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"
     },
     "action": "UPDATE",
     "compositionUid": "b0d7f6cb-a429-49b2-b5f3-9637b409eebd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::2"
 }
 ```
 
+If the update is successful a `200` code will be returned.
 
 
 

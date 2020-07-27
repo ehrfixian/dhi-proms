@@ -1,6 +1,6 @@
 # Overview
 
-This section covers some exmaples that are very speific to the DHI-Scotland Cancer pathways project.
+This section covers some examples that are very specific to the DHI-Scotland Cancer pathways project.
 
 The demonstrator use-cases are ...
 
@@ -34,7 +34,7 @@ The exact details to be discussed with McMillan  but the principles will not cha
 
 ### 2. Work with NDP-stored Cancer-specific PROMS
 
-Allow patient to enter some cancer-specific PROMS information via their PHR app (Cohesion) and have it stored in the NDP-CDR. Potentially also display all recent PROMS data (however committed) via a query to the NDP-CDR. Allow third parties (e.g. MyClinicalOutcomes to add and query data in the same way, to demostrate app independence).
+Allow patient to enter some cancer-specific PROMS information via their PHR app (Cohesion) and have it stored in the NDP-CDR. Potentially also display all recent PROMS data (however committed) via a query to the NDP-CDR. Allow third parties (e.g. MyClinicalOutcomes to add and query data in the same way, to demonstrate app independence).
 
 
 #### Technical requirements

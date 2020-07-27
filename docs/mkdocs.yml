@@ -28,7 +28,8 @@ nav:
         - 'dhis/DHIS4-retrieving-ndp-respect.md' 
         - 'dhis/DHIS5-querying-proms-data.md' 
         - 'dhis/DHIS6-committing-proms-data.md' 
-        - 'dhis/DHIS7-retrieving-proms-data.md' 
+        - 'dhis/DHIS7-retrieving-proms-data.md'
+        - 'dhis/DHIS8-updating-proms-data.md'  
 plugins:
     - search
     - macros                  
@@ -56,10 +57,11 @@ markdown_extensions:
       custom_checkbox: true
   - pymdownx.tilde 
   - codehilite
-extra:
-    project:
-        name: 'DHI Scotland'
-        authToken: 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
-        ehrscapeBaseUrl: 'https://cdr.code4health.org/rest/v1'
-        openehrBaseUrl: 'https://cdr.code4health.org/openehr/rest/v1'
+extra:    
+    name: 'DHI Scotland'
+    cdr:
+      authToken: 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+      ehrscapeBaseUrl: 'https://cdr.code4health.org/rest/v1'
+      openehrBaseUrl: 'https://cdr.code4health.org/openehr/rest/v1'
+      queryString: 'SELECT ... FROM ... CONTAINS ... WHERE'
         

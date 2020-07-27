@@ -6,22 +6,19 @@ This section will cover how to retrieve a previously stored Composition by runni
 
 A number of data serialisation options, can be used on retrieval. In this case we will ask for the Better `STRUCTURED JSON` format, as this is what we used when committing the composition, but you can commit and retrieve using different formats if you wish.
 
-#### Ehrscape GET /composition example
+#### Better Ehrscape GET /composition example
 
 ##### Parameters
 
 `compositionId`: 
 
-This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section 
+This is is the composition UID for the composition you wish to retrieve. Don't worry about how we find that out for now. Just use the UID for the composition you just committed in the last section. 
 
 We will find out how to find compositionIds in a subsequent section.
-
 
 `format`:
 
 This defines the format of JSON or XML that you are requesting. Use `STRUCTURED` for this example.
-
-
 
 
 ## A. Retrieve an openEHR Composition (`STRUCTURED JSON`)

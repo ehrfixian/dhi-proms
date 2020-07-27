@@ -6,13 +6,13 @@ This section will cover how to retrieve the current ReSPECT Composition by runni
 
 A number of data serialisation options, can be used on retrieval. In this case we will ask for the Better `STRUCTURED JSON` format, as this is what we used when committing the composition, but you can commit and retrieve using different formats if you wish.
 
-#### Ehrscape GET /composition example
+#### Better Ehrscape `GET /composition - Retrieve a composition`
 
 ##### Parameters
 
 `compositionId`: 
 
-This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section 
+This is is the composition UID for the composition you wish to retrieve. Don't worry about how we find that out for now. Just use the UID for the composition you just committed in the last section 
 
 We will find out how to find compositionIds in a subsequent section.
 
@@ -20,14 +20,11 @@ We will find out how to find compositionIds in a subsequent section.
 
 This defines the format of JSON or XML that you are requesting. Use `STRUCTURED` for this example.
 
-## A. Retrieve an openEHR Composition (`STRUCTURED JSON`)
-
 === "cURL" 
-    ```bash
-       
-       curl --location --request GET 'https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED' \
+    ```bash  
+       curl --location --request GET '{{cdr.ehrscapeBaseUrl}}/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED' \
         --header 'Content-Type: application/json' \
-        --header 'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+        --header 'Authorization': '{{cdr.authToken}}'
     ```
 
 === "NodeJS/Axios"
@@ -37,12 +34,12 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 
       var config = {
         method: 'get',
-         url: 'https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED',
+         url: '{{cdr.ehrscapeBaseUrl}}/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED',
          headers: { 
             'Content-Type': 'application/json', 
-            'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
-        }
-};
+            'Authorization': '{{cdr.authToken}}'
+         }
+      };
 
       axios(config)
       .then(function (response) {
@@ -52,30 +49,30 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
         console.log(error);
       });
     ```
+
 === "Python/requests"
     ```python
 
-    import requests
+        import requests
 
-    url = "https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED"
+        url = "{{cdr.ehrscapeBaseUrl}}1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1?format=STRUCTURED"
 
-    payload = {}
-    headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
-    }
+        payload = {}
+        headers = {
+        'Content-Type': 'application/json',
+        'Authorization': '{{cdr.authToken}}'
+        }
 
-    response = requests.request("GET", url, headers=headers, data = payload)
+        response = requests.request("GET", url, headers=headers, data = payload)
 
-    print(response.text.encode('utf8'))
+        print(response.text.encode('utf8'))
     ```
 
 #### Response
 
-If the composition is found a `200` code will be returned along with the composition object , which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.
+If the composition is found, a `200` code will be returned along with the composition object, which you will note now includes the `compositionUid`, but should otherwise be identical to the json which you previously submitted.
 
 ```json
-{
  {
     "meta": {
         "href": "https://cdr.code4health.org/rest/v1/composition/12d53bf8-3abb-43a7-9621-b3d9638d7790::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1"
@@ -314,30 +311,32 @@ If the composition is found a `200` code will be returned along with the composi
 }
 ```
 
-#### Other data formats
+!!! hint 
 
-The Better Ehrscape API offers several other serialisation formats. You can have a look at these by simply changing the `format` parameter on the `GET / composition` call, and the call Header `Accept` to switch between JSON and XML.
+    #### Other data formats
 
-Right now , EhrBase only support the 'canonical formats but we understand they will be releasing support for the Better formats 'imminently'
+    The Better Ehrscape API offers several other serialisation formats. You can have a look at these by simply changing the `format` parameter on the `GET / composition` call, and the call Header `Accept` to switch between JSON and XML.
 
-##### 'RAW JSON'
+    Right now , EhrBase only support the 'canonical formats but we understand they will be releasing support for the Better formats 'imminently'
 
-This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supersedes it. It very closely adheres to the openEHR Reference model specification but is pretty voluminous
+    ##### 'RAW JSON'
 
-```
-format=RAW
-Accept : `application/json'
-```
+    This is very similar to, but not identical to the openEHR Canonical JSON format, which essentially supersedes it. It very closely adheres to the openEHR Reference model specification but is pretty voluminous
+
+    ```
+    format=RAW
+    Accept : `application/json'
+    ```
 
 
-##### 'RAW XML'
+    ##### 'RAW XML'
 
-This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingua-franca for all openEHR CDRs, even those which do not support the REST CDR API, will normally accept and expose data in this XML format. 
+    This is 'canonical' openEHR XML which is also accepted by the openEHR REST  API. It is the lingua-franca for all openEHR CDRs, even those which do not support the REST CDR API, will normally accept and expose data in this XML format. 
 
-```
-format=RAW
-Accept : `application/xml'
-```
+    ```
+    format=RAW
+    Accept : `application/xml'
+    ```
 
 
 

@@ -36,6 +36,18 @@
                 ]
             }
         ],
+        "what_matters_to_me": [
+            {
+             "what_matters_to_me": [
+              "Parents",
+              "Mood",
+              "Isolation",
+              "Eating",
+              "Family",
+              "Safety"
+             ]
+            }
+        ],
         "howru_score": [
             {
                 "pain_or_discomfort": [
