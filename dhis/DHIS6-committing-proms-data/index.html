@@ -584,6 +584,18 @@
   </li>
 
         
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../DHIS8-updating-proms-data/" title="Updating a PROMS Composition" class="md-nav__link">
+      Updating a PROMS Composition
+    </a>
+  </li>
+
+        
       </ul>
     </nav>
   </li>
@@ -622,28 +634,28 @@
                 
                 <h1 id="committing-proms-data">Committing PROMS data</h1>
 <p>All data committed to an openEHR CDR is done so via a <code>POST /composition</code> call - as a JSON or XML 'blob'. </p>
-<p>As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference model schema.</p>
+<p>As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference Model schema.</p>
 <p>If the data is valid, it will be stored in the CDR and is allocated a unique <code>compositionID</code>, which is returned by the POST /composition call on a successful call.</p>
-<p>This section will submit an example Composition to the CDR by running a <code>POST / composition</code> call.</p>
+<p>This section will submit an example Composition to the CDR by running a <code>POST /composition - Commit composition</code> call.</p>
 <p>A number of data serialisation options can be used. In this case we will use the Better <code>STRUCTURED JSON</code> format, as it is somewhat easier to use than the current openEHR <code>CANONICAL JSON</code> format.</p>
-<h4>Commit Composition JSON STRUCTURED example</h4>
+<h4>Better Ehrscape: `POST /composition - Commit Composition STRUCTURED'</h4>
 <h5>Parameters</h5>
-<p><code>ehrId</code>: 
+<p><strong><code>ehrId</code></strong>: <br />
 This is is the internal CDR identifier for a specific patient. When a patient is registered with the CDR,an EHR object is created with a unique <code>ehr_id</code> identifier, and is associated with an external <code>subjectId</code> and subjectNamespace e.g an NHS Number, CHI number, or a local hospital number.</p>
-<p>We will find out how to work out the correct ehrId for a patient in the next section.</p>
+<p>We will find out how to work out the correct <code>ehrId</code> for a patient in a future section.</p>
 <p>Generally when you first open a patient record session, you will retrieve their <code>ehrId</code> via their <code>subjectID</code> and <code>subjectNamespace</code>. We will explain how to do that in the next section.</p>
-<p>For testing purposes, you should use a known <code>ehrId</code>. If you have a Postman environment file, an example will be in there, otherwise you can find out how to identify valid ehrIds <a href="">here</a></p>
-<p><code>templateId</code>: 
-This is the identifier of the openEHR template, against which you need to validate the composition. Use <code>DHI - Urology_PROMs-v0</code> for this example.  </p>
-<p><code>format</code>: 
+<p>For testing purposes, you should use a known <code>ehrId</code>. If you have a Postman environment file, an example will be in there, otherwise you can find out how to identify valid ehrIds <a href="../DHIS2-retrieving-an-ehrId/">here</a></p>
+<p><strong><code>templateId</code></strong>:<br />
+This is the identifier of the openEHR template, against which you need to validate the composition, in this case <code>DHI - Urology_PROMs-v0</code>  </p>
+<p><strong><code>format</code></strong>:<br />
 This defines the format of JSON or XML that you are sending. Use <code>STRUCTURED</code> for this example.</p>
-<h5>Commit an openEHR Composition (<code>STRUCTURED JSON</code>)</h5>
+<h5>Request</h5>
 <div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
 <p><img alt="" src="../../images/dhi-commit-proms.png" /></p>
 </div>
 <input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><label for="__tabbed_1_2">cURL</label><div class="tabbed-content">
-<div class="highlight"><pre><span></span><code>    curl 
-    curl --location --request POST <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI%20-%20Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span> <span class="se">\</span>
+<div class="highlight"><pre><span></span><code>    curl --location <span class="se">\</span>
+    --request POST <span class="s1">&#39;https://cdr.code4health.org/rest/v1/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI%20-%20Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Content-Type: application/json&#39;</span> <span class="se">\</span>
     --header <span class="s1">&#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span> <span class="se">\</span>
     --data-raw <span class="s1">&#39;{</span>
@@ -1090,7 +1102,7 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
 
     <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
      <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
-     <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span><span class="p">,</span>
+     <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&#39;</span><span class="p">,</span>
     <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
         <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
         <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span><span class="p">,</span> 
@@ -1111,7 +1123,7 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
 <div class="codehilite"><pre><span></span><code><span class="sb">``</span><span class="err">`</span><span class="n">python</span>
 <span class="kn">import</span> <span class="nn">requests</span>
 
-<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/v1/composition?ehrId=3e674739-950c-4b8a-976b-5aef21c618c5&amp;templateId=DHI - Urology_PROMs-v0&amp;format=STRUCTURED&quot;</span>
 
 <span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">    </span><span class="se">\&quot;</span><span class="s2">prostate_cancer_proms_report</span><span class="se">\&quot;</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">              </span><span class="se">\&quot;</span><span class="s2">composer</span><span class="se">\&quot;</span><span class="s2">: [</span><span class="se">\n</span><span class="s2">              {</span><span class="se">\n</span><span class="s2">                  </span><span class="se">\&quot;</span><span class="s2">|name</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;</span><span class="s2">John Smith</span><span class="se">\&quot;\n</span><span class="s2">              }</span><span class="se">\n</span><span class="s2">          ]</span><span class="se">\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2"> TRIMMED for BREVITY }&quot;</span>
 <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
@@ -1128,19 +1140,20 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
 <p>```</p>
 </div>
 </div>
-<h4>Response</h4>
-<p>A successful commit will give a <code>200</code> response code. </p>
-<p>If the JSON is incorrectly formatted or there is a data validation error, you will get an error message. Interpreting validation error messages can be quite challenging for those new to openEHR, so we will cover this in a separate section later.</p>
+<h5>Response</h5>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/v1/composition/59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
     <span class="p">},</span>
     <span class="nt">&quot;action&quot;</span><span class="p">:</span> <span class="s2">&quot;CREATE&quot;</span><span class="p">,</span>
     <span class="nt">&quot;compositionUid&quot;</span><span class="p">:</span> <span class="s2">&quot;59e8f5a2-6fb6-47d5-9acd-ae6309d0f1dd::a81f47c6-a757-4e34-b644-3ccc62b4a01c::1&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<h4>The <code>Composition Id</code></h4>
+<p>A successful commit will give a <code>200</code> response code. </p>
+<p>If the JSON is incorrectly formatted or there is a data validation error, you will get an error message. Interpreting validation error messages can be quite challenging for those new to openEHR, so we will cover this in a separate section later.</p>
+<div class="admonition tip">
+<p class="admonition-title">The <code>Composition Id</code> and versioning</p>
 <p>The <code>compositionId</code> (sometimes <code>uid</code> or <code>compositionUid</code>) is the unique identifier allocated to (and held within) every composition stored within the CDR.</p>
 <p>You will see that it ends in <code>...::1</code>. The <code>1</code> is the version of this composition instance. If you need to update the instance (perhaps because of an error), you need to do so via a PUT / composition call and if successful the composition version number will clock up to <code>::2</code>.</p>
 <p>In essence every commit is versioned and retained for medico-legal reasons.</p>
@@ -1152,6 +1165,7 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
 the root part <code>2cf04d6c-31e8-4599-a14b-9a0add4de5d9</code> which will return
 the latest revision in the current repository.</p>
 <p>Similarly, when a composition is deleted, this is a <em>logical delete</em> and the composition can always be retrieved, though is not normally accessible via querying.</p>
+</div>
 <p>We will go through the process of <a href="../DHIS8-updating-proms-data/">updating a composition</a>, via a <code>PUT /composition</code> call later.</p>
 <p>For now let's just <a href="../DHIS7-retrieving-proms-data/">retrieve the composition</a> we just committed, via the <code>GET /composition</code> call.</p>
                 

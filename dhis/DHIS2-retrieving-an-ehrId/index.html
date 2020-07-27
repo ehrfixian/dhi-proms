@@ -584,6 +584,18 @@
   </li>
 
         
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../DHIS8-updating-proms-data/" title="Updating a PROMS Composition" class="md-nav__link">
+      Updating a PROMS Composition
+    </a>
+  </li>
+
+        
       </ul>
     </nav>
   </li>
@@ -622,17 +634,20 @@
                 
                 <h1 id="retrieving-the-patients-ehrid">Retrieving the patient's ehrId</h1>
 <p>When a patient is registered with a CDR, by supplying their '<code>subjectId</code> (normally a real-word identifier like an NHS number, CHI number or hospital MRI), a top-level <code>EHR</code> object is created in the datastore along with a unique identifier for that patient.</p>
-<p>Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their <code>ehrId</code>.</p>
-<p>The call that you need for this is...  </p>
-<h3><code>GET /ehr - Get ehrStatus from SubjectId</code></h3>
+<p>Most of the CDR API calls require an <code>ehrId</code> to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their <code>ehrId</code>.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The only datapoint you really need to retrieve is <code>ehrId</code>.
+ You want to consider caching this for the session, so that it can be used for a number of subsequent calls.</p>
+</div>
+<h3>Better Ehrscape: <code>GET /ehr - Get ehrStatus from SubjectId</code></h3>
 <h5>Parameters</h5>
-<h6><code>subjectId</code></h6>
+<h6><code>subjectId</code>:</h6>
 <p>This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hospital 'MRI' number, and will have been supplied to the CDR when the patients' <code>EHR</code> object was created in the datastore.</p>
 <p>Example value : <code>9999999000</code></p>
-<h6><code>subjectNamespace</code></h6>
-<p>This is just a unique string used to identify the numbering scheme used for the 'subjectId'. It will commonly be some sort of URI such as <code>uk.nhs.nhs_number</code> and will have been agreed at national level.</p>
+<h6><code>subjectNamespace</code>:</h6>
+<p>This is just a unique string used to identify the numbering scheme used for the <code>subjectId</code>. It will commonly be some sort of URI such as <code>uk.nhs.nhs_number</code> and will have been agreed at national level.</p>
 <p>Example value : <code>uk.nhs.nhs_number</code></p>
-<h4>DHI example for <code>GET /ehr - Get ehrStatus from SubjectId</code></h4>
 <div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
 <p><img alt="" src="../../images/dhi-ehrid-postman.png" /></p>
 </div>
@@ -790,8 +805,6 @@
     <span class="nt">&quot;ehrId&quot;</span><span class="p">:</span> <span class="s2">&quot;3e674739-950c-4b8a-976b-5aef21c618c5&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
-
-<p>The only datapoint you need to retrieve is <code>ehrId</code>. You want to consider caching this for the session, so that it can be used for a number of subsequent calls.</p>
                 
               
               

@@ -584,6 +584,18 @@
   </li>
 
         
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../../../dhis/DHIS8-updating-proms-data/" title="Updating a PROMS Composition" class="md-nav__link">
+      Updating a PROMS Composition
+    </a>
+  </li>
+
+        
       </ul>
     </nav>
   </li>
@@ -624,10 +636,10 @@
 <p>All data commited to an openEHR CDR is done so via a POST or PUT /composition call - as a JSON or XML 'blob'. </p>
 <p>This section will cover how to retrieve a previously stored Composition by running a <code>GET / composition</code> call.</p>
 <p>A number of data serialisation options, can be used on retrieval. In this case we will ask for the Better <code>STRUCTURED JSON</code> format, as this is what we used when committing the composition, but you can commit and retrieve using different formats if you wish.</p>
-<h4>Ehrscape GET /composition example</h4>
+<h4>Better Ehrscape GET /composition example</h4>
 <h5>Parameters</h5>
 <p><code>compositionId</code>: </p>
-<p>This is is the composition UID for the composition you wish to retrieve. Donlt woryy about how we find that out for now. Just use the UID for the composition you just commited in the last section </p>
+<p>This is is the composition UID for the composition you wish to retrieve. Don't worry about how we find that out for now. Just use the UID for the composition you just committed in the last section. </p>
 <p>We will find out how to find compositionIds in a subsequent section.</p>
 <p><code>format</code>:</p>
 <p>This defines the format of JSON or XML that you are requesting. Use <code>STRUCTURED</code> for this example.</p>

@@ -584,6 +584,18 @@
   </li>
 
         
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../DHIS8-updating-proms-data/" title="Updating a PROMS Composition" class="md-nav__link">
+      Updating a PROMS Composition
+    </a>
+  </li>
+
+        
       </ul>
     </nav>
   </li>
@@ -664,7 +676,8 @@
 </code></pre></div>
 
 <p>Don't worry about this seemingly odd format -it is essentially a mix of SQL and a path-based syntax, like SPARQL or XQuery.</p>
-<p>Running the query is easy- just call the <code>POST /query</code> call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' request has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.</p>
+<p>Running the query is easy- just call the <code>POST /query - Ad-hoc query</code> call, sending the AQL string in the body of the request but note that you should strip the string of any linefeed and carriage returns etc. The Postman 'Ad-hoc query' request has a utility function under 'Pre-req' that sanitises the string and sets it into an environment variable before inserting it into the request body.</p>
+<h3>Better Ehrscape: <code>POST / query - Ad-hoc query</code></h3>
 <div class="tabbed-set" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><label for="__tabbed_1_1">Postman</label><div class="tabbed-content">
 <p><img alt="" src="../../images/dhi-respect-query-postman.png" /></p>
 </div>
@@ -673,7 +686,7 @@
     --location \ 
     --request POST &#39;https://cdr.code4health.org/rest/v1/query&#39; \
     --header &#39;Content-Type: application/json&#39; \
-    --header &#39;Authorization: &#39; \
+    --header &#39;Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39; \
     --data-raw &#39;{
         &quot;aql&quot;: &quot;&quot;
     }&#39;
@@ -682,14 +695,14 @@
 </div>
 <input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><label for="__tabbed_1_3">NodeJs - Axios</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code>  <span class="kd">var</span> <span class="nx">axios</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;axios&#39;</span><span class="p">);</span>
-    <span class="kd">var</span> <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="s2">&quot;aql&quot;</span><span class="o">:</span><span class="s2">&quot;&quot;</span><span class="p">});</span>
+    <span class="kd">var</span> <span class="nx">data</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="s2">&quot;aql&quot;</span><span class="o">:</span><span class="s2">&quot;SELECT ... FROM ... CONTAINS ... WHERE&quot;</span><span class="p">});</span>
 
     <span class="kd">var</span> <span class="nx">config</span> <span class="o">=</span> <span class="p">{</span>
         <span class="nx">method</span><span class="o">:</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
         <span class="nx">url</span><span class="o">:</span> <span class="s1">&#39;https://cdr.code4health.org/rest/v1/query&#39;</span><span class="p">,</span>
         <span class="nx">headers</span><span class="o">:</span> <span class="p">{</span> 
             <span class="s1">&#39;Content-Type&#39;</span><span class="o">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span> 
-            <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39; &#39;</span>
+            <span class="s1">&#39;Authorization&#39;</span><span class="o">:</span> <span class="s1">&#39; Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
         <span class="p">},</span>
         <span class="nx">data</span> <span class="o">:</span> <span class="nx">data</span>
      <span class="p">};</span>
@@ -707,12 +720,12 @@
 <input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><label for="__tabbed_1_4">Python/requests</label><div class="tabbed-content">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">requests</span>
 
-<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/query&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/rest/v1/query&quot;</span>
 
-<span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">    </span><span class="se">\&quot;</span><span class="s2">aql</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;\&quot;\n</span><span class="s2">}&quot;</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">    </span><span class="se">\&quot;</span><span class="s2">aql</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;</span><span class="s2">SELECT ... FROM ... CONTAINS ... WHERE</span><span class="se">\&quot;\n</span><span class="s2">}&quot;</span>
 <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
 <span class="s1">&#39;Content-Type&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
-<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic  &#39;</span>
+<span class="s1">&#39;Authorization&#39;</span><span class="p">:</span> <span class="s1">&#39;Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==&#39;</span>
 <span class="p">}</span>
 
 <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">payload</span><span class="p">)</span>
@@ -725,7 +738,7 @@
 <h4>Response</h4>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
     <span class="nt">&quot;meta&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/query/&quot;</span>
+        <span class="nt">&quot;href&quot;</span><span class="p">:</span> <span class="s2">&quot;https://cdr.code4health.org/rest/v1/rest/v1/query/&quot;</span>
     <span class="p">},</span>
     <span class="nt">&quot;aql&quot;</span><span class="p">:</span> <span class="s2">&quot;.... removed for brevity&quot;</span><span class="p">,</span>
     <span class="err">executedAql:</span> <span class="nt">&quot;...  removed for brevity&quot;</span>
@@ -746,12 +759,44 @@
 <span class="p">}</span>
 </code></pre></div>
 
-<h3>ReSPECT - an example of a <code>persistent</code> Composition</h3>
+<h3>openEHR Resultsets - Scalar values vs. object values</h3>
+<p>The format of the Resultset is determined by the AQL itself. The ReSPECT example ask for the scalar 'leaf-node' values to be returned, e.g. </p>
+<div class="highlight"><pre><span></span><code>    <span class="s2">&quot;cprDecision&quot;</span><span class="err">:</span> <span class="s2">&quot;CPR attempts recommended adult or child&quot;</span><span class="err">,</span>
+ <span class="err">```</span>
+
+<span class="err">but</span> <span class="err">these</span> <span class="err">values</span> <span class="err">are</span> <span class="err">actually</span> <span class="err">part</span> <span class="err">of</span> <span class="err">more</span> <span class="err">complex</span> <span class="err">objects</span> <span class="err">and</span> <span class="err">it</span> <span class="err">is</span> <span class="err">possible</span> <span class="err">to</span> <span class="err">ask</span> <span class="err">for</span> <span class="err">whole</span> <span class="err">objects</span> <span class="err">to</span> <span class="err">be</span> <span class="err">returned,</span> <span class="err">including</span> <span class="err">whole</span> <span class="err">compositions.</span>
+
+<span class="err">For</span> <span class="err">example</span> <span class="err">the</span> <span class="err">query</span> <span class="err">to</span> <span class="p">[</span><span class="err">retrieve</span> <span class="err">PROMS</span> <span class="err">data</span><span class="p">]</span><span class="err">(DHIS</span><span class="mi">5</span><span class="err">-querying-proms-data.md)</span> <span class="err">returns</span> <span class="err">a</span> <span class="err">full</span> <span class="err">Element</span> <span class="err">object.</span> <span class="err">including</span> <span class="err">detailed</span> <span class="err">datatype</span> <span class="err">information</span>
+
+<span class="err">```json</span>
+          <span class="s2">&quot;ipss1&quot;</span><span class="err">:</span> <span class="p">{</span>
+                <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_ORDINAL&quot;</span><span class="p">,</span>
+                <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="nt">&quot;symbol&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_CODED_TEXT&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Less Than 1 Time In 5&quot;</span><span class="p">,</span>
+                    <span class="nt">&quot;defining_code&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;CODE_PHRASE&quot;</span><span class="p">,</span>
+                        <span class="nt">&quot;terminology_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="nt">&quot;@class&quot;</span><span class="p">:</span> <span class="s2">&quot;TERMINOLOGY_ID&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;local&quot;</span>
+                        <span class="p">},</span>
+                        <span class="nt">&quot;code_string&quot;</span><span class="p">:</span> <span class="s2">&quot;at0015&quot;</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span><span class="err">,</span>
+</code></pre></div>
+
+<p>The objects are returned in <code>RAW JSON</code> format, which is a close representation of the underlying Reference model. If you look at the openEHR specifications for a <a href="https://specifications.openehr.org/releases/RM/latest/data_types.html#_dv_ordinal_class">DV_ORDINAL datatype</a>, you will find</p>
+<p><img alt="" src="../../images/dhi-openehr-dv_ordinal.png" /> at the <a href="https://specifications.openehr.org/releases/UML/latest/#Diagrams___18_1_83e026d_1433773263789_448306_5573">openEHR UML pages</a></p>
+<div class="admonition note">
+<p class="admonition-title">ReSPECT - an example of a <code>persistent</code> Composition</p>
 <p>You may have noticed that the AQL statement carries a LIMIT and ORDER BY clause which selects the most recent ReSPECT composition.</p>
 <p>In fact this should not be necessary, as ReSPECT is an example of an openEHR  <strong><code>persistent</code></strong> Composition, that might be regarded as a 'singleton' in computer science terms.</p>
 <p>The idea, is that for some parts of a patient record, there should only be a single current version, and resuscitation wishes is a good example. There should only ever be a single copy of the ReSPECT composition but overwritten each time a patient's wishes change.</p>
 <p>In a normal <strong>event</strong> composition (such as the PROMS example), a composition is generally only updated via a <code>PUT /composition</code>, if something needed to be corrected. So generally each time a new PROMS score is recorded this will be a <code>POST /composition</code>. </p>
-<p>In contrast, when a composition needs to be treated as <code>persistent</code>, a <code>POST /composiiton</code> is only required on the very first commit. After that, the same instance of the Composition should be updated via <code>PUT /composition</code>.</p>
+<p>In contrast, when a composition needs to be treated as <code>persistent</code>, a <code>POST /composition</code> is only required on the very first commit. After that, the same instance of the Composition should be updated via <code>PUT /composition</code>.</p>
+</div>
                 
               
               
