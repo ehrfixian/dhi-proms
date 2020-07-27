@@ -96,7 +96,7 @@ This defines the format of JSON or XML that you are requesting. Use `STRUCTURED`
 }
 ```
 
-If the composition is found a `200` code will be returned along with the composition object , which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.
+If the composition is found a `200` code will be returned along with the composition object, which you will note now includes the uid, but should otherwise be identical to that which you previously submitted.
 
 !!!tip "Other data formats"
 

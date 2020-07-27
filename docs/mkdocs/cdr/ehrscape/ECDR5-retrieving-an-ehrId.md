@@ -2,27 +2,31 @@
 
 When a patient is registered with a CDR, by supplying their '`subjectId` (normally a real-word identifier like an NHS number, CHI number or hospital MRI), a top-level `EHR` object is created in the datastore along with a unique identifier for that patient.
 
-Most of the CDR API calls require an 'ehrId' to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their `ehrId`.
+Most of the CDR API calls require an `ehrId` to identify the correct patient ,so normally the first activity required if interacting with a patient record is to retrieve their `ehrId`.
 
-The call that you need for this is...  
+!!! hint
 
-### `GET /ehr - Get ehrStatus from SubjectId`
+    The only datapoint you really need to retrieve is `ehrId`.
+     You want to consider caching this for the session, so that it can be used for a number of subsequent calls.
+
+
+### Better Ehrscape: `GET /ehr - Get ehrStatus from SubjectId`
 
 ##### Parameters
 
-###### `subjectId`
+###### `subjectId`:
 
 This is the external identifier by which the patient is known within the CDR. It is normally a real-word identifier like an NHS number, CHI number or Hospital 'MRI' number, and will have been supplied to the CDR when the patients' `EHR` object was created in the datastore.
 
 Example value : `9999999000`
 
-###### `subjectNamespace`
+###### `subjectNamespace`:
 
-This is just a unique string used to identify the numbering scheme used for the 'subjectId'. It will commonly be some sort of URI such as `uk.nhs.nhs_number` and will have been agreed at national level.
+This is just a unique string used to identify the numbering scheme used for the `subjectId`. It will commonly be some sort of URI such as `uk.nhs.nhs_number` and will have been agreed at national level.
 
 Example value : `uk.nhs.nhs_number`
 
-#### DHI example for `GET /ehr - Get ehrStatus from SubjectId`
+
 
 === "Postman"
     ![](../../images/dhi-ehrid-postman.png)
@@ -30,9 +34,9 @@ Example value : `uk.nhs.nhs_number`
 === "cURL"
     ```bash
         curl --location \
-        --request GET 'https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number' \
+        --request GET '{{cdr.ehrscapeBaseUrl}}/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number' \
         --header 'Content-Type: application/json' \
-        --header 'Authorization: Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+        --header 'Authorization: {{cdr.authToken}}'
     ```
 
 === "NodeJs - Axios"
@@ -41,10 +45,10 @@ Example value : `uk.nhs.nhs_number`
 
         var config = {
         method: 'get',
-        url: 'https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number',
+        url: ' {{cdr.ehrscapeBaseUrl}}/v1/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number',
         headers: { 
             'Content-Type': 'application/json', 
-            'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ=='
+            'Authorization': '{{cdr.authToken}}'
         }
         };
 
@@ -61,12 +65,12 @@ Example value : `uk.nhs.nhs_number`
     ```python
     import requests
 
-    url = "https://cdr.code4health.org/rest/v1/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number"
+    url = "{{cdr.ehrscapeBaseUrl}}/ehr/?subjectId=9999999000&subjectNamespace=uk.nhs.nhs_number"
 
     payload = {}
     headers = {
     'Content-Type': 'application/json',
-    'Authorization': 'Basic YTgxZjQ3YzYtYTc1Ny00ZTM0LWI2NDQtM2NjYzYyYjRhMDFjOiQyYSQxMCQ2MTlraQ==',
+    'Authorization': '{{cdr.authToken}}',
     }
 
     response = requests.request("GET", url, headers=headers, data = payload)
@@ -185,4 +189,5 @@ Better CDR will give a `200` response code and this structure.
 }
 ```
 
-The only datapoint you need to retrieve is `ehrId`. You want to consider caching this for the session, so that it can be used for a number of subsequent calls.
+
+

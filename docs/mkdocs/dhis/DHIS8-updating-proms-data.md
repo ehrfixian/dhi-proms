@@ -64,6 +64,18 @@ This is the identifier of the openEHR template, against which you need to valida
                         ]
                     }
                 ],
+                "what_matters_to_me": [
+                    {
+                        "what_matters_to_me": [
+                        "Parents",
+                        "Mood",
+                        "Isolation",
+                        "Eating",
+                        "Family",
+                        "Safety"
+                        ]
+                    }
+                    ],
                     "howru_score": [ {
                     "pain_or_discomfort": [
                         {
@@ -113,30 +125,6 @@ This is the identifier of the openEHR template, against which you need to valida
                     ]
                 }
             ],
-            "what_matters_to_me": [
-                {
-                
-                    "how_i_am_feeling": [
-                        "Better than I thought"
-                    ],
-                    "what_i_am_thinking": [
-                        "Thinking more positively"
-                    ],
-                    "language": [
-                        {
-                            "|code": "en",
-                            "|terminology": "ISO_639-1"
-                        }
-                    ],
-                    "encoding": [
-                        {
-                            "|code": "UTF-8",
-                            "|terminology": "IANA_character-sets"
-                        }
-                    ]
-                }
-            ],
-    
                 "eortc_qlq-c30": [
                 
                             {

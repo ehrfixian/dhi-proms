@@ -9,8 +9,6 @@ This section will test our connection the CDR by running a `List templates` call
 
 This call simply returns a list of the templates currently registered with the CDR, each with a unique `templateId`.
 
-
-
 === "cURL"
     ```bash
       curl --location --request GET '{{ehrscapeBaseUrl}}/template' \
@@ -162,9 +160,9 @@ Better CDR will give a `201` response code and return the `templateID`.
 The BetterCDR allows templates to be over-written by simply re-sending the `POST` call and returns a `201` code.
 
 
-## More on templates
+## Better 'Web templates'
 
-As well as being used to validate patient records when they arecommited to the CDR, templates are used as the basis for many other types of technical artefact, such as automatic forms builders, class library generation, and for client-side validation in UI.
+As well as being used to validate patient records when they are commited to the CDR, templates are used as the basis for many other types of technical artefact, such as automatic forms builders, class library generation, and for client-side validation in UI.
 
 Although formally aligned with the in-memory AOM, the operational template can be hard to parse and understand, particularly if you are just trying to understand the various schema constraints.
 

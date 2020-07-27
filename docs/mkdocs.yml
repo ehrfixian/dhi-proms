@@ -11,16 +11,6 @@ nav:
         - 'postman/PM1-postman-getting-ready.md'
         - 'postman/PM2-navigate-postman.md'
         - 'postman/PM3-using-postman.md'
-    - Better Ehrscape API:
-        - 'cdr/ehrscape/ECDR1-authentication.md'
-        - 'cdr/ehrscape/ECDR2-openehr-templates.md'
-        - 'cdr/ehrscape/ECDR3-committing-a-composition.md'
-        - 'cdr/ehrscape/ECDR4-retrieving-a-composition.md'
-    - openEHR REST API:
-        - 'cdr/openehr/OCDR1-authentication.md'
-        - 'cdr/openehr/OCDR2-openehr-templates.md'
-        - 'cdr/openehr/OCDR3-committing-a-composition.md'
-        - 'cdr/openehr/OCDR4-retrieving-a-composition.md'
     - DHI-Scotland Cancer pathway docs:
         - 'dhis/DHIS1-cancer-pathway.md'
         - 'dhis/DHIS2-retrieving-an-ehrId.md' 
@@ -30,16 +20,30 @@ nav:
         - 'dhis/DHIS6-committing-proms-data.md' 
         - 'dhis/DHIS7-retrieving-proms-data.md'
         - 'dhis/DHIS8-updating-proms-data.md'  
+    - Better Ehrscape API:
+        - 'cdr/ehrscape/ECDR1-authentication.md'
+        - 'cdr/ehrscape/ECDR2-openehr-templates.md'
+        - 'cdr/ehrscape/ECDR3-committing-a-composition.md'
+        - 'cdr/ehrscape/ECDR4-retrieving-a-composition.md'
+        - 'cdr/ehrscape/ECDR5-retrieving-an-ehrId.md'
+        - 'cdr/ehrscape/ECDR6-updating-a-composition.md'
+    - openEHR REST API:
+        - 'cdr/openehr/OCDR1-authentication.md'
+        - 'cdr/openehr/OCDR2-openehr-templates.md'
+        - 'cdr/openehr/OCDR3-committing-a-composition.md'
+        - 'cdr/openehr/OCDR4-retrieving-a-composition.md'
+        - 'cdr/openehr/OCDR5-retrieving-an-ehrId.md'
+    
 plugins:
     - search
     - macros                  
 theme:
-    name: 'material'
-    logo: images/favicon.png
-    favicon: images/favicon.png
-    palette:
-      primary: 'light blue'
-      accent: 'indigo' 
+  name: material
+  logo: images/dhi-logo-medium.png
+  favicon: images/favicon.png
+  palette:
+    primary: blue grey
+    accent: teal 
 markdown_extensions:
   - toc:
       toc_depth : "1-1"

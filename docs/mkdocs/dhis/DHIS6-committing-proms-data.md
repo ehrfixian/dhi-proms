@@ -1,5 +1,7 @@
 # Committing PROMS data
 
+![](../images/dhi-proms-app-example.png)
+
 All data committed to an openEHR CDR is done so via a `POST /composition` call - as a JSON or XML 'blob'. 
 
 As it is committed, the data will be validated against both the appropriate openEHR template and the underlying Reference Model schema.
@@ -138,30 +140,7 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
                     }
                 ]
             }
-        ],
-        "what_matters_to_me": [
-            {
-            
-                "how_i_am_feeling": [
-                    "Not so great"
-                ],
-                "what_i_am_thinking": [
-                    "Thinking more positively"
-                ],
-                "language": [
-                    {
-                        "|code": "en",
-                        "|terminology": "ISO_639-1"
-                    }
-                ],
-                "encoding": [
-                    {
-                        "|code": "UTF-8",
-                        "|terminology": "IANA_character-sets"
-                    }
-                ]
-            }
-        ],
+        ], 
   
             "eortc_qlq-c30": [
              
