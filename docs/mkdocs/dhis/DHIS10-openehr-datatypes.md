@@ -15,7 +15,7 @@ openEHR has a very rich set of allowable datatypes. A full definition is beyond 
 
 The formal Class names for all datatypes in openEHR start with `DV_`
 
-### Datatype: **text** (`DV_TEXT`)
+## Datatype: **text** (`DV_TEXT`)
 
 Allows the recording of simple, unformatted text. Newlines and carriage returns are allowed.
 openEHR does not normally constrain the length of string.
@@ -96,7 +96,7 @@ The example shows how a multiple occurrence Element is handled.
 !!! hint
     `DV_TEXT` can always be sub-classed to `DV_CODED_TEXT`, so when you see a **text** constraint in an archetype , this can normally always be converted to a **codedText** in a template or at run-time.  As an example, the primary element in the [Adverse reaction risk]() archetype is a `DV_TEXT` but in most circumstances a DV_CODED_TEXT will actually be used.
 
-### Datatype: **codedText** (`DV_CODED_TEXT`)
+## Datatype: **codedText** (`DV_CODED_TEXT`)
 
 Is a commonly used datatype in openEHR systems and is a sub-class of **text**. i.e wherever **text** is specified **codedText** can be used instead.
 
@@ -185,55 +185,24 @@ If an external terminology is used, the code, terminology and value must be spec
 
 Both DV_TEXT and DV_CODED_TEXT allow for other codes to be recorded in the patient record alongside the text value or defining code. THis is done via the `mappings` attribute in the DV_TEXT/DV_CODED_TEXT datatype.
 
+=== "RM Specs"
+[openEHR DV_TEXT mappings](https://specifications.openehr.org/releases/RM/latest/data_types.html#_mappings)
+![](https://specifications.openehr.org/releases/RM/latest/data_types/diagrams/coded_text_mappings.png)
 === "CANONICAL JSON"
     ```json
-       {
-            "_type": "ELEMENT",
-            "name": {
-                "_type": "DV_TEXT",
-                "value": "Status"
-            },
-            "archetype_node_id": "at0004",
-            "value": {
-                "_type": "DV_CODED_TEXT",
-                "value": "Unknown",
-                "defining_code": {
-                    "_type": "CODE_PHRASE",
-                    "terminology_id": {
-                        "_type": "TERMINOLOGY_ID",
-                        "value": "local"
-                    },
-                    "code_string": "at0007"
-                }
-            }
-        }
     ```
 === "STRUCTURED JSON"
     ```json
-        "legal_welfare_proxy_in_place": [
-                                        {
-                                            "status": [
-                                                {
-                                                    "|code": "at0007",
-                                                    "|value": "Unknown",
-                                                    "|terminology": "local"
-                                                }
-                                            ],
-                                        }
-        ]
     ```
 === "FLAT JSON"
     ```json
-      "legal_welfare_proxy_in_place/status|value": "Unknown",
-      "legal_welfare_proxy_in_place/status|code": "at0007",
-      "legal_welfare_proxy_in_place/status|terminology": "local"
     ```
 
 
 
 
 
-### Datatype: **ordinal** `DV_ORDINAL`and **scale** `DV_SCALE`
+## Datatype: **ordinal** `DV_ORDINAL`and **scale** `DV_SCALE`
 
 Combines **codedText** with a score, expressed as an integer (DV_ORDINAL) or a real number (DV_SCALE). 
 
