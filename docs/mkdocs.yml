@@ -20,7 +20,8 @@ nav:
         - 'dhis/DHIS6-committing-proms-data.md' 
         - 'dhis/DHIS7-retrieving-proms-data.md'
         - 'dhis/DHIS8-updating-proms-data.md'
-        - 'dhis/DHIS9-composition-constraints.md' 
+        - 'dhis/DHIS9-composition-constraints.md'
+        - 'dhis/DHIS10-openehr-datatypes.md'  
     - Better Ehrscape API:
         - 'cdr/ehrscape/ECDR1-authentication.md'
         - 'cdr/ehrscape/ECDR2-openehr-templates.md'

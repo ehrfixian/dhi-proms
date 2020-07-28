@@ -4051,6 +4051,96 @@ This defines the format of JSON or XML that you are sending. Use `STRUCTURED` fo
 }
 ```
 
+#### Looking at a single constraint
+
+Let's look at a single constraint (part of the [HowRU score](https://ckm.apperta.org/ckm/archetypes/1051.32.269)).
+
+This uses the Ordinal datatype (class name - DV_ORDINAL) which allows a piece of coded text to be recorded as well as a numeric. This is a very common pattern in clinical scales and scores. The archetype defines which text, codes and numerics are valid for each part of the score. It also determines which datapoints are mandatory (in openEHR terms this is 'occurence'), and in the Web template, this is represented by the `min` and `max` attributes.  A 1::1 means this datapoint is mandatory, but note that the overall HowRU Entry is itself optional, it is permissible to omit the HowRU score entirely but if you add any part of it, you must record something for 'Pain or discomfort'.
+
+Under `inputs` you can see the valid ordinal values for this element.
+
+Note that this archetype, as is normal, uses internally unique 'atcodes' to provide coded labels for the values but also the node names. This allows for language-neutral querying. THe atcodes are not globally unique so should be thought of as being namespaced by the parent archetype.
+
+You will also see the `aqlPath` listed. This is the formal path to this datapoint within th parent template, that  you can use in AQL queries. 
+
+```json
+
+                    "children": [
+                        {
+                            "id": "pain_or_discomfort",
+                            "name": "Pain or discomfort",
+                            "localizedName": "Pain or discomfort",
+                            "rmType": "DV_ORDINAL",
+                            "nodeId": "at0044",
+                            "min": 1,
+                            "max": 1,
+                            "localizedNames": {
+                                "en": "Pain or discomfort"
+                            },
+                            "localizedDescriptions": {
+                                "en": "Symptoms such as pain – includes all physical forms of discomfort such as breathlessness, itching, dizziness or nausea."
+                            },
+                            "aqlPath": "/content[openEHR-EHR-OBSERVATION.howru.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0044]/value",
+                            "inputs": [
+                                {
+                                    "type": "CODED_TEXT",
+                                    "list": [
+                                        {
+                                            "value": "at0040",
+                                            "label": "none",
+                                            "localizedLabels": {
+                                                "en": "none"
+                                            },
+                                            "localizedDescriptions": {
+                                                "en": "The subject is not affected at all."
+                                            },
+                                            "ordinal": 0
+                                        },
+                                        {
+                                            "value": "at0041",
+                                            "label": "slight",
+                                            "localizedLabels": {
+                                                "en": "slight"
+                                            },
+                                            "localizedDescriptions": {
+                                                "en": "The subject is only slighly affected."
+                                            },
+                                            "ordinal": 1
+                                        },
+                                        {
+                                            "value": "at0042",
+                                            "label": "quite a lot",
+                                            "localizedLabels": {
+                                                "en": "quite a lot"
+                                            },
+                                            "localizedDescriptions": {
+                                                "en": "The subject is considerably affected."
+                                            },
+                                            "ordinal": 2
+                                        },
+                                        {
+                                            "value": "at0043",
+                                            "label": "extreme",
+                                            "localizedLabels": {
+                                                "en": "extreme"
+                                            },
+                                            "localizedDescriptions": {
+                                                "en": "The subject is extremely affected."
+                                            },
+                                            "ordinal": 3
+                                        }
+                                    ]
+                                }
+                            ],
+                            "termBindings": {
+                                "LOINC": {
+                                    "value": "[LOINC(2_30)::55745-4]",
+                                    "terminologyId": "LOINC"
+                                }
+                            }
+                        },
+```
+
 
 
 
