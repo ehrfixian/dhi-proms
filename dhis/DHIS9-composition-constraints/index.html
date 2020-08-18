@@ -452,6 +452,30 @@
   </li>
 
         
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../DHIS10-openehr-datatypes/" title="openEHR Datatypes" class="md-nav__link">
+      openEHR Datatypes
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../DHIS11-openehr-rm-attributes/" title="Key openEHR RM attributes" class="md-nav__link">
+      Key openEHR RM attributes
+    </a>
+  </li>
+
+        
       </ul>
     </nav>
   </li>
@@ -4722,6 +4746,88 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
 <span class="p">}</span>
 <span class="err">}</span>
 </code></pre></div>
+
+<h4>Looking at a single constraint</h4>
+<p>Let's look at a single constraint (part of the <a href="https://ckm.apperta.org/ckm/archetypes/1051.32.269">HowRU score</a>).</p>
+<p>This uses the Ordinal datatype (class name - DV_ORDINAL) which allows a piece of coded text to be recorded as well as a numeric. This is a very common pattern in clinical scales and scores. The archetype defines which text, codes and numerics are valid for each part of the score. It also determines which datapoints are mandatory (in openEHR terms this is 'occurence'), and in the Web template, this is represented by the <code>min</code> and <code>max</code> attributes.  A 1::1 means this datapoint is mandatory, but note that the overall HowRU Entry is itself optional, it is permissible to omit the HowRU score entirely but if you add any part of it, you must record something for 'Pain or discomfort'.</p>
+<p>Under <code>inputs</code> you can see the valid ordinal values for this element.</p>
+<p>Note that this archetype, as is normal, uses internally unique 'atcodes' to provide coded labels for the values but also the node names. This allows for language-neutral querying. THe atcodes are not globally unique so should be thought of as being namespaced by the parent archetype.</p>
+<p>You will also see the <code>aqlPath</code> listed. This is the formal path to this datapoint within th parent template, that  you can use in AQL queries. </p>
+<div class="highlight"><pre><span></span><code>                    <span class="s2">&quot;children&quot;</span><span class="err">:</span> <span class="p">[</span>
+                        <span class="p">{</span>
+                            <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;pain_or_discomfort&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Pain or discomfort&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;localizedName&quot;</span><span class="p">:</span> <span class="s2">&quot;Pain or discomfort&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;rmType&quot;</span><span class="p">:</span> <span class="s2">&quot;DV_ORDINAL&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;nodeId&quot;</span><span class="p">:</span> <span class="s2">&quot;at0044&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;min&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                            <span class="nt">&quot;max&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                            <span class="nt">&quot;localizedNames&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;Pain or discomfort&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;localizedDescriptions&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;Symptoms such as pain – includes all physical forms of discomfort such as breathlessness, itching, dizziness or nausea.&quot;</span>
+                            <span class="p">},</span>
+                            <span class="nt">&quot;aqlPath&quot;</span><span class="p">:</span> <span class="s2">&quot;/content[openEHR-EHR-OBSERVATION.howru.v1]/data[at0001]/events[at0002]/data[at0003]/items[at0044]/value&quot;</span><span class="p">,</span>
+                            <span class="nt">&quot;inputs&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                <span class="p">{</span>
+                                    <span class="nt">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;CODED_TEXT&quot;</span><span class="p">,</span>
+                                    <span class="nt">&quot;list&quot;</span><span class="p">:</span> <span class="p">[</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;at0040&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;none&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;localizedLabels&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;none&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;localizedDescriptions&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;The subject is not affected at all.&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;ordinal&quot;</span><span class="p">:</span> <span class="mi">0</span>
+                                        <span class="p">},</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;at0041&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;slight&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;localizedLabels&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;slight&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;localizedDescriptions&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;The subject is only slighly affected.&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;ordinal&quot;</span><span class="p">:</span> <span class="mi">1</span>
+                                        <span class="p">},</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;at0042&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;quite a lot&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;localizedLabels&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;quite a lot&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;localizedDescriptions&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;The subject is considerably affected.&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;ordinal&quot;</span><span class="p">:</span> <span class="mi">2</span>
+                                        <span class="p">},</span>
+                                        <span class="p">{</span>
+                                            <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;at0043&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;extreme&quot;</span><span class="p">,</span>
+                                            <span class="nt">&quot;localizedLabels&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;extreme&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;localizedDescriptions&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                                <span class="nt">&quot;en&quot;</span><span class="p">:</span> <span class="s2">&quot;The subject is extremely affected.&quot;</span>
+                                            <span class="p">},</span>
+                                            <span class="nt">&quot;ordinal&quot;</span><span class="p">:</span> <span class="mi">3</span>
+                                        <span class="p">}</span>
+                                    <span class="p">]</span>
+                                <span class="p">}</span>
+                            <span class="p">],</span>
+                            <span class="nt">&quot;termBindings&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="nt">&quot;LOINC&quot;</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="nt">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;[LOINC(2_30)::55745-4]&quot;</span><span class="p">,</span>
+                                    <span class="nt">&quot;terminologyId&quot;</span><span class="p">:</span> <span class="s2">&quot;LOINC&quot;</span>
+                                <span class="p">}</span>
+                            <span class="p">}</span>
+                        <span class="p">},</span>
+</code></pre></div>
                 
               
               
@@ -4755,13 +4861,13 @@ This defines the format of JSON or XML that you are sending. Use <code>STRUCTURE
           </a>
         
         
-          <a href="../../cdr/ehrscape/ECDR1-authentication/" title="Getting started - Authentication" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+          <a href="../DHIS10-openehr-datatypes/" title="openEHR Datatypes" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
             <div class="md-footer-nav__title">
               <div class="md-ellipsis">
                 <span class="md-footer-nav__direction">
                   Next
                 </span>
-                Getting started - Authentication
+                openEHR Datatypes
               </div>
             </div>
             <div class="md-footer-nav__button md-icon">
